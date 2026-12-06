@@ -284,7 +284,7 @@
         })
         .join("");
 
-      this.detailEl.innerHTML = `
+      const rawLineageHtml = `
         <div class="lineage-detail-head">
           <div>
             <span class="lineage-detail-dot" style="background:${color};"></span>
@@ -316,6 +316,11 @@
           <div><strong>演进与融合（下游）：</strong>${children || '<span class="rel-none">延续至当代多元一体格局</span>'}</div>
         </div>
       `;
+
+      this.detailEl.innerHTML =
+        typeof window.enhanceHistoricalHtml === "function"
+          ? window.enhanceHistoricalHtml(rawLineageHtml, { isWorld: false })
+          : rawLineageHtml;
 
       // 点击上下游关系标签快速切换聚焦节点
       this.detailEl.querySelectorAll("[data-jump-node]").forEach((chip) => {

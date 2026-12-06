@@ -3,8 +3,16 @@
 // 2) 为世界史中的关键外国历史专有名词自动补充原语言标注（每节首次出现标注一次，学术清晰）
 
 (function () {
-  // 高频历史生僻词与易误读多音专名（优先按完整词组精准匹配，避免误伤常见字）
+  // 一、多音字与高频历史专名优先词表（先匹配词组以精准处理多音字，如 镐京=hào、栎阳=yuè、秦桧=huì、番禺=pān yú）
   const PINYIN_PHRASES = [
+    ["镐京", "<ruby>镐<rt>hào</rt></ruby>京"],
+    ["雒阳", "<ruby>雒<rt>luò</rt></ruby>阳"],
+    ["栎阳", "<ruby>栎<rt>yuè</rt></ruby>阳"],
+    ["秦桧", "秦<ruby>桧<rt>huì</rt></ruby>"],
+    ["大宛", "大<ruby>宛<rt>yuān</rt></ruby>"],
+    ["六安", "<ruby>六<rt>lù</rt></ruby>安"],
+    ["于阗", "于<ruby>阗<rt>tián</rt></ruby>"],
+    ["焉耆", "焉<ruby>耆<rt>qí</rt></ruby>"],
     ["番禺", "<ruby>番<rt>pān</rt></ruby><ruby>禺<rt>yú</rt></ruby>"],
     ["崤山", "<ruby>崤<rt>xiáo</rt></ruby>山"],
     ["汜水", "<ruby>汜<rt>sì</rt></ruby>水"],
@@ -12,12 +20,19 @@
     ["亳州", "<ruby>亳<rt>bó</rt></ruby>州"],
     ["谯郡", "<ruby>谯<rt>qiáo</rt></ruby>郡"],
     ["歙州", "<ruby>歙<rt>shè</rt></ruby>州"],
+    ["九嵕山", "九<ruby>嵕<rt>zōng</rt></ruby>山"],
     ["石峁", "石<ruby>峁<rt>mǎo</rt></ruby>"],
     ["玉琮", "玉<ruby>琮<rt>cóng</rt></ruby>"],
     ["涿鹿", "<ruby>涿<rt>zhuō</rt></ruby>鹿"],
     ["折德扆", "折德<ruby>扆<rt>yǐ</rt></ruby>"],
     ["萧咄李", "萧<ruby>咄<rt>duō</rt></ruby>李"],
     ["刘綎", "刘<ruby>綎<rt>tǐng</rt></ruby>"],
+    ["陈寅恪", "陈寅<ruby>恪<rt>kè</rt></ruby>"],
+    ["王贲", "王<ruby>贲<rt>bēn</rt></ruby>"],
+    ["华佗", "华<ruby>佗<rt>tuó</rt></ruby>"],
+    ["金兀术", "金<ruby>兀<rt>wù</rt></ruby>术"],
+    ["单雄信", "<ruby>单<rt>shàn</rt></ruby>雄信"],
+    ["句读", "句<ruby>读<rt>dòu</rt></ruby>"],
     ["鄢郢", "<ruby>鄢<rt>yān</rt></ruby><ruby>郢<rt>yǐng</rt></ruby>"],
     ["郢城", "<ruby>郢<rt>yǐng</rt></ruby>城"],
     ["郢都", "<ruby>郢<rt>yǐng</rt></ruby>都"],
@@ -26,13 +41,11 @@
     ["淝水", "<ruby>淝<rt>féi</rt></ruby>水"],
     ["鄱阳湖", "<ruby>鄱<rt>pó</rt></ruby>阳湖"],
     ["濠州", "<ruby>濠<rt>háo</rt></ruby>州"],
-    ["蓟州", "<ruby>蓟<rt>jì</rt></ruby>州"],
     ["涿郡", "<ruby>涿<rt>zhuō</rt></ruby>郡"],
     ["章邯", "章<ruby>邯<rt>hán</rt></ruby>"],
     ["范雎", "范<ruby>雎<rt>jū</rt></ruby>"],
     ["荀子", "<ruby>荀<rt>xún</rt></ruby>子"],
     ["皋陶", "<ruby>皋<rt>gāo</rt></ruby><ruby>陶<rt>yáo</rt></ruby>"],
-    ["伊尹", "伊尹"],
     ["冒顿", "<ruby>冒<rt>mò</rt></ruby><ruby>顿<rt>dú</rt></ruby>"],
     ["阏氏", "<ruby>阏<rt>yān</rt></ruby><ruby>氏<rt>zhī</rt></ruby>"],
     ["单于", "<ruby>单<rt>chán</rt></ruby><ruby>于<rt>yú</rt></ruby>"],
@@ -106,7 +119,6 @@
     ["九斿白纛", "九<ruby>斿<rt>yóu</rt></ruby>白<ruby>纛<rt>dào</rt></ruby>"],
     ["狼头金纛", "狼头金<ruby>纛<rt>dào</rt></ruby>"],
     ["金瓯永固杯", "金<ruby>瓯<rt>ōu</rt></ruby>永固杯"],
-    ["玉琮", "玉<ruby>琮<rt>cóng</rt></ruby>"],
     ["笏板", "<ruby>笏<rt>hù</rt></ruby>板"],
     ["玉笏", "玉<ruby>笏<rt>hù</rt></ruby>"],
     ["武曌", "武<ruby>曌<rt>zhào</rt></ruby>"],
@@ -127,27 +139,79 @@
     ["妥懽帖睦尔", "妥<ruby>懽<rt>huān</rt></ruby>帖睦尔"],
     ["王龁", "王<ruby>龁<rt>hé</rt></ruby>"],
     ["龙且", "龙<ruby>且<rt>jū</rt></ruby>"],
-    ["番禺", "<ruby>番<rt>pān</rt></ruby><ruby>禺<rt>yú</rt></ruby>"],
-    ["会试", "会试"],
     ["商辂", "商<ruby>辂<rt>lù</rt></ruby>"],
     ["钱棨", "钱<ruby>棨<rt>qǐ</rt></ruby>"],
     ["彀中", "<ruby>彀<rt>gòu</rt></ruby>中"],
     ["稷下学宫", "<ruby>稷<rt>jì</rt></ruby>下学宫"],
-    ["公输班", "公输班"],
     ["马槊", "马<ruby>槊<rt>shuò</rt></ruby>"],
     ["左仆射", "左<ruby>仆<rt>pú</rt></ruby><ruby>射<rt>yè</rt></ruby>"],
     ["尚书仆射", "尚书<ruby>仆<rt>pú</rt></ruby><ruby>射<rt>yè</rt></ruby>"],
     ["左右仆射", "左右<ruby>仆<rt>pú</rt></ruby><ruby>射<rt>yè</rt></ruby>"],
-    ["大司马", "大司马"],
-    ["火耗", "火耗"],
     ["姒氏", "<ruby>姒<rt>sì</rt></ruby>氏"],
     ["姒文命", "<ruby>姒<rt>sì</rt></ruby>文命"],
     ["姒启", "<ruby>姒<rt>sì</rt></ruby>启"],
     ["姒履癸", "<ruby>姒<rt>sì</rt></ruby>履癸"],
     ["周赧王", "周<ruby>赧<rt>nǎn</rt></ruby>王"],
-    ["楛矢", "<ruby>楛<rt>hù</rt></ruby>矢"],
-    ["朱载坖", "朱载<ruby>坖<rt>jì</rt></ruby>"]
-  ].filter(([k, v]) => k !== v);
+    ["楛矢", "<ruby>楛<rt>hù</rt></ruby>矢"]
+  ];
+
+  // 二、基于现代汉语常用字表（GB2312 一级字）筛选出的全书生僻/次常用历史汉字注音表
+  // 凡非现代日常高频常用字（GBK 及 GB2312 二级字中的历史地名、帝王名、礼器、文言词）自动标注规范拼音
+  const RARE_CHAR_PINYIN = {
+    // 明确要求及高频古地名/古字
+    "蓟": "jì", "雒": "luò", "邺": "yè", "兖": "yǎn", "汴": "biàn", "潼": "tóng",
+    "濡": "rú", "泗": "sì", "泾": "jīng", "淇": "qí", "淞": "sōng", "渚": "zhǔ",
+    "湟": "huáng", "滕": "téng", "漯": "luò", "潢": "huáng", "瀛": "yíng", "鄱": "pó",
+    "濠": "háo", "涿": "zhuō", "妫": "guī", "郾": "yǎn", "郢": "yǐng", "鄢": "yān",
+    "睢": "suī", "淝": "féi", "崤": "xiáo", "汜": "sì", "荥": "xíng", "亳": "bó",
+    "谯": "qiáo", "歙": "shè", "峁": "mǎo", "婺": "wù", "岐": "qí", "岷": "mín",
+    "嵩": "sōng", "秣": "mò", "绛": "jiàng", "芷": "zhǐ", "鄯": "shàn", "阪": "bǎn",
+    "颍": "yǐng", "骊": "lí", "轵": "zhǐ", "浒": "hǔ", "畿": "jī", "陲": "chuí",
+    // GBK 级生僻帝王名/人名/器物字
+    "嵕": "zōng", "愬": "sù", "旻": "mín", "昇": "shēng", "昐": "fēn", "柷": "chù",
+    "槃": "pán", "湉": "tián", "漼": "cuǐ", "濙": "yíng", "炆": "wén", "玠": "jiè",
+    "珪": "guī", "珰": "dāng", "璟": "jǐng", "矟": "shuò", "祇": "qí", "禵": "tí",
+    "罍": "léi", "遹": "yù", "铚": "zhì", "锜": "qí",
+    // GB2312 二级生僻历史人名/谥号/年号/族名/礼器/古词
+    "丕": "pī", "亘": "gèn", "亵": "xiè", "仄": "zè", "仞": "rèn", "佘": "shé",
+    "佚": "yì", "佞": "nìng", "佶": "jí", "侑": "yòu", "侬": "nóng", "俎": "zǔ",
+    "俸": "fèng", "俾": "bǐ", "偃": "yǎn", "僖": "xī", "儇": "xuān", "冢": "zhǒng",
+    "凫": "fú", "勰": "xié", "匦": "guǐ", "卺": "jǐn", "厥": "jué", "咫": "zhǐ",
+    "唳": "lì", "墀": "chí", "夙": "sù", "奘": "zàng", "奚": "xī", "妲": "dá",
+    "娲": "wā", "婢": "bì", "嫔": "pín", "孚": "fú", "宕": "dàng", "寰": "huán",
+    "岑": "cén", "峥": "zhēng", "嵘": "róng", "帷": "wéi", "幄": "wò", "幔": "màn",
+    "廪": "lǐn", "廿": "niàn", "弋": "yì", "弑": "shì", "弼": "bì", "徙": "xǐ",
+    "徭": "yáo", "徵": "zhēng", "忾": "kài", "怆": "chuàng", "恪": "kè", "恺": "kǎi",
+    "悚": "sǒng", "懿": "yì", "戛": "jiá", "戟": "jǐ", "戬": "jiǎn", "扈": "hù",
+    "摭": "zhí", "擘": "bò", "旌": "jīng", "旒": "liú", "昀": "yún", "昊": "hào",
+    "晏": "yàn", "晔": "yè", "晖": "huī", "曜": "yào", "枭": "xiāo", "柩": "jiù",
+    "桀": "jié", "桎": "zhì", "梃": "tǐng", "梏": "gù", "楫": "jí", "歃": "shà",
+    "殇": "shāng", "殒": "yǔn", "氐": "dī", "洵": "xún", "浞": "zhuó", "渎": "dú",
+    "溥": "pǔ", "漕": "cáo", "瀚": "hàn", "炀": "yáng", "烨": "yè", "焘": "tāo",
+    "煜": "yù", "熹": "xī", "牍": "dú", "牒": "dié", "犷": "guǎng", "玺": "xǐ",
+    "琊": "yá", "璩": "qú", "眈": "dān", "睐": "lài", "瞰": "kàn", "矜": "jīn",
+    "矶": "jī", "砭": "biān", "碣": "jié", "礴": "bó", "祀": "sì", "祚": "zuò",
+    "祜": "hù", "祠": "cí", "祯": "zhēn", "禧": "xǐ", "稹": "zhěn", "穹": "qióng",
+    "窦": "dòu", "竺": "zhú", "笈": "jí", "筠": "yún", "箸": "zhù", "籁": "lài",
+    "縻": "mí", "纣": "zhòu", "缟": "gǎo", "缢": "yì", "罂": "yīng", "羁": "jī",
+    "羲": "xī", "翊": "yì", "翦": "jiǎn", "耆": "qí", "胄": "zhòu", "胥": "xū",
+    "脍": "kuài", "腓": "féi", "腴": "yú", "膺": "yīng", "臬": "niè", "舫": "fǎng",
+    "苜": "mù", "苴": "jū", "苻": "fú", "葩": "pā", "葺": "qì", "蓿": "xu",
+    "薰": "xūn", "虿": "chài", "蜚": "fēi", "蜿": "wān", "袈": "jiā", "袤": "mào",
+    "裟": "shā", "褚": "chǔ", "觞": "shāng", "讧": "hòng", "诏": "zhào", "诙": "huī",
+    "诿": "wěi", "谏": "jiàn", "谕": "yù", "谟": "mó", "谡": "sù", "谥": "shì",
+    "谪": "zhé", "貂": "diāo", "赈": "zhèn", "跸": "bì", "跻": "jī", "踵": "zhǒng",
+    "蹶": "jué", "轶": "yì", "轼": "shì", "辄": "zhé", "辇": "niǎn", "辎": "zī",
+    "迦": "jiā", "遨": "áo", "邃": "suì", "邸": "dǐ", "鎏": "liú", "鏖": "áo",
+    "钰": "yù", "钴": "gǔ", "钿": "diàn", "铠": "kǎi", "铮": "zhēng", "铿": "kēng",
+    "锵": "qiāng", "镌": "juān", "镳": "biāo", "闱": "wéi", "闳": "hóng", "闵": "mǐn",
+    "阗": "tián", "阙": "què", "阡": "qiān", "鞯": "jiān", "韪": "wěi", "韬": "tāo",
+    "顼": "xū", "颢": "hào", "饷": "xiǎng", "馑": "jǐn", "驸": "fù", "骁": "xiāo",
+    "骈": "pián", "骞": "qiān", "骥": "jì", "骰": "tóu", "鬟": "huán", "鸠": "jiū",
+    "麾": "huī", "黜": "chù", "黢": "qū"
+  };
+
+  const RARE_CHAR_REGEX = new RegExp(`[${Object.keys(RARE_CHAR_PINYIN).join("")}]`, "g");
 
   // 世界史专用术语原语言注释表（仅在世界史内容中按首次出现自动追加）
   const WORLD_ORIGINAL_TERMS = [
@@ -271,10 +335,9 @@
     const isWorld = !!(opts && opts.isWorld);
     const seenForeign = new Set();
 
-    return transformHtmlTextNodes(html, (text) => {
+    // 第一轮：优先匹配多音词组与历史专名（避免拆字导致多音字误读）
+    let stage1 = transformHtmlTextNodes(html, (text) => {
       let out = text;
-
-      // 1. 生僻字/多音历史专名注音（如果旁边紧跟括号手写拼音则跳过重复注音）
       for (let i = 0; i < PINYIN_PHRASES.length; i++) {
         const [word, rubyHtml] = PINYIN_PHRASES[i];
         if (!out.includes(word)) continue;
@@ -284,27 +347,41 @@
         }
         out = out.split(word).join(rubyHtml);
       }
+      return out;
+    });
 
-      // 2. 世界史专用名词附加原语言（每段/每块首次出现标注一次）
-      if (isWorld) {
-        for (let i = 0; i < WORLD_ORIGINAL_TERMS.length; i++) {
-          const [term, orig] = WORLD_ORIGINAL_TERMS[i];
-          if (seenForeign.has(term) || !out.includes(term)) continue;
-          const idx = out.indexOf(term);
-          const after = out.slice(idx + term.length, idx + term.length + 14);
-          // 如果文中本身已经写了括号英文则不重复追加
-          if (/^[（(][A-Za-zÀ-ÿ\u0370-\u03FF\u0600-\u06FF\u0400-\u04FF\u0900-\u097F\uAC00-\uD7AF]/.test(after)) {
-            seenForeign.add(term);
-            continue;
-          }
-          seenForeign.add(term);
-          out =
-            out.slice(0, idx) +
-            `${term}<span class="foreign-orig">（${orig}）</span>` +
-            out.slice(idx + term.length);
+    // 第二轮：自动为其余所有非现代常用字的生僻字（GB2312二级字/GBK生僻字）补全 <ruby> 注音
+    let stage2 = transformHtmlTextNodes(stage1, (text) => {
+      return text.replace(RARE_CHAR_REGEX, (ch, offset, str) => {
+        const after = str.slice(offset + 1, offset + 12);
+        if (/^[（(][a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s]+[）)]/i.test(after)) {
+          return ch;
         }
-      }
+        const py = RARE_CHAR_PINYIN[ch];
+        return py ? `<ruby>${ch}<rt>${py}</rt></ruby>` : ch;
+      });
+    });
 
+    if (!isWorld) return stage2;
+
+    // 第三轮：世界史专用名词附加原语言（每块首次出现标注一次）
+    return transformHtmlTextNodes(stage2, (text) => {
+      let out = text;
+      for (let i = 0; i < WORLD_ORIGINAL_TERMS.length; i++) {
+        const [term, orig] = WORLD_ORIGINAL_TERMS[i];
+        if (seenForeign.has(term) || !out.includes(term)) continue;
+        const idx = out.indexOf(term);
+        const after = out.slice(idx + term.length, idx + term.length + 14);
+        if (/^[（(][A-Za-zÀ-ÿ\u0370-\u03FF\u0600-\u06FF\u0400-\u04FF\u0900-\u097F\uAC00-\uD7AF]/.test(after)) {
+          seenForeign.add(term);
+          continue;
+        }
+        seenForeign.add(term);
+        out =
+          out.slice(0, idx) +
+          `${term}<span class="foreign-orig">（${orig}）</span>` +
+          out.slice(idx + term.length);
+      }
       return out;
     });
   }
