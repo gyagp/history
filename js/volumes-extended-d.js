@@ -1623,6 +1623,147 @@
           ]
         }
       ]
+    },
+
+    // === 中国历代首都变迁 ===
+    {
+      id: "vol_capitals",
+      volumeNumber: "古都",
+      shortTitle: "历代首都",
+      category: "theme",
+      coverImage: "assets/images/cn_capitals.jpg",
+      volumeTitle: "历代首都与八大古都：从长安、洛阳、开封、南京到北京的四千年都城大迁徙",
+      eraSpan: "夏商周 — 秦汉 — 隋唐 — 两宋 — 元明清 — 现代中国",
+      accentColor: "#b82d24",
+      intro:
+        "为什么前两千年中国首都几乎锁死在“长安—洛阳”东西轴线，北宋突然东移平原开封，而元明清又一致北上定都北京？一卷看尽全部朝代的首都沿革、对应现代城市、八大古都格局与背后的地缘政治密码。",
+      chapters: [
+        {
+          id: "cn_capitals_all",
+          number: "第一章",
+          title: "历代王朝首都全景总表：四千年都城为何走过“西→东→北”大迁徙？",
+          subtitle: "从二里头、殷墟、镐京、长安、洛阳、开封、临安到北京——每一座首都都是经济与国防的平衡点",
+          era: "约公元前 2070 年 — 今日",
+          eraStart: -2070,
+          eraEnd: 2026,
+          regionLabel: "西安（长安）· 洛阳 · 开封 · 南京 · 杭州 · 北京",
+          image: "assets/images/cn_capitals.jpg",
+          imageCaption: "四千年国都中轴：从关中四塞到运河枢纽，再到“天子守国门”的燕京北京，首都选址写满帝国地缘智慧。",
+          accentColor: "#b82d24",
+          artifact: "ming_seal",
+          artifactTitle: "历代皇都玉玺与都城砖铭意象",
+          artifactDesc: "“王者必居天下之中”——一座首都的兴衰，往往同步折射出运河、气候、农耕与边疆防线的变迁。",
+          mapConfig: {
+            centerLonLat: [114.2, 35.0],
+            zoomDist: 9.2,
+            routes: [
+              {
+                name: "中国四千年大一统首都“西→东→北”迁徙轨迹（西安→洛阳→开封→南京→北京）",
+                color: 0xd95343,
+                lonLats: [
+                  [108.94, 34.27], [112.45, 34.62], [114.35, 34.8], [118.8, 32.06], [116.4, 39.9]
+                ]
+              }
+            ],
+            markers: [
+              { name: "西安（周秦汉隋唐 · 十三朝古都）", lonLat: [108.94, 34.27], color: 0xd95343 },
+              { name: "洛阳（夏商周汉魏晋北魏隋唐 · 十三朝古都）", lonLat: [112.45, 34.62], color: 0xe8bb66 },
+              { name: "安阳（商后期殷墟）", lonLat: [114.35, 36.1], color: 0x9c7244 },
+              { name: "开封（魏·五代·北宋东京）", lonLat: [114.35, 34.8], color: 0x3d8575 },
+              { name: "南京（六朝·南唐·明初应天）", lonLat: [118.8, 32.06], color: 0x4daac4 },
+              { name: "杭州（吴越·南宋临安）", lonLat: [120.15, 30.28], color: 0x3fb381 },
+              { name: "北京（辽金元明清至现代中国首都）", lonLat: [116.4, 39.9], color: 0xb82d24 }
+            ]
+          },
+          sections: [
+            {
+              heading: "中国历代王朝首都全景对照表（含今日城市与选址逻辑）",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>朝代 / 政权</th><th>首都（古称）</th><th>对应今日城市</th><th>为什么定都于此？</th></tr></thead><tbody><tr><td><strong>夏朝</strong></td><td>阳城 · 斟鄩（二里头）等</td><td><strong>河南登封 / 洛阳偃师</strong></td><td>河洛伊洛平原肥沃且居早期华夏诸部落中心</td></tr><tr><td><strong>商朝</strong></td><td>亳 → 嚣 → <strong>殷</strong>（盘庚定都）</td><td><strong>河南郑州/商丘 → 河南安阳</strong></td><td>避黄河水患与贵族内耗，安阳殷墟背靠太行、耕牧俱佳</td></tr><tr><td><strong>西周 / 东周</strong></td><td>西周：<strong>镐京</strong> · 东周：<strong>洛邑</strong></td><td><strong>陕西西安 → 河南洛阳</strong></td><td>西周据关中控天下；前770年犬戎破镐京后平王东迁洛阳避祸</td></tr><tr><td><strong>秦朝</strong></td><td><strong>咸阳</strong></td><td><strong>陕西咸阳市</strong>（西安西北）</td><td>关中“四塞之地”易守难攻、俯瞰东方六国</td></tr><tr><td><strong>西汉 / 东汉</strong></td><td>西汉：<strong>长安</strong> · 东汉：<strong>雒阳</strong></td><td><strong>陕西西安 → 河南洛阳</strong></td><td>西汉凭关中控西北丝路；东汉刘秀靠河北南阳豪强起家、且关中已残破故定洛阳</td></tr><tr><td><strong>三国</strong></td><td>曹魏：洛阳 · 蜀汉：成都 · 东吴：建业</td><td><strong>洛阳 / 四川成都 / 江苏南京</strong></td><td>三足鼎立各自依托中原、巴蜀天府与长江天险</td></tr><tr><td><strong>西晋 / 东晋</strong></td><td>西晋：洛阳 · 东晋：<strong>建康</strong></td><td><strong>洛阳 → 江苏南京</strong></td><td>永嘉之乱衣冠南渡，南京“龙蟠虎踞”成为江南正统中枢</td></tr><tr><td><strong>南朝 / 北朝</strong></td><td>南朝：建康 · 北朝：平城→洛阳 / 邺城 / 长安</td><td><strong>南京 / 山西大同→洛阳·邯郸临漳·西安</strong></td><td>北魏孝文帝为推进汉化由大同迁洛阳；西魏北周据关中长安锻造关陇集团</td></tr><tr><td><strong>隋朝 / 唐朝</strong></td><td><strong>大兴 / 长安</strong>（陪都东都洛阳）</td><td><strong>陕西西安</strong>（副都洛阳）</td><td>继承关陇集团老巢并扼守丝路；因关中粮荒，隋唐皇帝常率百官东赴洛阳“就食”</td></tr><tr><td><strong>五代十国</strong></td><td>后梁/晋/汉/周：<strong>开封</strong>（后唐洛阳）</td><td><strong>河南开封</strong>（十国分据南京/杭州/成都等）</td><td>长安经黄巢与朱温焚毁彻底衰落，紧贴大运河的开封靠漕运崛起</td></tr><tr><td><strong>北宋 / 南宋</strong></td><td>北宋：<strong>东京汴梁</strong> · 南宋：<strong>临安</strong></td><td><strong>河南开封 → 浙江杭州</strong></td><td>北宋因失燕云十六州且百万禁军需大运河供粮而留开封；靖康后南宋偏安富庶杭州</td></tr><tr><td><strong>辽 · 西夏 · 金</strong></td><td>辽：上京/南京 · 西夏：兴庆府 · 金：会宁→<strong>中都</strong></td><td><strong>内蒙巴林左旗/北京 · 银川 · 哈尔滨→北京</strong></td><td>辽设南京、1153年金海陵王迁都中都，正式开启<strong>北京八百余年国都史</strong></td></tr><tr><td><strong>元朝</strong></td><td><strong>大都</strong>（夏都上都）</td><td><strong>北京</strong>（夏都内蒙古正蓝旗）</td><td>背靠蒙古草原龙兴地、南控大运河直通江南粮仓</td></tr><tr><td><strong>明朝</strong></td><td>洪武建文：<strong>应天</strong> → 永乐起：<strong>顺天</strong></td><td><strong>江苏南京 → 北京</strong></td><td>朱元璋从江南起家定南京；1421年明成祖朱棣迁都北京实行“<strong>天子守国门</strong>”</td></tr><tr><td><strong>清朝</strong></td><td>入关前：<strong>盛京</strong> → 1644年起：<strong>北京</strong></td><td><strong>辽宁沈阳 → 北京</strong></td><td>紧邻满洲故土与蒙古盟友，借京杭大运河统御南北全国</td></tr><tr><td><strong>近现代中国</strong></td><td>民国多迁（南京/武汉/重庆）→ 1949年起：<strong>北京</strong></td><td><strong>北京（中华人民共和国首都）</strong></td><td>承八百年古都文脉、兼顾东北华北工业与海陆战略纵深</td></tr></tbody></table></div>"
+              ]
+            },
+            {
+              heading: "核心规律：为什么首都一步步从长安东移、再北上北京？",
+              paragraphs: [
+                "历史地理大师谭其骧与冀朝鼎揭示了背后两大铁律：<ul><li><strong>第一阶段（西周—唐）：为什么离不开“长安—洛阳”？</strong> 前两千年中国经济重心在黄河中下游，最大外患来自西北匈奴、突厥、吐蕃；长安有函谷/潼关“四塞之险”，关中平原又是肥沃粮仓，洛阳居中便于转运，故形成“<strong>长安为主、洛阳为辅</strong>”的两千年东西轴线。</li><li><strong>第二阶段（宋）：为什么彻底告别长安、迁到平原开封？</strong> 唐末战乱毁掉长安，关中生态退化无法养活百万人口，而全国经济重心已彻底南移到<strong>江南</strong>！开封虽无山险，却正卡在汴河大运河咽喉上，江南粮船可以直抵皇城脚下。</li><li><strong>第三阶段（金元明清—现代）：为什么一致锁定北京？</strong> 宋代以后，决定帝国生死的头号战略重心从西北转向<strong>东北（契丹、女真、蒙古、满洲与近代东北亚）</strong>；同时元代取直重修<strong>京杭大运河</strong>并开辟海运，彻底解决了江南粮食直供北京的难题——北京于是成为同时满足<strong>“前线国防控东北 + 大运河连江南财赋”</strong>的终极最优解！</li></ul>"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "迁徙总轨迹", value: "关中长安 → 河洛洛阳 → 运河开封 → 幽燕北京" },
+            { label: "两大驱动力", value: "经济重心持续南移（需运河供粮）+ 边患重心转向东北" },
+            { label: "最久双古都", value: "西安与洛阳各为十三朝古都 · 北京连续建都逾870年" }
+          ],
+          folklore: [
+            {
+              title: "史学名辩：1421 年明成祖朱棣坚持把首都从富庶的南京迁到风沙漫天的北京，究竟是对是错？",
+              tag: "天子守国门 · 战略大辩论",
+              story:
+                "当时满朝文官几乎一边倒反对迁都北京，认为南京富甲天下、远离战火，去北京既要重修紫禁城花光国库，还得每年劳民伤财从江南运几百万石漕粮北上。",
+              factCheck:
+                "地缘战略剖析：朱棣高瞻远瞩！①南京偏安江南，历史上定都南京的政权（东吴、东晋、南朝、南唐、太平天国）大多难逃南北分裂、最终被北方政权统一；②北京既是朱棣靖难老巢，更紧扼居庸关、古北口等燕云防线，“<strong>天子守国门</strong>”迫使整个帝国将最精锐军力顶在北部边疆，保住了明朝 276 年大一统并顺带促成清代与现代中国继续定都北京。"
+            }
+          ]
+        },
+        {
+          id: "cn_capitals_eight",
+          number: "第二章",
+          title: "中国八大古都巡礼：每一座城市独一无二的帝王气质与城市格局",
+          subtitle: "西安、洛阳、南京、北京、开封、杭州、安阳、郑州——读懂中华文明的八张立体名片",
+          era: "商周 — 明清",
+          eraStart: -1600,
+          eraEnd: 1912,
+          regionLabel: "西安 · 洛阳 · 南京 · 北京 · 开封 · 杭州 · 安阳 · 郑州",
+          image: "assets/images/cn_capitals.jpg",
+          imageCaption: "八大古都如八颗明珠串联起中国五千年历史：从安阳甲骨、长安棋盘坊市到北京中轴线，皆是世界城市史奇观。",
+          accentColor: "#9c5624",
+          artifact: "official_jade",
+          artifactTitle: "都城中轴礼玉与宫殿规制意象",
+          artifactDesc: "从《周礼·考工记》“左祖右社、面朝后市”到北京 7.8 公里世界遗产中轴线，中国古都建筑本身就是一部礼乐史书。",
+          mapConfig: {
+            centerLonLat: [114.8, 34.6],
+            zoomDist: 9.0,
+            routes: [
+              {
+                name: "中国八大古都空间联动带（西安—洛阳—郑州—安阳—开封—南京—杭州—北京）",
+                color: 0xe8bb66,
+                lonLats: [
+                  [108.94, 34.27], [112.45, 34.62], [113.65, 34.75], [114.35, 36.1], [114.35, 34.8], [118.8, 32.06], [120.15, 30.28]
+                ]
+              }
+            ],
+            markers: [
+              { name: "郑州（商都商城遗址 · 八大古都之一）", lonLat: [113.65, 34.75], color: 0x9c7244 },
+              { name: "安阳（殷墟甲骨文发源地 · 曹魏北朝邺城近邻）", lonLat: [114.35, 36.1], color: 0xe8bb66 },
+              { name: "南京（六朝十代古都 · 虎踞龙盘）", lonLat: [118.8, 32.06], color: 0x4daac4 },
+              { name: "杭州（吴越与南宋临安 · 山水都城）", lonLat: [120.15, 30.28], color: 0x3fb381 }
+            ]
+          },
+          sections: [
+            {
+              heading: "中国八大古都（含四大古都）核心档案总览",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>古都名</th><th>建都朝代与时长</th><th>城市规划奇观与精神标签</th></tr></thead><tbody><tr><td><strong>西安（长安）</strong><br/>四大古都之首</td><td>西周、秦(咸阳)、西汉、新、西晋(末)、前赵、前秦、后秦、西魏、北周、隋、唐等<strong>13朝</strong>（逾1100年）</td><td>唐长安城面积达 84 平方公里、人口百万，是当时世界第一大都会；方格网状“<strong>里坊制</strong>”（108坊+东西两市）直接被日本奈良与京都照搬。</td></tr><tr><td><strong>洛阳</strong><br/>四大古都</td><td>夏(二里头)、商(西亳)、东周、东汉、曹魏、西晋、北魏、隋(东都)、唐(东都)/武周、后梁/后唐等<strong>13朝</strong>（逾1500年）</td><td>“若问古今兴废事，请君只看洛阳城”——拥有龙门石窟、白马寺（中国第一古刹）与隋唐大运河中心节点，最久远的“天下之中”。</td></tr><tr><td><strong>南京（金陵）</strong><br/>四大古都</td><td>东吴、东晋、南朝宋/齐/梁/陈（合称<strong>六朝</strong>）、南唐、明初、太平天国、中华民国等<strong>十朝</strong></td><td>钟山龙蟠、石头虎踞，唯一融合江南水乡与雄浑帝王气的古都，拥有世界现存最长古代城墙（明城墙）与“秦淮十里风华”。</td></tr><tr><td><strong>北京（燕京）</strong><br/>四大古都</td><td>战国燕、辽(南京)、金(中都)、元(大都)、明、清、中华人民共和国（连续作大一统/区域主都逾 <strong>870年</strong>）</td><td>元大都规划奠定 <strong>7.8 公里北京中轴线</strong>（2024 年入选世界文化遗产），紫禁城、天坛与胡同四合院代表中国古代都城建筑最高成就。</td></tr><tr><td><strong>开封（汴梁）</strong></td><td>战国魏、五代后梁/晋/汉/周、<strong>北宋</strong>、金末等 <strong>8朝</strong></td><td>打破唐代封闭坊墙与宵禁，开创现代开放式<strong>街市与夜市</strong>（《清明上河图》），因黄河屡次淹没形成奇特的“城摞城”（地下叠压六座古城）。</td></tr><tr><td><strong>杭州（临安）</strong></td><td>五代吴越国、<strong>南宋</strong>（150余年）</td><td>“上有天堂，下有苏杭”——打破方正对称礼制，将西湖山水、运河与繁华街市融为一体的中国最诗意都城，马可·波罗赞为“世界最华贵天城”。</td></tr><tr><td><strong>安阳</strong></td><td><strong>商朝后期（殷墟）</strong>（另近邻曹魏至北齐六朝古都邺城）</td><td>盘庚迁殷后 255 年商都，出土十余万片<strong>甲骨文</strong>与后母戊鼎，中国最早有明确文献与考古双重证实的都城。</td></tr><tr><td><strong>郑州</strong></td><td><strong>夏代与商朝早期（郑州商城）</strong></td><td>3600 年前商汤亳都夯土城墙至今矗立在郑州市中心繁华街头，堪称全球罕见的“古今原地重叠都城”。</td></tr></tbody></table></div>"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "传统四大古都", value: "西安 · 洛阳 · 南京 · 北京" },
+            { label: "中国八大古都", value: "四大古都 + 开封 · 杭州 · 安阳 · 郑州（近年亦常并称大同/成都）" },
+            { label: "规划两大范式", value: "唐长安封闭108坊宵禁 → 北宋开封彻底开放夜市街巷" }
+          ],
+          folklore: [
+            {
+              title: "考古奇观：开封地下真的像千层饼一样，叠着整整六座古代城市（“城摞城”）？",
+              tag: "真实考古 · 黄河泥沙奇观",
+              story:
+                "走在今天开封中山路上，脚底下十几米深的地层里竟然一层一层埋着清朝、明朝、金朝、北宋、唐朝一直到战国魏国大梁城！",
+              factCheck:
+                "正史考辨：千真万确！因为开封紧贴黄河下游“地上悬河”，历史上黄河屡次决口灌城（包括明末 1642 年洪水），每次淤泥淹没旧城后，百姓就在原址泥沙之上重建新城——如今开封城中轴线位置竟然两千多年几乎原地未动，地下 3 米至 12 米完整叠压着六座古都，成为世界城市考古史绝无仅有的奇观！"
+            }
+          ]
+        }
+      ]
     }
   );
 
@@ -1654,6 +1795,7 @@
     if (vol.id === "vol_song_ci") vol.volumeNumber = "宋词";
     if (vol.id === "vol_yuan_qu") vol.volumeNumber = "元曲";
     if (vol.id === "vol_placenames") vol.volumeNumber = "地名";
+    if (vol.id === "vol_capitals") vol.volumeNumber = "古都";
     if (vol.id === "vol_sanguo") vol.volumeNumber = "三国";
     if (vol.id === "vol_suitang") vol.volumeNumber = "隋唐";
     if (vol.id === "vol_wudai") vol.volumeNumber = "五代";

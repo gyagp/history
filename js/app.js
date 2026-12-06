@@ -1842,6 +1842,12 @@
       });
     });
 
+    // 世界史 GDP 排名演变互动图表挂载
+    const gdpWidgetHost = document.getElementById("world-gdp-race-widget");
+    if (gdpWidgetHost) {
+      mountWorldGdpRaceWidget(gdpWidgetHost);
+    }
+
     if (!opts.skipYearReset) {
       pausePlayback();
       const targetYear =
@@ -1927,6 +1933,331 @@
   initMapSearch();
   initDynastyModule();
   initLineageModule();
+
+  let gdpRaceTimer = null;
+
+  function mountWorldGdpRaceWidget(host) {
+    if (gdpRaceTimer) {
+      clearInterval(gdpRaceTimer);
+      gdpRaceTimer = null;
+    }
+
+    const COLOR_MAP = {
+      中国: "#c83228",
+      印度: "#d47a24",
+      美国: "#2b5f9e",
+      英国: "#3b8bb0",
+      德国: "#4a5a6a",
+      日本: "#c94b64",
+      法国: "#5b76b8",
+      意大利: "#4d8a5a",
+      罗马帝国: "#a8362a",
+      阿拉伯帝国: "#2e8b6a",
+      奥斯曼帝国: "#256d54",
+      波斯: "#8e6a3a",
+      俄国: "#7d4e8c",
+      苏联: "#9e2b2b",
+      俄罗斯: "#7d4e8c",
+      西班牙: "#c98528",
+      巴西: "#3a9a65",
+      加拿大: "#b55046"
+    };
+
+    const SNAPSHOTS = [
+      {
+        year: "公元 1 年",
+        era: "西汉 · 古印度 · 罗马和平",
+        unit: "% 全球份额（Maddison PPP）",
+        note: "古典农耕鼎盛期：古印度与中国西汉合计占据全球 GDP 约 58%，地中海罗马帝国紧随其后。",
+        rows: [
+          { name: "印度", val: 32.9 },
+          { name: "中国", val: 26.2 },
+          { name: "罗马帝国", val: 21.5 },
+          { name: "波斯", val: 4.1 },
+          { name: "日本", val: 0.5 }
+        ]
+      },
+      {
+        year: "1000 年",
+        era: "北宋 · 印度诸国 · 阿拉伯黄金时代",
+        unit: "% 全球份额（Maddison PPP）",
+        note: "北宋商品经济爆发、交子与活字印刷问世，中国与印度稳居世界前二，伊斯兰世界与拜占庭繁荣。",
+        rows: [
+          { name: "印度", val: 28.9 },
+          { name: "中国", val: 22.7 },
+          { name: "阿拉伯帝国", val: 11.2 },
+          { name: "意大利", val: 2.3 },
+          { name: "法国", val: 2.2 },
+          { name: "日本", val: 2.7 },
+          { name: "英国", val: 0.7 }
+        ]
+      },
+      {
+        year: "1500 年",
+        era: "大明中叶 · 大航海前夜",
+        unit: "% 全球份额（Maddison PPP）",
+        note: "哥伦布刚抵达美洲，全球财富中心仍在亚洲：明朝以约四分之一世界份额高居第一。",
+        rows: [
+          { name: "中国", val: 24.9 },
+          { name: "印度", val: 24.4 },
+          { name: "意大利", val: 4.7 },
+          { name: "法国", val: 4.4 },
+          { name: "德国", val: 3.3 },
+          { name: "日本", val: 3.1 },
+          { name: "奥斯曼帝国", val: 2.7 },
+          { name: "英国", val: 1.1 }
+        ]
+      },
+      {
+        year: "1700 年",
+        era: "清康熙 · 莫卧儿巅峰 · 欧洲启蒙",
+        unit: "% 全球份额（Maddison PPP）",
+        note: "莫卧儿印度与康熙大清并驾齐驱，西欧靠大西洋贸易与殖民扩张开始加速追赶。",
+        rows: [
+          { name: "印度", val: 24.4 },
+          { name: "中国", val: 22.3 },
+          { name: "法国", val: 5.3 },
+          { name: "日本", val: 4.1 },
+          { name: "意大利", val: 3.9 },
+          { name: "德国", val: 3.7 },
+          { name: "英国", val: 2.9 },
+          { name: "俄国", val: 2.6 }
+        ]
+      },
+      {
+        year: "1820 年",
+        era: "工业革命爆发 · 大分流最后拐点",
+        unit: "% 全球份额（Maddison PPP）",
+        note: "清朝人口突破3.8亿最后一次以32.9%登顶，但英国凭借蒸汽机与近代金融开启全球逆转。",
+        rows: [
+          { name: "中国", val: 32.9 },
+          { name: "印度", val: 16.0 },
+          { name: "法国", val: 5.5 },
+          { name: "英国", val: 5.2 },
+          { name: "俄国", val: 5.4 },
+          { name: "德国", val: 3.9 },
+          { name: "日本", val: 3.0 },
+          { name: "美国", val: 1.8 }
+        ]
+      },
+      {
+        year: "1870 年",
+        era: "维多利亚“世界工厂”与美国工业腾飞",
+        unit: "% 全球份额（Maddison PPP）",
+        note: "大分流全面兑现：欧美工业国彻底拉开代差，英国与美国直追中国，德法俄同步工业化。",
+        rows: [
+          { name: "中国", val: 17.1 },
+          { name: "印度", val: 12.1 },
+          { name: "英国", val: 9.0 },
+          { name: "美国", val: 8.9 },
+          { name: "俄国", val: 7.5 },
+          { name: "德国", val: 6.5 },
+          { name: "法国", val: 6.5 },
+          { name: "意大利", val: 3.8 }
+        ]
+      },
+      {
+        year: "1913 年",
+        era: "一战前夜 · 美国登顶世界第一",
+        unit: "% 全球份额（Maddison PPP）",
+        note: "美国借第二次工业革命以压倒性优势稳居世界第一，德国超越英国成为欧洲第一工业强国。",
+        rows: [
+          { name: "美国", val: 18.9 },
+          { name: "中国", val: 8.8 },
+          { name: "德国", val: 8.7 },
+          { name: "俄国", val: 8.5 },
+          { name: "英国", val: 8.2 },
+          { name: "印度", val: 7.5 },
+          { name: "法国", val: 5.3 },
+          { name: "日本", val: 2.6 }
+        ]
+      },
+      {
+        year: "1960 年",
+        era: "冷战鼎盛 · 美苏两极与西欧复苏",
+        unit: "万亿美元（名义 GDP）",
+        note: "二战后美国占全球名义产出近40%；苏联重工业居全球第二；西欧与日本加速战后复兴。",
+        rows: [
+          { name: "美国", val: 0.54 },
+          { name: "苏联", val: 0.25 },
+          { name: "德国", val: 0.084 },
+          { name: "英国", val: 0.073 },
+          { name: "法国", val: 0.062 },
+          { name: "中国", val: 0.060 },
+          { name: "日本", val: 0.044 },
+          { name: "意大利", val: 0.040 }
+        ]
+      },
+      {
+        year: "1980 年",
+        era: "日本制造业奇迹 · 中国改革开放启幕",
+        unit: "万亿美元（名义 GDP）",
+        note: "日本稳居世界第二大经济体，联邦德国与法英紧随其后；中国刚刚启动改革开放（0.31万亿）。",
+        rows: [
+          { name: "美国", val: 2.86 },
+          { name: "日本", val: 1.13 },
+          { name: "苏联", val: 1.07 },
+          { name: "德国", val: 0.95 },
+          { name: "法国", val: 0.70 },
+          { name: "英国", val: 0.56 },
+          { name: "意大利", val: 0.48 },
+          { name: "中国", val: 0.31 }
+        ]
+      },
+      {
+        year: "1995 年",
+        era: "冷战结束 · 美元与日元泡沫高峰",
+        unit: "万亿美元（名义 GDP）",
+        note: "广场协议后日元飙升，日本名义 GDP 达 5.55 万亿（一度逼近美国的72%）；中国跃入世界前八。",
+        rows: [
+          { name: "美国", val: 7.64 },
+          { name: "日本", val: 5.55 },
+          { name: "德国", val: 2.59 },
+          { name: "法国", val: 1.60 },
+          { name: "英国", val: 1.35 },
+          { name: "意大利", val: 1.17 },
+          { name: "巴西", val: 0.77 },
+          { name: "中国", val: 0.73 }
+        ]
+      },
+      {
+        year: "2010 年",
+        era: "入世十年 · 中国历史性跃居世界第二",
+        unit: "万亿美元（名义 GDP）",
+        note: "2008全球金融危机后，中国凭完整产业链与基建于 2010 年正式超越日本，跃居全球第二大经济体！",
+        rows: [
+          { name: "美国", val: 15.05 },
+          { name: "中国", val: 6.09 },
+          { name: "日本", val: 5.76 },
+          { name: "德国", val: 3.42 },
+          { name: "法国", val: 2.65 },
+          { name: "英国", val: 2.49 },
+          { name: "巴西", val: 2.21 },
+          { name: "意大利", val: 2.13 }
+        ]
+      },
+      {
+        year: "2025 年",
+        era: "AI 与多极时代 · 美中双雄与印度跃升",
+        unit: "万亿美元（IMF 名义估算）",
+        note: "美国与人工智能科技驱动稳居第一，中国稳居第二（按购买力平价 PPP 居全球第一），德国重回第三，印度跻身全球前五。",
+        rows: [
+          { name: "美国", val: 29.8 },
+          { name: "中国", val: 19.2 },
+          { name: "德国", val: 4.74 },
+          { name: "日本", val: 4.18 },
+          { name: "印度", val: 4.10 },
+          { name: "英国", val: 3.73 },
+          { name: "法国", val: 3.21 },
+          { name: "意大利", val: 2.42 }
+        ]
+      }
+    ];
+
+    let idx = SNAPSHOTS.length - 1;
+    let playing = false;
+
+    host.innerHTML = `
+      <div class="gdp-race-head">
+        <div>
+          <span class="gdp-race-year" id="gdp-race-year"></span>
+          <span class="gdp-race-era" id="gdp-race-era"></span>
+        </div>
+        <div class="gdp-race-controls">
+          <button type="button" class="pill-btn active" id="gdp-play-btn">▶ 播放两千年排名演变</button>
+          <span class="gdp-race-unit" id="gdp-race-unit"></span>
+        </div>
+      </div>
+      <div class="gdp-year-pills" id="gdp-year-pills">
+        ${SNAPSHOTS.map((s, i) => `<button type="button" class="gdp-year-pill" data-gdp-idx="${i}">${s.year.replace(" 年", "").replace("公元 ", "AD")}</button>`).join("")}
+      </div>
+      <div class="gdp-bars-list" id="gdp-bars-list"></div>
+      <p class="gdp-race-note" id="gdp-race-note"></p>
+    `;
+
+    const yearEl = host.querySelector("#gdp-race-year");
+    const eraEl = host.querySelector("#gdp-race-era");
+    const unitEl = host.querySelector("#gdp-race-unit");
+    const listEl = host.querySelector("#gdp-bars-list");
+    const noteEl = host.querySelector("#gdp-race-note");
+    const playBtn = host.querySelector("#gdp-play-btn");
+    const pills = Array.from(host.querySelectorAll(".gdp-year-pill"));
+
+    const renderSnap = (i) => {
+      idx = Math.max(0, Math.min(SNAPSHOTS.length - 1, i));
+      const snap = SNAPSHOTS[idx];
+      const sorted = [...snap.rows].sort((a, b) => b.val - a.val);
+      const maxVal = sorted[0].val || 1;
+      const isPct = snap.unit.startsWith("%");
+
+      yearEl.textContent = snap.year;
+      eraEl.textContent = snap.era;
+      unitEl.textContent = `口径：${snap.unit}`;
+      noteEl.textContent = `💡 阶段解读：${snap.note}`;
+
+      pills.forEach((p, pi) => p.classList.toggle("active", pi === idx));
+
+      listEl.innerHTML = sorted
+        .map((r, rank) => {
+          const pct = Math.max(5, (r.val / maxVal) * 100);
+          const color = COLOR_MAP[r.name] || "#6c7a89";
+          const valText = isPct ? `${r.val.toFixed(1)}%` : `$${r.val.toFixed(2)} 万亿`;
+          return `
+            <div class="gdp-bar-row">
+              <span class="gdp-rank-num">#${rank + 1}</span>
+              <span class="gdp-country-name">${r.name}</span>
+              <div class="gdp-bar-track">
+                <div class="gdp-bar-fill" style="width:${pct.toFixed(1)}%;background:${color};"></div>
+              </div>
+              <span class="gdp-bar-val">${valText}</span>
+            </div>
+          `;
+        })
+        .join("");
+    };
+
+    pills.forEach((p) => {
+      p.addEventListener("click", () => {
+        if (playing) {
+          playing = false;
+          clearInterval(gdpRaceTimer);
+          gdpRaceTimer = null;
+          playBtn.textContent = "▶ 播放两千年排名演变";
+        }
+        renderSnap(Number(p.dataset.gdpIdx));
+      });
+    });
+
+    playBtn.addEventListener("click", () => {
+      if (playing) {
+        playing = false;
+        clearInterval(gdpRaceTimer);
+        gdpRaceTimer = null;
+        playBtn.textContent = "▶ 播放两千年排名演变";
+        return;
+      }
+      playing = true;
+      playBtn.textContent = "⏸ 暂停演变";
+      if (idx >= SNAPSHOTS.length - 1) renderSnap(0);
+      gdpRaceTimer = setInterval(() => {
+        if (!document.body.contains(host)) {
+          clearInterval(gdpRaceTimer);
+          gdpRaceTimer = null;
+          return;
+        }
+        if (idx >= SNAPSHOTS.length - 1) {
+          playing = false;
+          clearInterval(gdpRaceTimer);
+          gdpRaceTimer = null;
+          playBtn.textContent = "▶ 重播两千年排名演变";
+          return;
+        }
+        renderSnap(idx + 1);
+      }, 1350);
+    });
+
+    renderSnap(idx);
+  }
 
   // 统一 URL Hash 路由：支持每一卷/章节/图谱独立 URL，刷新页面或分享链接原样恢复，支持浏览器前进/后退
   function applyRouteFromHash(rawHash) {

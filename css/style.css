@@ -3994,6 +3994,138 @@ body.lineage-wide .lineage-view {
   color: #cbb99a;
 }
 
+/* 世界 GDP 两千年动态排行榜交互组件 */
+.gdp-race-widget {
+  margin: 12px 0 20px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffdf8 0%, #f6eddc 100%);
+  border: 1.5px solid rgba(184, 134, 45, 0.38);
+  box-shadow: 0 10px 26px rgba(34, 29, 23, 0.08);
+}
+
+.gdp-race-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gdp-race-year {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-cinnabar);
+  margin-right: 10px;
+}
+
+.gdp-race-era {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.gdp-race-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.gdp-race-unit {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.gdp-year-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.gdp-year-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 134, 45, 0.42);
+  background: #fffaf0;
+  color: #4d3b27;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.gdp-year-pill:hover,
+.gdp-year-pill.active {
+  background: #a82820;
+  border-color: #a82820;
+  color: #fff8ed;
+}
+
+.gdp-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gdp-bar-row {
+  display: grid;
+  grid-template-columns: 32px 86px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 10px;
+}
+
+.gdp-rank-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8c5a18;
+  font-variant-numeric: tabular-nums;
+}
+
+.gdp-country-name {
+  font-family: var(--font-serif);
+  font-size: 13.8px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.gdp-bar-track {
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(132, 116, 99, 0.14);
+  overflow: hidden;
+}
+
+.gdp-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gdp-bar-val {
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2c241b;
+  font-variant-numeric: tabular-nums;
+}
+
+.gdp-race-note {
+  margin: 0 !important;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(44, 95, 124, 0.08);
+  border-left: 3px solid var(--accent-azurite);
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+  color: #243e4f !important;
+}
+
 .chapter-artifact-badge {
   display: inline-block;
   padding: 2px 9px;

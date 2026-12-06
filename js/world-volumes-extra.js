@@ -1277,6 +1277,88 @@
           ]
         }
       ]
+    },
+
+    // === 专题：世界 GDP 排名两千年演变史 ===
+    {
+      id: "wvol_gdp",
+      volumeNumber: "GDP",
+      shortTitle: "世界GDP排名演变",
+      category: "culture",
+      coverImage: "assets/images/world_gdp.jpg",
+      volumeTitle: "世界 GDP 排名两千年演变史：从农耕东方双雄、西方大分流到现代全球格局",
+      eraSpan: "公元 1 年 — 公元 2025 年（Maddison 历史统计 × 现代 IMF/世行数据）",
+      accentColor: "#b87a24",
+      intro:
+        "人类两千年经济重心如何乾坤大挪移？在工业革命前长达 1800 年里，中国与印度轮流雄踞全球 GDP 榜首；1820 年后工业革命引爆“大分流”，英美德日相继领跑；而 1978 年以来中国与亚洲新兴经济体再度重塑世界经济版图。",
+      chapters: [
+        {
+          id: "world_gdp",
+          number: "专篇",
+          title: "两千年全球 GDP 排名变迁交互榜：农耕时代、大分流与当代经济竞速",
+          subtitle: "点击播放或切换年份，直观追踪公元 1 年至 2025 年世界前八大经济体的此消彼长",
+          era: "公元 1 年 — 公元 2025 年",
+          eraStart: 1,
+          eraEnd: 2025,
+          regionLabel: "中国 · 印度 · 欧洲 · 英国 · 美国 · 苏联 · 日本 · 德国",
+          image: "assets/images/world_gdp.jpg",
+          imageCaption: "两千年经济潮汐：农耕人口红利、工业能源革命、金融科技与改革开放，四次改写了世界 GDP 排行榜。",
+          accentColor: "#b87a24",
+          artifact: "world_gear",
+          artifactTitle: "工业蒸汽轮机与全球贸易齿轮意象",
+          artifactDesc: "从单位亩产驱动的农业 GDP，到煤炭蒸汽、电力芯片与 AI 驱动的现代 GDP，每一次生产力跃迁都重新洗牌世界排名。",
+          mapConfig: {
+            centerLonLat: [35.0, 30.0],
+            zoomDist: 10.8,
+            routes: [
+              {
+                name: "两千年世界经济重心大迁移轨迹（汉唐宋明中印 → 19世纪伦敦 → 20世纪纽约 → 21世纪中美欧亚多极）",
+                color: 0xe8bb66,
+                lonLats: [
+                  [114.35, 34.8], [78.04, 27.17], [-0.12, 51.5], [-74.0, 40.71], [121.47, 31.23]
+                ]
+              }
+            ],
+            markers: [
+              { name: "中国（公元1—1820长期居首 · 2010起稳居全球第二/PPP第一）", lonLat: [116.4, 39.9], color: 0xd95343 },
+              { name: "印度（古代与1700莫卧儿时期居首 · 2024跃升全球前五）", lonLat: [77.2, 28.61], color: 0xe8bb66 },
+              { name: "伦敦（1870工业革命“世界工厂”与金融霸主）", lonLat: [-0.12, 51.5], color: 0x4daac4 },
+              { name: "纽约（1890年代起美国超越英国登顶世界第一至今）", lonLat: [-74.0, 40.71], color: 0x2b5f9e },
+              { name: "东京（1968—2009年稳居世界第二经济体）", lonLat: [139.69, 35.69], color: 0x3fb381 }
+            ]
+          },
+          sections: [
+            {
+              heading: "互动动态排行榜：公元 1 年 — 2025 年世界主要经济体 GDP 排名演变",
+              paragraphs: [
+                "<div id=\"world-gdp-race-widget\" class=\"gdp-race-widget\"></div>",
+                "<strong>口径说明：</strong>1950 年以前采用经合组织（OECD）经济史大师<strong>安格斯·麦迪森（Angus Maddison）</strong>历史数据库估算的<strong>全球 GDP 占比（购买力平价 PPP 口径）</strong>；1960 年至 2025 年采用世界银行 / IMF 公布的<strong>名义 GDP（现价美元，单位：万亿美元）</strong>排名。对比两种口径能同时看清古代人口农业体量与现代汇率金融实力的真实差异。"
+              ]
+            },
+            {
+              heading: "四次历史大洗牌：决定世界 GDP 排名的底层引擎",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>历史阶段</th><th>全球 GDP 前三甲</th><th>核心驱动引擎与经济格局</th></tr></thead><tbody><tr><td><strong>农耕双雄时代</strong><br/>公元 1 年 — 1820 年</td><td><strong>1. 中国 / 印度（轮流第一）</strong><br/>3. 罗马帝国 → 阿拉伯 → 法国/西欧</td><td>农耕时代 GDP 几乎等价于<strong>人口 × 耕地 × 水利秩序</strong>：汉、唐、宋、明、清与印度孔雀/莫卧儿长期合计占全球 GDP 的 <strong>50%—60%</strong>（1820 年清嘉庆年间中国仍占全球约 32.9%，但人均已开始落后西欧）。</td></tr><tr><td><strong>“大分流”工业革命</strong><br/>1820 年 — 1913 年</td><td><strong>英国 → 美国（1890s 登顶）· 德国 · 中国/印度滑落</strong></td><td>英国凭煤炭蒸汽机与棉纺钢铁率先引爆第一次工业革命，人均产出飙升数十倍；随后<strong>美国与德国</strong>借电气、化工与内燃机第二次工业革命反超英国，东方古老农业帝国份额断崖式下跌。</td></tr><tr><td><strong>战后两极与东亚奇迹</strong><br/>1945 年 — 2000 年</td><td><strong>1. 美国</strong><br/>2. 苏联（1950s–80s）→ <strong>日本</strong>（1968起跃居第二）<br/>3. 联邦德国</td><td>二战后美国占全球名义 GDP 一度逾 40%，布雷顿森林体系确立美元霸权；日本与“亚洲四小龙”借战后制造业与半导体出口实现惊人追赶，1995 年日本名义 GDP 一度达到美国的七成，随后陷入泡沫破裂“失落三十年”。</td></tr><tr><td><strong>21 世纪全球再平衡</strong><br/>2001 年 — 2025 年</td><td><strong>1. 美国（~29万亿）</strong><br/><strong>2. 中国（~19万亿，PPP第一）</strong><br/>3. 德国 · 4. 日本 · 5. 印度</td><td>2001 年加入 WTO 后中国成为“世界工厂”与新能源/数字创新强国，2007 超德国、2010 超日本稳居世界第二；2023—2025 年德国受汇率及日本衰退影响重返第三，<strong>印度</strong>跃入前五，亚洲重新成为全球最大经济增量引擎。</td></tr></tbody></table></div>"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "1820 历史拐点", value: "中国占全球 GDP 约 32.9% 最后一次居首，随后工业革命引爆大分流" },
+            { label: "第一宝座易主", value: "1890 年代美国工业与 GDP 全面超越大英帝国，稳居名义第一至今" },
+            { label: "当代排名前五", value: "美国 · 中国 · 德国 · 日本 · 印度（2024–2025 名义美元口径）" }
+          ],
+          folklore: [
+            {
+              title: "经济学真相：1820 年大清 GDP 占全球三分之一，为什么二十年后鸦片战争却打不过英国？",
+              tag: "GDP 质量 · 经济史经典问答",
+              story:
+                "很多人看到麦迪森图表里 1820 年清朝 GDP 高居世界第一（约占全球 33%），英国还不到 6%，忍不住疑惑：经济体量大五倍怎么会被英国几千人打败？",
+              factCheck:
+                "经济学剖析：<strong>总量大 ≠ 工业化与人均剩余高！</strong>1820 年清朝 3.8 亿人口的 GDP 绝大多数是维持温饱的<strong>手工农业口粮</strong>，几乎没有多余工业产能；而当时仅 2100 万人口的英国已经掌握<strong>蒸汽动力、近代炼钢、现代银行公债与铁甲火炮</strong>——农业体量面对工业代差就像十万把锄头面对铁甲舰。这也解释了为何现代各国更看重<strong>人均 GDP、全要素生产率与高端产业结构</strong>。"
+            }
+          ]
+        }
+      ]
     }
   ];
 
@@ -1313,7 +1395,8 @@
       { id: "wm_reforms_world", year: 1698, title: "世界十大著名改革：梭伦、彼得大帝、明治维新到罗斯福新政", chapterId: "world_reforms", lonLat: [30.33, 59.93], summary: "危机倒逼下的制度破局，释放普通人创造力与法治预期是改革成败的核心分水岭。" },
       { id: "wm_computing_1936", year: 1936, title: "图灵机、晶体管、硅谷芯片与万维网（WWW）诞生", chapterId: "world_computing", lonLat: [-122.0, 37.38], summary: "八十年间人类把沙子变成集成千亿晶体管的芯片，将全球数十亿人连成数字世界。" },
       { id: "wm_ai_1956", year: 1956, title: "达特茅斯会议定名 AI，历经三起两落迈向大模型纪元", chapterId: "world_ai", lonLat: [-72.29, 43.7], summary: "从图灵测试、AlphaGo 第37手到 Transformer 与生成式大模型，重塑人类科研与千行百业。" },
-      { id: "wm_mongol_world", year: 1206, title: "成吉思汗建立蒙古帝国，三次西征与“蒙古和平”打通欧亚大陆", chapterId: "world_mongol", lonLat: [102.84, 47.2], summary: "人类史上最大连续陆地帝国，四大汗国联结东亚、中亚、中东与东欧，加速东西方技术与商贸大交流。" }
+      { id: "wm_mongol_world", year: 1206, title: "成吉思汗建立蒙古帝国，三次西征与“蒙古和平”打通欧亚大陆", chapterId: "world_mongol", lonLat: [102.84, 47.2], summary: "人类史上最大连续陆地帝国，四大汗国联结东亚、中亚、中东与东欧，加速东西方技术与商贸大交流。" },
+      { id: "wm_gdp_shift", year: 1820, title: "两千年世界 GDP 排名大转折：1820“大分流”至 2025 全球经济新格局", chapterId: "world_gdp", lonLat: [-0.12, 51.5], summary: "农耕时代中印占全球半壁江山，工业革命后英美德日领跑，21世纪中国与亚洲再度崛起重塑世界排名。" }
     );
   }
 })();
