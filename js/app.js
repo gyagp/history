@@ -88,7 +88,6 @@
     atlasSubtitle: document.getElementById("atlas-chapter-subtitle"),
     resetViewBtn: document.getElementById("atlas-reset-btn"),
     orbitToggleBtn: document.getElementById("atlas-orbit-btn"),
-    basemapSwitcher: document.getElementById("basemap-switcher"),
     artLightbox: document.getElementById("art-lightbox"),
     artLightboxImg: document.getElementById("art-lightbox-img"),
     artLightboxCaption: document.getElementById("art-lightbox-caption"),
@@ -1474,19 +1473,6 @@
     els.resetViewBtn.addEventListener("click", () => {
       if (atlas3D) atlas3D.resetView();
     });
-
-    if (els.basemapSwitcher) {
-      els.basemapSwitcher.querySelectorAll(".basemap-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.basemap;
-          if (!atlas3D || typeof atlas3D.setBasemap !== "function") return;
-          atlas3D.setBasemap(key);
-          els.basemapSwitcher.querySelectorAll(".basemap-btn").forEach((b) => {
-            b.classList.toggle("active", b === btn);
-          });
-        });
-      });
-    }
 
     els.orbitToggleBtn.addEventListener("click", () => {
       if (!atlas3D) return;

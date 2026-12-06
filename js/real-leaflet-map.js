@@ -107,15 +107,14 @@
       this.lastRenderedYear = null;
       this.defaultCenter = [36.5, 105.0];
       this.defaultZoom = 4.25;
-      this.activeBasemapKey = "terrain";
-      this.showRefLabels = true;
+      this.activeBasemapKey = "zh_admin";
       this.showTerritories = true;
 
-      // 创建真实地图实例（支持中国史与世界史独立视野与疆域）
+      // 创建真实地图实例（统一现代中文行政区划底图，支持中国史与世界史独立视野与疆域）
       this.map = L.map(this.container, {
         center: this.defaultCenter,
         zoom: this.defaultZoom,
-        minZoom: 2,
+        minZoom: 3,
         maxZoom: 12,
         zoomSnap: 0.25,
         zoomDelta: 0.5,
@@ -136,58 +135,20 @@
       L.control.zoom({ position: "bottomright" }).addTo(this.map);
       L.control.scale({ position: "bottomright", imperial: false, maxWidth: 96 }).addTo(this.map);
 
-      // 4 套真实地理底图瓦片（全部配合中文地名标注）
-      this.basemaps = {
-        terrain: L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 8,
-            maxNativeZoom: 8,
-            attribution: "真实地形 + 高德中文注记",
-            crossOrigin: true
-          }
-        ),
-        satellite: L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 12,
-            attribution: "真实卫星影像 + 高德中文注记",
-            crossOrigin: true
-          }
-        ),
-        zh_map: L.tileLayer(
-          "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
-          {
-            subdomains: ["1", "2", "3", "4"],
-            maxZoom: 12,
-            attribution: "高德中文标准地图",
-            crossOrigin: true
-          }
-        ),
-        natgeo: L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 12,
-            attribution: "真实地貌晕渲 + 高德中文注记",
-            crossOrigin: true
-          }
-        )
-      };
-
-      // 纯中文透明政区与地名注记叠加层
-      this.refOverlayLayer = L.tileLayer(
-        "https://wprd0{s}.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=1&scl=1&style=8&ltype=4",
+      // 唯一统一底图：现代中文标准行政区划图（含省界/国界/城市/公路，历史疆域叠加对照一目了然）
+      // 世界史低缩放（z=2）由高德 z=3 最小原生层平滑下采，避免全球缩小时出现空白瓦片
+      this.adminBaseLayer = L.tileLayer(
+        "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
         {
           subdomains: ["1", "2", "3", "4"],
+          minNativeZoom: 3,
           maxZoom: 12,
-          opacity: 0.92,
-          pane: "overlayPane",
+          attribution: "现代中文行政区划图 · 高德地图",
           crossOrigin: true
         }
       );
 
-      this.basemaps.terrain.addTo(this.map);
-      this.refOverlayLayer.addTo(this.map);
+      this.adminBaseLayer.addTo(this.map);
 
       // 图层分组
       this.territoryLayer = L.layerGroup().addTo(this.map);
@@ -195,7 +156,7 @@
       this.routeLayer = L.layerGroup().addTo(this.map);
       this.markerLayer = L.layerGroup().addTo(this.map);
 
-      // 预平滑并缓存当前模式所有历史疆域多边形（不再绘制阴山/贺兰山/400mm常驻线，亦无闪烁光点）
+      // 预平滑并缓存当前模式所有历史疆域多边形（无常驻线、无闪烁光点）
       this._prepareTerritoryCache();
       this.setYear(-209);
     }
@@ -209,13 +170,13 @@
       this._prepareTerritoryCache();
 
       if (this.scope === "world") {
-        this.map.setMinZoom(2);
+        this.map.setMinZoom(2.5);
         this.map.setMaxBounds([
           [-70, -178],
           [82, 178]
         ]);
         this.defaultCenter = (this.stData && this.stData.defaultCenter) || [28, 22];
-        this.defaultZoom = (this.stData && this.stData.defaultZoom) || 2.25;
+        this.defaultZoom = 2.75;
       } else {
         this.map.setMinZoom(3);
         this.map.setMaxBounds([
@@ -238,26 +199,8 @@
       }));
     }
 
-    setBasemap(key) {
-      if (!this.basemaps[key] || key === this.activeBasemapKey) return;
-      const oldLayer = this.basemaps[this.activeBasemapKey];
-      if (oldLayer && this.map.hasLayer(oldLayer)) {
-        this.map.removeLayer(oldLayer);
-      }
-      this.activeBasemapKey = key;
-      this.basemaps[key].addTo(this.map);
-      this.basemaps[key].bringToBack();
-
-      // 高德中文标准图自带完整中文标注；其余地形/卫星/地貌晕渲模式全部叠加高德纯中文注记层
-      if (key === "zh_map") {
-        if (this.map.hasLayer(this.refOverlayLayer)) {
-          this.map.removeLayer(this.refOverlayLayer);
-        }
-      } else {
-        if (this.showRefLabels && !this.map.hasLayer(this.refOverlayLayer)) {
-          this.refOverlayLayer.addTo(this.map);
-        }
-      }
+    setBasemap() {
+      // 统一使用现代中文行政区划底图，不再切换多套底图
     }
 
     toggleTerritories() {
