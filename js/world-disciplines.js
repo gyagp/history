@@ -1052,7 +1052,74 @@
     }
   ];
 
-  window.WORLD_VOLUMES = [...(window.WORLD_VOLUMES || []), ...DISCIPLINE_VOLUMES];
+  // 统一重整世界史 47 卷的精简四大卷目分类（加上卷首图谱共五大类，清晰不零碎）：
+  // 1) general（通史脉络，按时间顺序）  2) country（主要国家与帝国史）
+  // 3) culture（人文、艺术与专题史）    4) science（科学与前沿学科史）
+  const WORLD_CAT_MAP = {
+    // 一、世界通史（按时间演进排列）
+    wvol_egypt_meso: "general",
+    wvol_lost_civs: "general",
+    wvol_greece: "general",
+    wvol_rome: "general",
+    wvol_islam: "general",
+    wvol_great_empires: "general",
+    wvol_renaissance: "general",
+    wvol_voyages: "general",
+    wvol_industrial: "general",
+    wvol_empires19: "general",
+    wvol_ww12: "general",
+    wvol_coldwar: "general",
+    // 二、国家与帝国史
+    wvol_uk: "country",
+    wvol_usa: "country",
+    wvol_france: "country",
+    wvol_germany: "country",
+    wvol_japan: "country",
+    wvol_india: "country",
+    wvol_persia: "country",
+    wvol_korea: "country",
+    wvol_turkey: "country",
+    wvol_mongol: "country",
+    wvol_khwarazm: "country",
+    // 三、人文、经济与专题史
+    wvol_religion: "culture",
+    wvol_philosophy: "culture",
+    wvol_language: "culture",
+    wvol_music: "culture",
+    wvol_art: "culture",
+    wvol_silkroad: "culture",
+    wvol_money: "culture",
+    wvol_gdp: "culture",
+    wvol_reforms: "culture",
+    wvol_generals: "culture",
+    wvol_flags: "culture",
+    wvol_placenames: "culture",
+    // 四、科学与学科史
+    wvol_science: "science",
+    wvol_math: "science",
+    wvol_physics: "science",
+    wvol_chemistry: "science",
+    wvol_biology: "science",
+    wvol_medicine: "science",
+    wvol_epidemics: "science",
+    wvol_economics: "science",
+    wvol_psychology: "science",
+    wvol_astronomy_law: "science",
+    wvol_computing: "science",
+    wvol_ai: "science"
+  };
+
+  const WORLD_ORDER = Object.keys(WORLD_CAT_MAP);
+  const allWorld = [...(window.WORLD_VOLUMES || []), ...DISCIPLINE_VOLUMES];
+  allWorld.forEach((v) => {
+    if (WORLD_CAT_MAP[v.id]) v.category = WORLD_CAT_MAP[v.id];
+  });
+  allWorld.sort((a, b) => {
+    const ia = WORLD_ORDER.indexOf(a.id);
+    const ib = WORLD_ORDER.indexOf(b.id);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  });
+  window.WORLD_VOLUMES = allWorld;
 
   if (window.WORLD_SPACETIME_DATA && window.WORLD_SPACETIME_DATA.moments) {
     window.WORLD_SPACETIME_DATA.moments.push(

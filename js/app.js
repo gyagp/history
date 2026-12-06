@@ -256,10 +256,10 @@
     if (currentScope === "world") {
       return [
         { id: "all", label: "全部" },
-        { id: "ancient", label: "上古" },
-        { id: "early_mod", label: "近代" },
-        { id: "culture", label: "文化" },
-        { id: "country", label: "大国" }
+        { id: "general", label: "通史" },
+        { id: "country", label: "国家" },
+        { id: "culture", label: "人文专题" },
+        { id: "science", label: "科学学科" }
       ];
     }
     return [
@@ -848,13 +848,10 @@
       currentScope === "world"
         ? [
             { id: "atlas", label: "卷首与世界图谱" },
-            { id: "ancient", label: "文明古国与古典世界" },
-            { id: "medieval", label: "中世纪欧亚交锋" },
-            { id: "early_mod", label: "文艺复兴、大航海与近代" },
-            { id: "modern", label: "现当代世界" },
-            { id: "culture", label: "宗教、哲艺与货币专题" },
-            { id: "theme", label: "军事专题" },
-            { id: "country", label: "世界主要大国史" }
+            { id: "general", label: "世界通史脉络（上古→当代）" },
+            { id: "country", label: "主要国家与帝国史" },
+            { id: "culture", label: "人文、艺术与专题史" },
+            { id: "science", label: "科学与前沿学科史" }
           ]
         : [
             { id: "atlas", label: "卷首与全景图谱" },
