@@ -818,8 +818,21 @@ body.map-drawer-closed .book-reader:not(.is-welcome-mode) {
   padding: 26px clamp(28px, 3vw, 56px) 52px;
 }
 
+/* 宽屏下正文/表格/卡片尽享全宽，而 1376×768 章节插画居中限制在原生锐利尺寸以内，避免拉伸发虚 */
+body.map-drawer-closed .illustration-frame {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 body.map-drawer-closed .illustration-canvas {
-  max-height: 520px;
+  aspect-ratio: 16 / 9;
+  max-height: 585px;
+}
+
+.chapter-art-img,
+.welcome-scroll-img {
+  image-rendering: -webkit-optimize-contrast;
 }
 
 @keyframes pageFadeIn {
@@ -3804,8 +3817,8 @@ body.lineage-wide .lineage-view {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  filter: saturate(1.08) brightness(0.68);
-  animation: coverScrollDrift 36s ease-in-out infinite alternate;
+  filter: saturate(1.06) brightness(0.72);
+  transform: none;
 }
 
 /* 顶栏中国史 / 世界史独立切换胶囊 */
