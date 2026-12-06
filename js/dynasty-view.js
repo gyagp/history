@@ -611,6 +611,30 @@
         </div>`
         : "";
 
+      const fallHtml = dyn.fallCauses
+        ? `
+        <div class="dyn-fall-box">
+          <div class="dyn-fall-head">
+            <strong>📉 灭亡原因深度剖析（政治 · 经济 · 军事/外部）</strong>
+            ${dyn.fallCauses.tag ? `<span class="dyn-fall-tag">${dyn.fallCauses.tag}</span>` : ""}
+          </div>
+          <div class="dyn-fall-grid">
+            <div class="dyn-fall-item">
+              <span class="dyn-fall-dim">🏛 政治制度</span>
+              <p>${dyn.fallCauses.political}</p>
+            </div>
+            <div class="dyn-fall-item">
+              <span class="dyn-fall-dim">💰 经济民生</span>
+              <p>${dyn.fallCauses.economic}</p>
+            </div>
+            <div class="dyn-fall-item">
+              <span class="dyn-fall-dim">⚔ 军事与外部</span>
+              <p>${dyn.fallCauses.military}</p>
+            </div>
+          </div>
+        </div>`
+        : "";
+
       const overlapDetailHtml = dyn.overlapNote
         ? `
         <div class="dyn-overlap-detail">
@@ -646,6 +670,7 @@
 
         ${overlapDetailHtml}
         ${riseHtml}
+        ${fallHtml}
 
         <p class="dyn-summary-text">${dyn.summary}</p>
 

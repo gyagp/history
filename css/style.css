@@ -3312,6 +3312,69 @@ body.lineage-wide .lineage-view {
   color: var(--ink-primary);
 }
 
+/* 朝代“灭亡原因”政治/经济/军事三维剖析卡 */
+.dyn-fall-box {
+  margin-bottom: 14px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(44, 95, 124, 0.06), rgba(92, 111, 130, 0.1));
+  border-left: 3.5px solid var(--accent-azurite);
+}
+
+.dyn-fall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: #1f4860;
+}
+
+.dyn-fall-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(44, 95, 124, 0.13);
+  color: #1d4a63;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dyn-fall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dyn-fall-item {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.85);
+  border: 1px solid rgba(44, 95, 124, 0.18);
+}
+
+.dyn-fall-dim {
+  display: inline-block;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #24506b;
+}
+
+.dyn-fall-item p {
+  font-size: 12.8px;
+  line-height: 1.72;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+@media (max-width: 920px) {
+  .dyn-fall-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .dyn-mini-rise {
   font-size: 10.5px;
   color: var(--accent-cinnabar);
