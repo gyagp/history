@@ -1723,18 +1723,82 @@
       )
       .join("");
 
-    const folkloreHtml = (ch.folklore || [])
-      .map(
-        (item) => `
-      <article class="folklore-card">
+    function classifyExtraCard(item) {
+      if (item.kind === "trivia" || item.kind === "folklore") return item.kind;
+      const title = item.title || "";
+      const tag = item.tag || "";
+      const fc = item.factCheck || "";
+      const combo = `${title} ${tag}`;
+      const fcHead = fc.slice(0, 38);
+
+      // 明确判定为虚构/传闻/演义/谣言/辟谣 -> 非史实野史
+      if (
+        /纯属|无稽之谈|虚构|误读|艺术加工|浪漫传说|神话|谣言|辟谣|并非正史|不实|杜撰|并非如此|借机|移花接木/.test(fcHead) ||
+        /野史演义|野史神话|民间传说|志怪野史|演义|评书|谣言|辟谣|悬案|谜案|秘闻|绯闻/.test(combo)
+      ) {
+        // 特例：明确写明“这不是野史/确凿记载/千真万确”且并非辟谣演义的，归为真实冷知识
+        if (/这不是野史|确凿记载于正史|《晋书·惠帝纪》/.test(fcHead)) {
+          return "trivia";
+        }
+        return "folklore";
+      }
+
+      // 明确有史实、考古、科学、语言学、经济学、战史等实证支撑 -> 真实历史冷知识
+      if (
+        /千真万确|完全正确|确凿|真实|考古实证|确有其事|真有其事|确载于|语言学真相|经济学剖析|军事史剖析|旗帜学考证|史学佳话|地缘战略剖析|文化解读|史实/.test(fcHead) ||
+        /冷知识|考古|科学|实证|史实|真相|真史|黑科技|瞬间|源流|溯源|词源|起源|法学|医学|天文|音乐|建筑|职场/.test(combo)
+      ) {
+        return "trivia";
+      }
+
+      if (/野史|传闻|奇案|趣谈/.test(combo)) return "folklore";
+      return "trivia";
+    }
+
+    const extraCards = (ch.folklore || []).map((item) => {
+      const kind = classifyExtraCard(item);
+      const isTrivia = kind === "trivia";
+      const displayTitle = isTrivia
+        ? (item.title || "").replace(/^野史冷知识[:：]/, "历史冷知识：").replace(/^野史[^：:]*[:：]/, "历史冷知识：")
+        : item.title || "";
+      const cleanFact = (item.factCheck || "").replace(/^(?:正史考辨|历史考辨|考古考辨|考古实证|学术考辨|语言学真相|经济学剖析|军事史剖析|旗帜学考证|地缘战略剖析|文化解读|史学佳话|考古真相|史学真相)[:：]/, "");
+      return { item, kind, isTrivia, displayTitle, cleanFact };
+    });
+
+    const hasTrivia = extraCards.some((c) => c.isTrivia);
+    const hasFolklore = extraCards.some((c) => !c.isTrivia);
+    const extraSectionHeading =
+      hasTrivia && hasFolklore
+        ? "📚 史海拾遗 · 历史冷知识（真实史实）与野史演义（非史实）分栏标注"
+        : hasTrivia
+          ? "💡 历史冷知识 · 有据可查的真实史实"
+          : "⚠ 野史与演义考辨 · 非史实（已附正史对照）";
+
+    const folkloreHtml = extraCards
+      .map(({ item, isTrivia, displayTitle, cleanFact }) =>
+        isTrivia
+          ? `
+      <article class="folklore-card is-trivia-card">
         <div class="folklore-header">
-          <span class="folklore-stamp">⚠ 野史标注</span>
+          <span class="folklore-stamp is-trivia-stamp">💡 历史冷知识 · 真实史实</span>
+          <span class="folklore-tag is-trivia-tag">${item.tag}</span>
+        </div>
+        <div class="folklore-title">${displayTitle}</div>
+        <p class="folklore-story">${item.story}</p>
+        <div class="factcheck-box is-trivia-box">
+          <strong>【史实佐证】</strong>${cleanFact}
+        </div>
+      </article>`
+          : `
+      <article class="folklore-card is-folklore-card">
+        <div class="folklore-header">
+          <span class="folklore-stamp">⚠ 野史 / 演义（非史实）</span>
           <span class="folklore-tag">${item.tag}</span>
         </div>
-        <div class="folklore-title">${item.title}</div>
+        <div class="folklore-title">${displayTitle}</div>
         <p class="folklore-story">${item.story}</p>
         <div class="factcheck-box">
-          <strong>【正史考辨】</strong>${item.factCheck.replace(/^正史[^：]*：/, "")}
+          <strong>【正史考辨】</strong>${cleanFact}
         </div>
       </article>`
       )
@@ -1796,7 +1860,7 @@
 
         <section class="folklore-block">
           <div class="folklore-section-title">
-            <h3>🏮 史海拾遗 · 野史与演义（已与正史区分标注）</h3>
+            <h3 class="${hasTrivia && !hasFolklore ? "is-trivia-heading" : ""}">${extraSectionHeading}</h3>
           </div>
           ${folkloreHtml}
         </section>

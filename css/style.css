@@ -1083,6 +1083,35 @@ body.map-drawer-closed .illustration-canvas {
   gap: 8px;
 }
 
+.folklore-section-title h3.is-trivia-heading {
+  color: #1f5c6e;
+}
+
+.folklore-card.is-trivia-card {
+  background: linear-gradient(135deg, #f4fbfb 0%, #eaf4f6 100%);
+  border: 1.5px solid rgba(31, 92, 110, 0.36);
+  box-shadow: 0 6px 20px rgba(31, 92, 110, 0.07);
+}
+
+.folklore-stamp.is-trivia-stamp {
+  background: linear-gradient(135deg, #1f6478, #194d60);
+  color: #f3fbfc;
+}
+
+.folklore-tag.is-trivia-tag {
+  color: #1c5769;
+  background: rgba(31, 100, 120, 0.11);
+}
+
+.folklore-card.is-trivia-card .folklore-title {
+  color: #153945;
+}
+
+.factcheck-box.is-trivia-box {
+  background: rgba(31, 100, 120, 0.09);
+  border-left-color: #1f6478;
+}
+
 .folklore-card {
   position: relative;
   border-radius: 12px;
