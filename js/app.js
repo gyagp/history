@@ -555,7 +555,7 @@
     document.body.classList.add("map-drawer-open");
     if (els.toggleMapDrawerBtn) {
       els.toggleMapDrawerBtn.classList.add("active");
-      els.toggleMapDrawerBtn.textContent = "🗺 隐藏地图";
+      els.toggleMapDrawerBtn.innerHTML = '🗺 隐藏地图 <kbd class="kbd-hint">M</kbd>';
     }
     setTimeout(() => {
       if (atlas3D) atlas3D.resize();
@@ -697,7 +697,7 @@
     document.body.classList.add("map-drawer-closed");
     if (els.toggleMapDrawerBtn) {
       els.toggleMapDrawerBtn.classList.remove("active");
-      els.toggleMapDrawerBtn.textContent = "🗺 显示地图";
+      els.toggleMapDrawerBtn.innerHTML = '🗺 显示地图 <kbd class="kbd-hint">M</kbd>';
     }
     setTimeout(() => {
       if (dynastyView && typeof dynastyView.resize === "function") dynastyView.resize();
@@ -1883,13 +1883,19 @@
       if (els.sidebarSearchInput) els.sidebarSearchInput.focus();
       return;
     }
+    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.code === "KeyM" || e.key.toLowerCase() === "m")) {
+      e.preventDefault();
+      toggleMapDrawer();
+      return;
+    }
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (e.key === "/") {
       e.preventDefault();
       if (els.sidebarSearchInput) els.sidebarSearchInput.focus();
       return;
     }
-    if (e.key.toLowerCase() === "m") {
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.code === "KeyM" || e.key.toLowerCase() === "m")) {
+      e.preventDefault();
       toggleMapDrawer();
       return;
     }
