@@ -313,7 +313,12 @@
     ["达特茅斯会议", "Dartmouth Workshop"],
     ["图灵测试", "Turing Test"],
     ["深度学习", "Deep Learning"],
-    ["规模定律", "Scaling Laws"]
+    ["规模定律", "Scaling Laws"],
+    ["蒙古和平", "Pax Mongolica"],
+    ["大扎撒", "Yassa"],
+    ["金帐汗国", "Golden Horde"],
+    ["马可·波罗", "Marco Polo"],
+    ["伊本·白图泰", "Ibn Battuta"]
   ];
 
   // 仅处理 HTML 字符串中的文本节点（跳过标签属性、已存在的 <ruby> 或 <code> 标签）

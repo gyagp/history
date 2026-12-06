@@ -112,6 +112,10 @@
           end,
           color: d.color || (fn && fn.color) || "#8c6d46",
           featured: !!(fn && fn.featured),
+          isNonHan: !!d.isNonHan,
+          isMixedEthnic: !!d.isMixedEthnic,
+          ethnicityTag: d.ethnicityTag || "",
+          ethnicityShort: d.ethnicityShort || "",
           dyn: d
         };
       });
@@ -193,6 +197,15 @@
         </div>`
         : "";
 
+      const ethnicLegendHtml = !isWorld
+        ? `
+        <div class="dyn-tl-legend">
+          <span class="dyn-legend-item"><i class="dyn-legend-swatch is-han"></i>华夏 / 汉族主导王朝</span>
+          <span class="dyn-legend-item"><i class="dyn-legend-swatch is-nonhan"></i>非汉族主导朝代（北朝鲜卑 · 辽契丹/西夏党项/金女真 · 元蒙古 · 清满洲）</span>
+          <span class="dyn-legend-item"><i class="dyn-legend-swatch is-mixed"></i>含非汉族政权（五代后唐/后晋/后汉为沙陀突厥）</span>
+        </div>`
+        : "";
+
       this.flowHost.innerHTML = `
         <div class="dyn-tl-toolbar">
           <div class="dyn-tl-live" id="dyn-tl-live">
@@ -205,6 +218,7 @@
             <button type="button" class="st-zoom-btn dyn-tl-zoom-reset" title="恢复全史总览">全览</button>
           </div>
         </div>
+        ${ethnicLegendHtml}
         <div class="dyn-tl-viewport" id="dyn-tl-viewport">
           <div class="dyn-tl-canvas" id="dyn-tl-canvas"></div>
         </div>
@@ -283,7 +297,7 @@
           })
           .join("");
 
-        // 真实时间长度朝代条
+        // 真实时间长度朝代条（非汉族朝代使用淡紫斜纹底 + 虚线边框 + 族群标识，一眼区分）
         const barsSvg = placed
           .map((n) => {
             const x1 = yearToX(n.start);
@@ -295,11 +309,25 @@
             const isSel = n.id === this.selectedId;
             const labelInside = drawW >= 46;
             const showYears = drawW >= 106;
-            const textLabel = drawW >= 82 ? n.label : n.shortLabel;
+            const baseText = drawW >= 82 ? n.label : n.shortLabel;
+            const textLabel = n.isNonHan && drawW >= 62 ? `⚑ ${baseText}` : baseText;
+            const subLine = n.isNonHan && n.ethnicityShort
+              ? `${n.ethnicityShort} · ${n.years}`
+              : n.isMixedEthnic && n.ethnicityShort
+                ? `${n.ethnicityShort} · ${n.years}`
+                : n.years;
+            const rectFill = isSel
+              ? "#ffe8bd"
+              : n.isNonHan
+                ? "url(#dyn-nonhan-hatch)"
+                : n.isMixedEthnic
+                  ? "url(#dyn-mixed-hatch)"
+                  : "#fffcf5";
+            const rectDash = n.isNonHan ? "5 2.5" : n.isMixedEthnic ? "3 2" : "none";
 
             return `
-              <g class="dyn-flow-node ${isSel ? "is-selected" : ""}" data-dyn-id="${n.id}" style="cursor:pointer;">
-                <title>${n.label}（${n.years}，历时约 ${n.end - n.start} 年）</title>
+              <g class="dyn-flow-node ${isSel ? "is-selected" : ""} ${n.isNonHan ? "is-nonhan" : ""}" data-dyn-id="${n.id}" style="cursor:pointer;">
+                <title>${n.label}（${n.years}，历时约 ${n.end - n.start} 年）${n.ethnicityTag ? " · " + n.ethnicityTag : ""}</title>
                 <rect
                   class="dyn-flow-rect"
                   x="${x1.toFixed(1)}"
@@ -307,9 +335,10 @@
                   width="${drawW.toFixed(1)}"
                   height="${barH}"
                   rx="6"
-                  fill="${isSel ? "#ffe8bd" : "#fffcf5"}"
-                  stroke="${n.color}"
-                  stroke-width="${isSel ? 2.8 : 1.8}"
+                  fill="${rectFill}"
+                  stroke="${n.isNonHan ? "#6b3f96" : n.color}"
+                  stroke-width="${isSel ? 2.8 : n.isNonHan ? 2.1 : 1.8}"
+                  stroke-dasharray="${rectDash}"
                 />
                 <rect
                   x="${x1.toFixed(1)}"
@@ -317,20 +346,20 @@
                   width="${Math.min(5, drawW).toFixed(1)}"
                   height="${barH}"
                   rx="2"
-                  fill="${n.color}"
+                  fill="${n.isNonHan ? "#6b3f96" : n.color}"
                 />
                 ${
                   labelInside
                     ? `<text x="${(x1 + drawW / 2 + 2).toFixed(1)}" y="${showYears ? y + 13 : y + 20}" text-anchor="middle"
-                         fill="${isSel ? n.color : "#241e18"}" font-size="${drawW >= 72 ? 11.5 : 10.5}" font-weight="700" font-family="serif">${textLabel}</text>
+                         fill="${isSel ? n.color : n.isNonHan ? "#4b2470" : "#241e18"}" font-size="${drawW >= 72 ? 11.5 : 10.5}" font-weight="700" font-family="serif">${textLabel}</text>
                        ${
                          showYears
-                           ? `<text x="${(x1 + drawW / 2 + 2).toFixed(1)}" y="${y + 26}" text-anchor="middle" fill="#6f5f4e" font-size="8.6">${n.years}</text>`
+                           ? `<text x="${(x1 + drawW / 2 + 2).toFixed(1)}" y="${y + 26}" text-anchor="middle" fill="${n.isNonHan ? "#633b8a" : "#6f5f4e"}" font-size="8.4">${subLine}</text>`
                            : ""
                        }`
                     : `<text x="${(x1 + drawW + 4).toFixed(1)}" y="${y + 20}" text-anchor="start"
-                         fill="${n.color}" font-size="10.5" font-weight="700" font-family="serif"
-                         paint-order="stroke" stroke="#fffbf2" stroke-width="3">${n.shortLabel}</text>`
+                         fill="${n.isNonHan ? "#5b2f86" : n.color}" font-size="10.5" font-weight="700" font-family="serif"
+                         paint-order="stroke" stroke="#fffbf2" stroke-width="3">${n.isNonHan ? "⚑" + n.shortLabel : n.shortLabel}</text>`
                 }
               </g>
             `;
@@ -340,6 +369,16 @@
         canvasEl.style.width = `${W}px`;
         canvasEl.innerHTML = `
           <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="dynasty-flow-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="真实年份时间轴朝代演进图">
+            <defs>
+              <pattern id="dyn-nonhan-hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                <rect width="8" height="8" fill="#f3ebf9" />
+                <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(107, 63, 150, 0.2)" stroke-width="2.5" />
+              </pattern>
+              <pattern id="dyn-mixed-hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                <rect width="8" height="8" fill="#fbf4e9" />
+                <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(140, 92, 168, 0.16)" stroke-width="2" />
+              </pattern>
+            </defs>
             <line x1="${padX}" y1="${padTop - 8}" x2="${W - padX}" y2="${padTop - 8}" stroke="#b89f7d" stroke-width="1.4" />
             ${laneBgSvg}
             ${overlapBandsSvg}
@@ -491,11 +530,18 @@
       this.gridHost.innerHTML = list
         .map(
           (d) => `
-        <button type="button" class="dyn-mini-card ${d.id === this.selectedId ? "active" : ""}" data-dyn-id="${d.id}" style="--dyn-color:${d.color};">
+        <button type="button" class="dyn-mini-card ${d.id === this.selectedId ? "active" : ""} ${d.isNonHan ? "is-nonhan-card" : ""}" data-dyn-id="${d.id}" style="--dyn-color:${d.color};">
           <div class="dyn-mini-top">
             <span class="dyn-mini-guohao">${d.guohao.split("（")[0]}</span>
             <span class="dyn-mini-dur">${d.duration.split("（")[0]}</span>
           </div>
+          ${
+            d.isNonHan
+              ? `<div class="dyn-mini-ethnic is-nonhan" title="${d.ethnicityTag || ""}">⚑ ${d.ethnicityShort || "非汉族政权"}</div>`
+              : d.isMixedEthnic
+                ? `<div class="dyn-mini-ethnic is-mixed" title="${d.ethnicityTag || ""}">⚑ ${d.ethnicityShort || "含非汉族政权"}</div>`
+                : ""
+          }
           <div class="dyn-mini-period">${d.period}</div>
           <div class="dyn-mini-meta">都城：${d.capital.split("（")[0]} · 姓氏：${d.surname.split("（")[0]}</div>
           ${d.riseType ? `<div class="dyn-mini-rise">⚔ ${d.riseType}</div>` : ""}
@@ -572,10 +618,17 @@
         </div>`
         : "";
 
+      const ethnicBadgeHtml = dyn.ethnicityTag
+        ? `<span class="dyn-ethnic-pill ${dyn.isNonHan ? "is-nonhan" : "is-mixed"}">⚑ ${dyn.ethnicityTag}</span>`
+        : "";
+
       const rawDetailHtml = `
         <div class="dyn-detail-header">
           <div>
-            <span class="dyn-color-pill" style="background:${dyn.color};">国号：${dyn.guohao}</span>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;">
+              <span class="dyn-color-pill" style="background:${dyn.color};">国号：${dyn.guohao}</span>
+              ${ethnicBadgeHtml}
+            </div>
             <h3 class="dyn-detail-title">${dyn.title}</h3>
             <div class="dyn-detail-period">⏳ ${dyn.period}（享国 ${dyn.duration}）</div>
           </div>

@@ -25,6 +25,7 @@
       { id: "w_rome", label: "罗马帝国", years: "前509—476", x: 382, y: 182, w: 100, color: "#c23b2b" },
       { id: "w_byzantine", label: "拜占庭", years: "395—1453", x: 525, y: 112, w: 88, color: "#7e5a8c" },
       { id: "w_arab", label: "阿拉伯帝国", years: "632—1258", x: 525, y: 245, w: 98, color: "#2e8b6a" },
+      { id: "w_mongol", label: "蒙古帝国（四大汗国）", years: "1206—1368", x: 600, y: 180, w: 108, color: "#a85624" },
       { id: "w_ottoman", label: "奥斯曼帝国", years: "1299—1922", x: 672, y: 245, w: 100, color: "#256d54" },
       { id: "w_europe", label: "文艺复兴·大航海", years: "1400—1760", x: 672, y: 112, w: 122, color: "#c98528" },
       { id: "w_britain", label: "工业革命·大英", years: "1760—1945", x: 836, y: 182, w: 116, color: "#2f6b9e" },
@@ -138,6 +139,22 @@
         emperors: [
           { title: "黄金时代哈里发", name: "哈伦·拉希德", eraName: "阿拔斯巅峰", reign: "786—809", note: "《一千零一夜》时代背景，巴格达成为当时与长安并肩的世界大都会。" },
           { title: "智慧宫创立者", name: "马蒙", eraName: "百年翻译运动", reign: "813—833", note: "重金译介柏拉图、亚里士多德与印度天文数学典籍。" }
+        ]
+      },
+      {
+        id: "w_mongol", eraGroup: "medieval", guohao: "大蒙古国（大元 + 钦察/察合台/伊儿/窝阔台四大汗国）", title: "蒙古帝国",
+        period: "公元 1206 年 — 公元 1368 年", duration: "162 年（部分汗国延续更久）", surname: "孛儿只斤氏",
+        capital: "哈拉和林 → 大都（北京）· 萨莱 · 大不里士", founder: "成吉思汗（铁木真）", color: "#a85624",
+        atlasYear: 1260, atlasLonLat: [72.0, 44.0], volumeId: "wvol_mongol",
+        riseType: "统一草原诸部 · 三次西征横扫欧亚",
+        howGainedPower: "1206年铁木真以千户制与《大扎撒》法典整合蒙古各部，借超强机动骑兵、严密情报与攻城工程兵发动三次西征，数十年间横扫东亚、中亚、中东与东欧，建成人类史上疆域最辽阔的连续陆地帝国。",
+        summary: "既以铁血征服终结阿拔斯王朝并重塑东欧俄罗斯格局，又以“蒙古和平”与欧亚大驿站打通首次陆上全球化，加速火药、印刷术西传与马可·波罗东游。",
+        emperorNote: "代表大汗与汗国雄主",
+        emperors: [
+          { title: "太祖成吉思汗", name: "铁木真", eraName: "大蒙古国", reign: "1206—1227", note: "统一蒙古高原，颁行《大扎撒》，发动首次西征灭花剌子模。" },
+          { title: "钦察汗国创建者", name: "拔都", eraName: "金帐汗国", reign: "1242—1255", note: "统帅长子西征席卷俄罗斯、波兰与匈牙利，建立金帐汗国。" },
+          { title: "伊儿汗国创建者", name: "旭烈兀", eraName: "伊儿汗国", reign: "1256—1265", note: "1258年攻克巴格达灭阿拔斯王朝，开启波斯伊儿汗时代。" },
+          { title: "元世祖大汗", name: "忽必烈", eraName: "大元帝国", reign: "1260—1294", note: "定都大都（北京），统一中国，接待马可·波罗开启“蒙古和平”鼎盛期。" }
         ]
       },
       {
