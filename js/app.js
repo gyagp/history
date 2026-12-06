@@ -1890,6 +1890,12 @@
       mountWorldGdpRaceWidget(gdpWidgetHost);
     }
 
+    // 世界各国国旗与相似国旗对比组件挂载
+    const flagsWidgetHost = document.getElementById("world-flags-widget-host");
+    if (flagsWidgetHost && typeof window.mountWorldFlagsWidget === "function") {
+      window.mountWorldFlagsWidget(flagsWidgetHost);
+    }
+
     if (!opts.skipYearReset) {
       pausePlayback();
       const targetYear =
