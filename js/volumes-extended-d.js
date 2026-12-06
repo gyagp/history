@@ -961,7 +961,7 @@
             }
           ],
           keyFacts: [
-            { label: "春秋五霸", value: "齐桓公 · 晋文公 · 秦穆公 · 楚庄王 · 宋襄公/吴越" },
+            { label: "春秋五霸", value: "齐桓公、晋文公、秦穆公、楚庄王、宋襄公/吴越" },
             { label: "战争风格", value: "贵族战车礼仪战，争“盟主”霸权为主" },
             { label: "思想丰碑", value: "孔子创私学儒家 · 老子著《道德经》· 孙武著兵法" }
           ],
@@ -1046,7 +1046,7 @@
           ],
           keyFacts: [
             { label: "战国七雄口诀", value: "齐楚秦燕赵魏韩，东南西北到中央" },
-            { label: "四大名将", value: "白起 · 王翦 · 廉颇 · 李牧" },
+            { label: "四大名将", value: "白起、王翦、廉颇、李牧" },
             { label: "思想绝峰", value: "齐国稷下学宫 · 孟庄荀墨韩非屈原群星璀璨" }
           ],
           folklore: [
@@ -1112,7 +1112,7 @@
             {
               heading: "一张全景表看懂“九流十家”核心主张与处世哲学",
               paragraphs: [
-                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>学派</th><th>代表人物</th><th>核心关键词与名句</th><th>治国与人生方案</th></tr></thead><tbody><tr><td><strong>儒家</strong></td><td><strong>孔子 · 孟子 · 荀子</strong></td><td>仁、义、礼、智、信 · “民为贵，社稷次之，君为轻”</td><td>主张德治礼教、修身齐家治国平天下；孟子倡性善，荀子倡性恶礼法兼修</td></tr><tr><td><strong>道家</strong></td><td><strong>老子 · 庄子</strong></td><td>道法自然 · 无为而治 · 逍遥游</td><td>主张顺应规律、休养生息、超越功名利禄的精神绝对自由，为中国文人失意时的精神港湾</td></tr><tr><td><strong>墨家</strong></td><td><strong>墨子</strong></td><td>兼爱 · 非攻 · 尚贤 · 节用</td><td>底层工匠与侠客组成的超前科学派：主张人人平等互爱、反对侵略，精通<strong>小孔成像光学、杠杆力学与守城黑科技</strong></td></tr><tr><td><strong>法家</strong></td><td><strong>商鞅 · 申不害 · 慎到 · 韩非</strong></td><td>法、术、势 · 赏罚分明、王子犯法与庶民同罪</td><td>最讲究效率与富国强兵的实用主义，助秦统一六国，却因缺乏仁慈弹性导致秦二世而亡</td></tr><tr><td><strong>兵家</strong></td><td><strong>孙武 · 吴起 · 孙膑</strong></td><td>知彼知己、百战不殆 · 不战而屈人之兵</td><td>把战争上升为政治、经济、心理与情报的综合系统科学</td></tr><tr><td><strong>名家 / 纵横 / 阴阳 / 杂家</strong></td><td><strong>公孙龙 · 惠施 · 苏秦张仪 · 邹衍 · 吕不韦</strong></td><td>白马非马 · 合纵连横 · 五行生克 · 《吕氏春秋》</td><td>分别开创中国古代形式逻辑辩论、外交地缘博弈学与自然宇宙观</td></tr></tbody></table></div>",
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>学派</th><th>代表人物</th><th>核心关键词与名句</th><th>治国与人生方案</th></tr></thead><tbody><tr><td><strong>儒家</strong></td><td><strong>孔子、孟子、荀子</strong></td><td>仁、义、礼、智、信 · “民为贵，社稷次之，君为轻”</td><td>主张德治礼教、修身齐家治国平天下；孟子倡性善，荀子倡性恶礼法兼修</td></tr><tr><td><strong>道家</strong></td><td><strong>老子、庄子</strong></td><td>道法自然 · 无为而治 · 逍遥游</td><td>主张顺应规律、休养生息、超越功名利禄的精神绝对自由，为中国文人失意时的精神港湾</td></tr><tr><td><strong>墨家</strong></td><td><strong>墨子</strong></td><td>兼爱 · 非攻 · 尚贤 · 节用</td><td>底层工匠与侠客组成的超前科学派：主张人人平等互爱、反对侵略，精通<strong>小孔成像光学、杠杆力学与守城黑科技</strong></td></tr><tr><td><strong>法家</strong></td><td><strong>商鞅、申不害、慎到、韩非</strong></td><td>法、术、势 · 赏罚分明、王子犯法与庶民同罪</td><td>最讲究效率与富国强兵的实用主义，助秦统一六国，却因缺乏仁慈弹性导致秦二世而亡</td></tr><tr><td><strong>兵家</strong></td><td><strong>孙武、吴起、孙膑</strong></td><td>知彼知己、百战不殆 · 不战而屈人之兵</td><td>把战争上升为政治、经济、心理与情报的综合系统科学</td></tr><tr><td><strong>名家 / 纵横 / 阴阳 / 杂家</strong></td><td><strong>公孙龙、惠施、苏秦张仪、邹衍、吕不韦</strong></td><td>白马非马 · 合纵连横 · 五行生克 · 《吕氏春秋》</td><td>分别开创中国古代形式逻辑辩论、外交地缘博弈学与自然宇宙观</td></tr></tbody></table></div>",
                 "汉武帝采纳董仲舒“罢黜百家、独尊儒术”后，中国历代帝国实则走出了极其精妙的<strong>“外儒内法、济之以道”</strong>融合之路：台面上用儒家道德教化凝聚人心，底层官僚与刑律用商鞅韩非的法家效率运转，而读书人内心则靠老庄道家安放逍遥与豁达——诸子百家从未死去，而是共同编织进了每个中国人的性格底色。"
               ]
             }
@@ -1190,7 +1190,7 @@
             {
               heading: "中国史十大经典决战一览表（含现代精确地理位置）",
               paragraphs: [
-                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>战役与年代</th><th>对应今日地理位置</th><th>交战双方与统帅</th><th>战术绝杀密码</th><th>改写国运的结果</th></tr></thead><tbody><tr><td><strong>牧野之战</strong><br/>前1046</td><td><strong>河南省新乡市卫辉市</strong>（原汲县南郊牧野）</td><td>周联军（周武王·姜尚）vs 商朝</td><td>趁商主力东征奇袭朝歌，瓦解奴隶军心阵前倒戈</td><td>商亡周兴，开启800年礼乐时代</td></tr><tr><td><strong>长平之战</strong><br/>前260</td><td><strong>山西省晋城市高平市</strong>（长平关谷口）</td><td>秦国（白起）vs 赵国（廉颇/赵括）</td><td>反间换将 + 佯败诱敌 + 穿插分割绝粮46天合围</td><td>全歼赵军40余万，六国再无力抗秦</td></tr><tr><td><strong>巨鹿之战</strong><br/>前207</td><td><strong>河北省邢台市平乡县</strong>（古巨鹿城西南）</td><td>楚义军（项羽）vs 秦主力（章邯/王离）</td><td>破釜沉舟、绝境死战、九战击溃秦军主力</td><td>粉碎秦军脊梁，确立西楚霸权</td></tr><tr><td><strong>漠北之战</strong><br/>前119</td><td><strong>今蒙古国中部鄂尔浑河至肯特山</strong>（狼居胥山一带）</td><td>西汉（卫青·霍去病）vs 匈奴单于庭</td><td>远程大兵团奔袭 + 武刚车阵 + 封狼居胥</td><td>打通丝路，“漠南无王庭”</td></tr><tr><td><strong>官渡之战</strong><br/>200</td><td><strong>河南省郑州市中牟县东北</strong>（乌巢在今河南延津）</td><td>曹操（2万）vs 袁绍（10万）</td><td>以正合牵制正面，奇兵夜袭乌巢烧毁袁军粮仓</td><td>奠定曹操统一中国北方大局</td></tr><tr><td><strong>赤壁之战</strong><br/>208</td><td><strong>湖北省咸宁市赤壁市西北</strong>（长江南岸）</td><td>孙刘联军（周瑜·黄盖·诸葛亮）vs 曹操</td><td>利用瘟疫与铁索连舟弱点，诈降火攻顺风焚营</td><td>阻止北方速统，确立三国鼎立</td></tr><tr><td><strong>淝水之战</strong><br/>383</td><td><strong>安徽省淮南市寿县东南</strong>（八公山与淝水畔）</td><td>东晋（谢安·谢玄）vs 前秦（苻坚）</td><td>要求秦军后撤半渡，趁其多民族杂牌军失控崩盘</td><td>保住江南衣冠，开启南北朝对峙</td></tr><tr><td><strong>虎牢关之战</strong><br/>621</td><td><strong>河南省郑州市荥阳市汜水镇</strong></td><td>唐朝（李世民玄甲军）vs 窦建德/王世充</td><td>围城打援、凭险疲敌、玄甲精骑正午决战一战擒二王</td><td>彻底锁定大唐统一天下大势</td></tr><tr><td><strong>鄱阳湖之战</strong><br/>1363</td><td><strong>江西省九江市都昌县 / 上饶余干康山</strong>（鄱阳湖水域）</td><td>朱元璋（徐达·常遇春）vs 陈友谅</td><td>小船灵活火攻巨舰 + 扼守湖口绝敌粮道</td><td>朱元璋平定江南，奠定大明基业</td></tr><tr><td><strong>萨尔浒之战</strong><br/>1619</td><td><strong>辽宁省抚顺市东洲区大伙房水库一带</strong>（浑河与苏子河汇流处）</td><td>后金（努尔哈赤）vs 明朝四路大军（杨镐）</td><td>“凭尔几路来，我只一路去”集中优势兵力各个击破</td><td>明清辽东攻守彻底逆转</td></tr></tbody></table></div>",
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>战役与年代</th><th>对应今日地理位置</th><th>交战双方与统帅</th><th>战术绝杀密码</th><th>改写国运的结果</th></tr></thead><tbody><tr><td><strong>牧野之战</strong><br/>前1046</td><td><strong>河南省新乡市卫辉市</strong>（原汲县南郊牧野）</td><td>周联军（周武王、姜尚）vs 商朝</td><td>趁商主力东征奇袭朝歌，瓦解奴隶军心阵前倒戈</td><td>商亡周兴，开启800年礼乐时代</td></tr><tr><td><strong>长平之战</strong><br/>前260</td><td><strong>山西省晋城市高平市</strong>（长平关谷口）</td><td>秦国（白起）vs 赵国（廉颇/赵括）</td><td>反间换将 + 佯败诱敌 + 穿插分割绝粮46天合围</td><td>全歼赵军40余万，六国再无力抗秦</td></tr><tr><td><strong>巨鹿之战</strong><br/>前207</td><td><strong>河北省邢台市平乡县</strong>（古巨鹿城西南）</td><td>楚义军（项羽）vs 秦主力（章邯/王离）</td><td>破釜沉舟、绝境死战、九战击溃秦军主力</td><td>粉碎秦军脊梁，确立西楚霸权</td></tr><tr><td><strong>漠北之战</strong><br/>前119</td><td><strong>今蒙古国中部鄂尔浑河至肯特山</strong>（狼居胥山一带）</td><td>西汉（卫青、霍去病）vs 匈奴单于庭</td><td>远程大兵团奔袭 + 武刚车阵 + 封狼居胥</td><td>打通丝路，“漠南无王庭”</td></tr><tr><td><strong>官渡之战</strong><br/>200</td><td><strong>河南省郑州市中牟县东北</strong>（乌巢在今河南延津）</td><td>曹操（2万）vs 袁绍（10万）</td><td>以正合牵制正面，奇兵夜袭乌巢烧毁袁军粮仓</td><td>奠定曹操统一中国北方大局</td></tr><tr><td><strong>赤壁之战</strong><br/>208</td><td><strong>湖北省咸宁市赤壁市西北</strong>（长江南岸）</td><td>孙刘联军（周瑜、黄盖、诸葛亮）vs 曹操</td><td>利用瘟疫与铁索连舟弱点，诈降火攻顺风焚营</td><td>阻止北方速统，确立三国鼎立</td></tr><tr><td><strong>淝水之战</strong><br/>383</td><td><strong>安徽省淮南市寿县东南</strong>（八公山与淝水畔）</td><td>东晋（谢安、谢玄）vs 前秦（苻坚）</td><td>要求秦军后撤半渡，趁其多民族杂牌军失控崩盘</td><td>保住江南衣冠，开启南北朝对峙</td></tr><tr><td><strong>虎牢关之战</strong><br/>621</td><td><strong>河南省郑州市荥阳市汜水镇</strong></td><td>唐朝（李世民玄甲军）vs 窦建德/王世充</td><td>围城打援、凭险疲敌、玄甲精骑正午决战一战擒二王</td><td>彻底锁定大唐统一天下大势</td></tr><tr><td><strong>鄱阳湖之战</strong><br/>1363</td><td><strong>江西省九江市都昌县 / 上饶余干康山</strong>（鄱阳湖水域）</td><td>朱元璋（徐达、常遇春）vs 陈友谅</td><td>小船灵活火攻巨舰 + 扼守湖口绝敌粮道</td><td>朱元璋平定江南，奠定大明基业</td></tr><tr><td><strong>萨尔浒之战</strong><br/>1619</td><td><strong>辽宁省抚顺市东洲区大伙房水库一带</strong>（浑河与苏子河汇流处）</td><td>后金（努尔哈赤）vs 明朝四路大军（杨镐）</td><td>“凭尔几路来，我只一路去”集中优势兵力各个击破</td><td>明清辽东攻守彻底逆转</td></tr></tbody></table></div>",
                 "复盘这十场经典战役，你会发现一条跨越三千年的铁律：<strong>几乎每一场以少胜多，核心都是“以正合，以奇胜”</strong>——正面顶住压力，把致命一击精准砸在对手最脆弱的粮草、渡口、联军缝隙或心理防线上！"
               ]
             }
@@ -1317,7 +1317,7 @@
             {
               heading: "初唐 · 盛唐 · 中唐 · 晚唐：四大阶段与代表诗派全景表",
               paragraphs: [
-                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>分期</th><th>时代风貌</th><th>核心诗人</th><th>不朽名句与艺术地位</th></tr></thead><tbody><tr><td><strong>初唐</strong><br/>618—712</td><td>扫清六朝靡丽，确立近体律诗格律</td><td><strong>初唐四杰（王杨卢骆）· 陈子昂 · 张若虚</strong></td><td>“海内存知己，天涯若比邻”；《春江花月夜》“孤篇压全唐”</td></tr><tr><td><strong>盛唐</strong><br/>713—765</td><td>国力极盛，豪情壮志与山水浪漫双峰并峙</td><td><strong>李白（诗仙）· 杜甫（诗圣）· 王维（诗佛）· 孟浩然 · 高适 · 岑参 · 王昌龄</strong></td><td>山水田园派 + 边塞诗派 + 李白飘逸浪漫、杜甫沉郁顿挫“诗史”</td></tr><tr><td><strong>中唐</strong><br/>766—835</td><td>安史之乱后转向社会关怀与奇险创新</td><td><strong>白居易 · 元稹 · 韩愈 · 柳宗元 · 刘禹锡 · 李贺（诗鬼）</strong></td><td>新乐府“文章合为时而著”；“沉舟侧畔千帆过，病树前头万木春”</td></tr><tr><td><strong>晚唐</strong><br/>836—907</td><td>帝国斜阳，深邃凄美、咏史怀古绝唱</td><td><strong>李商隐 · 杜牧（小李杜）· 温庭筠</strong></td><td>“身无彩凤双飞翼，心有灵犀一点通”；“一骑红尘妃子笑”</td></tr></tbody></table></div>",
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>分期</th><th>时代风貌</th><th>核心诗人</th><th>不朽名句与艺术地位</th></tr></thead><tbody><tr><td><strong>初唐</strong><br/>618—712</td><td>扫清六朝靡丽，确立近体律诗格律</td><td><strong>初唐四杰（王杨卢骆）· 陈子昂 · 张若虚</strong></td><td>“海内存知己，天涯若比邻”；《春江花月夜》“孤篇压全唐”</td></tr><tr><td><strong>盛唐</strong><br/>713—765</td><td>国力极盛，豪情壮志与山水浪漫双峰并峙</td><td><strong>李白（诗仙）· 杜甫（诗圣）· 王维（诗佛）· 孟浩然 · 高适、岑参 · 王昌龄</strong></td><td>山水田园派 + 边塞诗派 + 李白飘逸浪漫、杜甫沉郁顿挫“诗史”</td></tr><tr><td><strong>中唐</strong><br/>766—835</td><td>安史之乱后转向社会关怀与奇险创新</td><td><strong>白居易、元稹、韩愈、柳宗元 · 刘禹锡 · 李贺（诗鬼）</strong></td><td>新乐府“文章合为时而著”；“沉舟侧畔千帆过，病树前头万木春”</td></tr><tr><td><strong>晚唐</strong><br/>836—907</td><td>帝国斜阳，深邃凄美、咏史怀古绝唱</td><td><strong>李商隐、杜牧（小李杜）· 温庭筠</strong></td><td>“身无彩凤双飞翼，心有灵犀一点通”；“一骑红尘妃子笑”</td></tr></tbody></table></div>",
                 "唐诗之所以不可复制，是因为它集齐了三股神力：<strong>格律刚好成熟（五七言绝句律诗如交响乐般铿锵）+ 盛唐自信开放的胡汉大熔炉胸襟 + 科举以诗赋取士的制度激励</strong>。天宝三载（744 年）李白与杜甫在洛阳相遇同游，闻一多先生称之为“中国文学史上太阳与月亮的会面”。"
               ]
             }
@@ -1376,20 +1376,20 @@
             markers: [
               { name: "黄州（1082苏轼写就《念奴娇·赤壁怀古》）", lonLat: [114.87, 30.45], color: 0xe8bb66 },
               { name: "镇江北固亭（辛弃疾登临叹“千古江山”）", lonLat: [119.45, 32.2], color: 0xd95343 },
-              { name: "杭州西湖（柳永·苏轼·李清照晚年词韵之地）", lonLat: [120.15, 30.28], color: 0x3fb381 }
+              { name: "杭州西湖（柳永、苏轼、李清照晚年词韵之地）", lonLat: [120.15, 30.28], color: 0x3fb381 }
             ]
           },
           sections: [
             {
               heading: "婉约与豪放双璧：两宋词坛群星全谱",
               paragraphs: [
-                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>流派</th><th>核心词人</th><th>代表绝唱</th><th>词史突破贡献</th></tr></thead><tbody><tr><td><strong>北宋婉约派</strong></td><td><strong>晏殊 · 欧阳修 · 柳永 · 秦观 · 周邦彦</strong></td><td>“无可奈何花落去”·“今宵酒醒何处？杨柳岸，晓风残月”</td><td>柳永把小令拓展为慢词长调，写尽市民都市繁华与羁旅离愁</td></tr><tr><td><strong>千古第一才女</strong></td><td><strong>李清照</strong></td><td>“知否，知否？应是绿肥红瘦”·“寻寻觅觅，冷冷清清”</td><td>提出词“别是一家”，以靖康南渡为界前后词风由明丽化为沉痛绝唱</td></tr><tr><td><strong>豪放派开山</strong></td><td><strong>苏轼（苏东坡）</strong></td><td>“大江东去，浪淘尽”·“但愿人长久，千里共婵娟”</td><td><strong>“以诗为词”</strong>，打破词只能写儿女柔情的禁忌，万事万物皆可入词</td></tr><tr><td><strong>南宋爱国豪放</strong></td><td><strong>辛弃疾 · 陆游 · 岳飞</strong></td><td>“醉里挑灯看剑”·“怒发冲冠”·“众里寻他千百度”</td><td>辛弃疾“词中之龙”，把抗金收复失地的铁血孤愤推至宋词最高潮</td></tr></tbody></table></div>",
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>流派</th><th>核心词人</th><th>代表绝唱</th><th>词史突破贡献</th></tr></thead><tbody><tr><td><strong>北宋婉约派</strong></td><td><strong>晏殊、欧阳修 · 柳永 · 秦观 · 周邦彦</strong></td><td>“无可奈何花落去”·“今宵酒醒何处？杨柳岸，晓风残月”</td><td>柳永把小令拓展为慢词长调，写尽市民都市繁华与羁旅离愁</td></tr><tr><td><strong>千古第一才女</strong></td><td><strong>李清照</strong></td><td>“知否，知否？应是绿肥红瘦”·“寻寻觅觅，冷冷清清”</td><td>提出词“别是一家”，以靖康南渡为界前后词风由明丽化为沉痛绝唱</td></tr><tr><td><strong>豪放派开山</strong></td><td><strong>苏轼（苏东坡）</strong></td><td>“大江东去，浪淘尽”·“但愿人长久，千里共婵娟”</td><td><strong>“以诗为词”</strong>，打破词只能写儿女柔情的禁忌，万事万物皆可入词</td></tr><tr><td><strong>南宋爱国豪放</strong></td><td><strong>辛弃疾 · 陆游 · 岳飞</strong></td><td>“醉里挑灯看剑”·“怒发冲冠”·“众里寻他千百度”</td><td>辛弃疾“词中之龙”，把抗金收复失地的铁血孤愤推至宋词最高潮</td></tr></tbody></table></div>",
                 "唐诗讲究整齐对称，宋词则因配合燕乐歌唱而长短参差（如《水调歌头》《青玉案》《声声慢》）。正因为<strong>苏轼</strong>在被贬黄州时用一支豪笔打破“词为艳科”的枷锁，再经南宋<strong>辛弃疾</strong>以沙场战将身份横刀赋词，宋词才真正成长为与唐诗并肩的中华文学双峰。"
               ]
             }
           ],
           keyFacts: [
-            { label: "四大顶峰词人", value: "苏轼 · 辛弃疾（苏辛豪放）· 柳永 · 李清照（婉约）" },
+            { label: "四大顶峰词人", value: "苏轼、辛弃疾（苏辛豪放）· 柳永 · 李清照（婉约）" },
             { label: "传世规模", value: "《全宋词》收录 1330 余家约 20000 首词" },
             { label: "绝妙比喻", value: "柳永词如“十七八女郎执红牙板”，苏轼词如“关西大汉执铜琵琶铁绰板”" }
           ],
@@ -1455,7 +1455,7 @@
             }
           ],
           keyFacts: [
-            { label: "元曲四大家", value: "关汉卿 · 白朴 · 马致远 · 郑光祖（另加王实甫）" },
+            { label: "元曲四大家", value: "关汉卿、白朴、马致远、郑光祖（另加王实甫）" },
             { label: "世界影响力", value: "纪君祥《赵氏孤儿》18世纪轰动欧洲并被伏尔泰改编" },
             { label: "艺术双体", value: "元杂剧（四折一楔子剧本）+ 散曲（小令/套数）" }
           ],

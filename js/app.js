@@ -1982,12 +1982,12 @@
   initDynastyModule();
   initLineageModule();
 
-  let gdpRaceTimer = null;
+  let gdpRaceRaf = null;
 
   function mountWorldGdpRaceWidget(host) {
-    if (gdpRaceTimer) {
-      clearInterval(gdpRaceTimer);
-      gdpRaceTimer = null;
+    if (gdpRaceRaf) {
+      cancelAnimationFrame(gdpRaceRaf);
+      gdpRaceRaf = null;
     }
 
     const COLOR_MAP = {
@@ -2006,218 +2006,109 @@
       俄国: "#7d4e8c",
       苏联: "#9e2b2b",
       俄罗斯: "#7d4e8c",
-      西班牙: "#c98528",
       巴西: "#3a9a65",
       加拿大: "#b55046"
     };
 
-    const SNAPSHOTS = [
-      {
-        year: "公元 1 年",
-        era: "西汉 · 古印度 · 罗马和平",
-        unit: "% 全球份额（Maddison PPP）",
-        note: "古典农耕鼎盛期：古印度与中国西汉合计占据全球 GDP 约 58%，地中海罗马帝国紧随其后。",
-        rows: [
-          { name: "印度", val: 32.9 },
-          { name: "中国", val: 26.2 },
-          { name: "罗马帝国", val: 21.5 },
-          { name: "波斯", val: 4.1 },
-          { name: "日本", val: 0.5 }
-        ]
-      },
-      {
-        year: "1000 年",
-        era: "北宋 · 印度诸国 · 阿拉伯黄金时代",
-        unit: "% 全球份额（Maddison PPP）",
-        note: "北宋商品经济爆发、交子与活字印刷问世，中国与印度稳居世界前二，伊斯兰世界与拜占庭繁荣。",
-        rows: [
-          { name: "印度", val: 28.9 },
-          { name: "中国", val: 22.7 },
-          { name: "阿拉伯帝国", val: 11.2 },
-          { name: "意大利", val: 2.3 },
-          { name: "法国", val: 2.2 },
-          { name: "日本", val: 2.7 },
-          { name: "英国", val: 0.7 }
-        ]
-      },
-      {
-        year: "1500 年",
-        era: "大明中叶 · 大航海前夜",
-        unit: "% 全球份额（Maddison PPP）",
-        note: "哥伦布刚抵达美洲，全球财富中心仍在亚洲：明朝以约四分之一世界份额高居第一。",
-        rows: [
-          { name: "中国", val: 24.9 },
-          { name: "印度", val: 24.4 },
-          { name: "意大利", val: 4.7 },
-          { name: "法国", val: 4.4 },
-          { name: "德国", val: 3.3 },
-          { name: "日本", val: 3.1 },
-          { name: "奥斯曼帝国", val: 2.7 },
-          { name: "英国", val: 1.1 }
-        ]
-      },
-      {
-        year: "1700 年",
-        era: "清康熙 · 莫卧儿巅峰 · 欧洲启蒙",
-        unit: "% 全球份额（Maddison PPP）",
-        note: "莫卧儿印度与康熙大清并驾齐驱，西欧靠大西洋贸易与殖民扩张开始加速追赶。",
-        rows: [
-          { name: "印度", val: 24.4 },
-          { name: "中国", val: 22.3 },
-          { name: "法国", val: 5.3 },
-          { name: "日本", val: 4.1 },
-          { name: "意大利", val: 3.9 },
-          { name: "德国", val: 3.7 },
-          { name: "英国", val: 2.9 },
-          { name: "俄国", val: 2.6 }
-        ]
-      },
-      {
-        year: "1820 年",
-        era: "工业革命爆发 · 大分流最后拐点",
-        unit: "% 全球份额（Maddison PPP）",
-        note: "清朝人口突破3.8亿最后一次以32.9%登顶，但英国凭借蒸汽机与近代金融开启全球逆转。",
-        rows: [
-          { name: "中国", val: 32.9 },
-          { name: "印度", val: 16.0 },
-          { name: "法国", val: 5.5 },
-          { name: "英国", val: 5.2 },
-          { name: "俄国", val: 5.4 },
-          { name: "德国", val: 3.9 },
-          { name: "日本", val: 3.0 },
-          { name: "美国", val: 1.8 }
-        ]
-      },
-      {
-        year: "1870 年",
-        era: "维多利亚“世界工厂”与美国工业腾飞",
-        unit: "% 全球份额（Maddison PPP）",
-        note: "大分流全面兑现：欧美工业国彻底拉开代差，英国与美国直追中国，德法俄同步工业化。",
-        rows: [
-          { name: "中国", val: 17.1 },
-          { name: "印度", val: 12.1 },
-          { name: "英国", val: 9.0 },
-          { name: "美国", val: 8.9 },
-          { name: "俄国", val: 7.5 },
-          { name: "德国", val: 6.5 },
-          { name: "法国", val: 6.5 },
-          { name: "意大利", val: 3.8 }
-        ]
-      },
-      {
-        year: "1913 年",
-        era: "一战前夜 · 美国登顶世界第一",
-        unit: "% 全球份额（Maddison PPP）",
-        note: "美国借第二次工业革命以压倒性优势稳居世界第一，德国超越英国成为欧洲第一工业强国。",
-        rows: [
-          { name: "美国", val: 18.9 },
-          { name: "中国", val: 8.8 },
-          { name: "德国", val: 8.7 },
-          { name: "俄国", val: 8.5 },
-          { name: "英国", val: 8.2 },
-          { name: "印度", val: 7.5 },
-          { name: "法国", val: 5.3 },
-          { name: "日本", val: 2.6 }
-        ]
-      },
-      {
-        year: "1960 年",
-        era: "冷战鼎盛 · 美苏两极与西欧复苏",
-        unit: "万亿美元（名义 GDP）",
-        note: "二战后美国占全球名义产出近40%；苏联重工业居全球第二；西欧与日本加速战后复兴。",
-        rows: [
-          { name: "美国", val: 0.54 },
-          { name: "苏联", val: 0.25 },
-          { name: "德国", val: 0.084 },
-          { name: "英国", val: 0.073 },
-          { name: "法国", val: 0.062 },
-          { name: "中国", val: 0.060 },
-          { name: "日本", val: 0.044 },
-          { name: "意大利", val: 0.040 }
-        ]
-      },
-      {
-        year: "1980 年",
-        era: "日本制造业奇迹 · 中国改革开放启幕",
-        unit: "万亿美元（名义 GDP）",
-        note: "日本稳居世界第二大经济体，联邦德国与法英紧随其后；中国刚刚启动改革开放（0.31万亿）。",
-        rows: [
-          { name: "美国", val: 2.86 },
-          { name: "日本", val: 1.13 },
-          { name: "苏联", val: 1.07 },
-          { name: "德国", val: 0.95 },
-          { name: "法国", val: 0.70 },
-          { name: "英国", val: 0.56 },
-          { name: "意大利", val: 0.48 },
-          { name: "中国", val: 0.31 }
-        ]
-      },
-      {
-        year: "1995 年",
-        era: "冷战结束 · 美元与日元泡沫高峰",
-        unit: "万亿美元（名义 GDP）",
-        note: "广场协议后日元飙升，日本名义 GDP 达 5.55 万亿（一度逼近美国的72%）；中国跃入世界前八。",
-        rows: [
-          { name: "美国", val: 7.64 },
-          { name: "日本", val: 5.55 },
-          { name: "德国", val: 2.59 },
-          { name: "法国", val: 1.60 },
-          { name: "英国", val: 1.35 },
-          { name: "意大利", val: 1.17 },
-          { name: "巴西", val: 0.77 },
-          { name: "中国", val: 0.73 }
-        ]
-      },
-      {
-        year: "2010 年",
-        era: "入世十年 · 中国历史性跃居世界第二",
-        unit: "万亿美元（名义 GDP）",
-        note: "2008全球金融危机后，中国凭完整产业链与基建于 2010 年正式超越日本，跃居全球第二大经济体！",
-        rows: [
-          { name: "美国", val: 15.05 },
-          { name: "中国", val: 6.09 },
-          { name: "日本", val: 5.76 },
-          { name: "德国", val: 3.42 },
-          { name: "法国", val: 2.65 },
-          { name: "英国", val: 2.49 },
-          { name: "巴西", val: 2.21 },
-          { name: "意大利", val: 2.13 }
-        ]
-      },
-      {
-        year: "2025 年",
-        era: "AI 与多极时代 · 美中双雄与印度跃升",
-        unit: "万亿美元（IMF 名义估算）",
-        note: "美国与人工智能科技驱动稳居第一，中国稳居第二（按购买力平价 PPP 居全球第一），德国重回第三，印度跻身全球前五。",
-        rows: [
-          { name: "美国", val: 29.8 },
-          { name: "中国", val: 19.2 },
-          { name: "德国", val: 4.74 },
-          { name: "日本", val: 4.18 },
-          { name: "印度", val: 4.10 },
-          { name: "英国", val: 3.73 },
-          { name: "法国", val: 3.21 },
-          { name: "意大利", val: 2.42 }
-        ]
-      }
+    // 模式一：1960 — 2025 逐年连续名义 GDP（万亿美元，关键年份平滑插值，播放连贯如动态柱状图竞速）
+    const MODERN_ANCHORS = [
+      { year: 1960, vals: { 美国: 0.54, 苏联: 0.25, 德国: 0.084, 英国: 0.073, 法国: 0.062, 中国: 0.060, 日本: 0.044, 意大利: 0.040, 印度: 0.037, 加拿大: 0.041 } },
+      { year: 1965, vals: { 美国: 0.74, 苏联: 0.33, 德国: 0.130, 英国: 0.101, 法国: 0.102, 日本: 0.091, 中国: 0.070, 意大利: 0.068, 印度: 0.060, 加拿大: 0.054 } },
+      { year: 1970, vals: { 美国: 1.07, 苏联: 0.43, 日本: 0.212, 德国: 0.215, 法国: 0.148, 英国: 0.131, 意大利: 0.113, 中国: 0.092, 加拿大: 0.088, 印度: 0.062 } },
+      { year: 1975, vals: { 美国: 1.68, 苏联: 0.68, 日本: 0.521, 德国: 0.490, 法国: 0.360, 英国: 0.242, 意大利: 0.227, 加拿大: 0.173, 中国: 0.163, 巴西: 0.124 } },
+      { year: 1980, vals: { 美国: 2.86, 日本: 1.13, 苏联: 1.07, 德国: 0.950, 法国: 0.701, 英国: 0.565, 意大利: 0.482, 中国: 0.305, 加拿大: 0.274, 巴西: 0.235 } },
+      { year: 1985, vals: { 美国: 4.34, 日本: 1.43, 苏联: 1.38, 德国: 0.732, 法国: 0.553, 英国: 0.489, 意大利: 0.451, 加拿大: 0.365, 中国: 0.309, 印度: 0.233 } },
+      { year: 1990, vals: { 美国: 5.96, 日本: 3.13, 德国: 1.77, 苏联: 1.60, 法国: 1.27, 意大利: 1.18, 英国: 1.09, 加拿大: 0.594, 巴西: 0.462, 中国: 0.395 } },
+      { year: 1995, vals: { 美国: 7.64, 日本: 5.55, 德国: 2.59, 法国: 1.60, 英国: 1.35, 意大利: 1.17, 巴西: 0.770, 中国: 0.735, 加拿大: 0.604, 俄罗斯: 0.396 } },
+      { year: 2000, vals: { 美国: 10.25, 日本: 4.97, 德国: 1.95, 英国: 1.66, 法国: 1.37, 中国: 1.21, 意大利: 1.15, 加拿大: 0.745, 巴西: 0.655, 印度: 0.468 } },
+      { year: 2005, vals: { 美国: 13.04, 日本: 4.83, 德国: 2.86, 英国: 2.54, 中国: 2.29, 法国: 2.20, 意大利: 1.86, 加拿大: 1.17, 巴西: 0.892, 印度: 0.820 } },
+      { year: 2008, vals: { 美国: 14.77, 日本: 5.11, 中国: 4.59, 德国: 3.75, 法国: 2.93, 英国: 2.92, 意大利: 2.40, 巴西: 1.70, 俄罗斯: 1.66, 印度: 1.20 } },
+      { year: 2010, vals: { 美国: 15.05, 中国: 6.09, 日本: 5.76, 德国: 3.42, 法国: 2.65, 英国: 2.49, 巴西: 2.21, 意大利: 2.13, 印度: 1.68, 加拿大: 1.62 } },
+      { year: 2015, vals: { 美国: 18.21, 中国: 11.06, 日本: 4.44, 德国: 3.36, 英国: 2.93, 法国: 2.44, 印度: 2.10, 意大利: 1.84, 巴西: 1.80, 加拿大: 1.56 } },
+      { year: 2020, vals: { 美国: 21.32, 中国: 14.69, 日本: 5.05, 德国: 3.89, 英国: 2.70, 印度: 2.67, 法国: 2.64, 意大利: 1.90, 加拿大: 1.65, 俄罗斯: 1.49 } },
+      { year: 2023, vals: { 美国: 27.36, 中国: 17.79, 德国: 4.46, 日本: 4.21, 印度: 3.57, 英国: 3.34, 法国: 3.03, 意大利: 2.25, 巴西: 2.17, 加拿大: 2.14 } },
+      { year: 2025, vals: { 美国: 29.80, 中国: 19.20, 德国: 4.74, 日本: 4.18, 印度: 4.10, 英国: 3.73, 法国: 3.21, 意大利: 2.42, 加拿大: 2.28, 巴西: 2.25 } }
     ];
 
-    let idx = SNAPSHOTS.length - 1;
+    // 模式二：公元 1 年 — 1950 年长周期全球 GDP 占比（Maddison 历史数据库，按百年节点平滑连续过渡）
+    const HISTORIC_ANCHORS = [
+      { year: 1, vals: { 印度: 32.9, 中国: 26.2, 罗马帝国: 21.5, 波斯: 4.1, 日本: 0.5 } },
+      { year: 500, vals: { 印度: 30.8, 中国: 24.5, 罗马帝国: 11.0, 波斯: 5.0, 日本: 1.1 } },
+      { year: 1000, vals: { 印度: 28.9, 中国: 22.7, 阿拉伯帝国: 11.2, 日本: 2.7, 意大利: 2.3, 法国: 2.2, 英国: 0.7 } },
+      { year: 1500, vals: { 中国: 24.9, 印度: 24.4, 意大利: 4.7, 法国: 4.4, 德国: 3.3, 日本: 3.1, 奥斯曼帝国: 2.7, 英国: 1.1 } },
+      { year: 1600, vals: { 中国: 29.0, 印度: 22.4, 法国: 4.7, 意大利: 4.4, 德国: 3.8, 日本: 2.9, 奥斯曼帝国: 2.4, 英国: 1.8 } },
+      { year: 1700, vals: { 印度: 24.4, 中国: 22.3, 法国: 5.3, 日本: 4.1, 意大利: 3.9, 德国: 3.7, 英国: 2.9, 俄国: 2.6 } },
+      { year: 1820, vals: { 中国: 32.9, 印度: 16.0, 法国: 5.5, 俄国: 5.4, 英国: 5.2, 德国: 3.9, 日本: 3.0, 美国: 1.8 } },
+      { year: 1870, vals: { 中国: 17.1, 印度: 12.1, 英国: 9.0, 美国: 8.9, 俄国: 7.5, 德国: 6.5, 法国: 6.5, 意大利: 3.8 } },
+      { year: 1900, vals: { 美国: 15.8, 中国: 11.0, 英国: 9.4, 印度: 8.6, 俄国: 7.8, 德国: 7.7, 法国: 5.9, 日本: 2.6 } },
+      { year: 1913, vals: { 美国: 18.9, 中国: 8.8, 德国: 8.7, 俄国: 8.5, 英国: 8.2, 印度: 7.5, 法国: 5.3, 日本: 2.6 } },
+      { year: 1950, vals: { 美国: 27.3, 苏联: 9.6, 英国: 6.5, 德国: 5.0, 中国: 4.5, 印度: 4.2, 法国: 4.1, 日本: 3.0 } }
+    ];
+
+    function getPhaseNote(mode, yr) {
+      if (mode === "modern") {
+        if (yr < 1968) return "战后两极格局：美国遥遥领先，苏联位居第二，西德与日本加速战后工业复兴。";
+        if (yr < 1980) return "日本经济奇迹：1968 年起日本跃居资本主义世界第二，中国尚在工业化起步阶段。";
+        if (yr < 1996) return "改革开放启幕与日元飙升：1995 年日本名义 GDP 达 5.55 万亿美元巅峰，中国稳步进入前八。";
+        if (yr < 2010) return "入世腾飞黄金十年：2001 加入 WTO 后中国连超意、法、英、德，疾步逼近世界第二！";
+        if (yr < 2022) return "2010 年中国历史性超越日本稳居世界第二，并持续拉近与美国总量差距。";
+        return "2023—2025 多极竞速：美国与 AI 科技领跑，中国稳居第二（PPP 第一），德国重返第三，印度跃入前五！";
+      }
+      if (yr < 800) return "古典农耕双雄：古印度与中国汉唐长期合计占全球 GDP 逾半，罗马帝国雄踞地中海。";
+      if (yr < 1550) return "宋明商业繁荣与大航海前夜：中国与印度依然稳居世界前二，欧洲文艺复兴城邦悄然蓄力。";
+      if (yr < 1825) return "康乾与莫卧儿最后的农耕顶峰：1820 年中国占全球约 32.9%，而英国工业革命已点燃大分流。";
+      if (yr < 1910) return "西方“大分流”爆发：英国、美国、德国凭蒸汽与电气工业化迅速反超东方农业帝国。";
+      return "20 世纪工业霸权：美国登顶世界第一，二战后 1950 年全球占比一度达 27.3%。";
+    }
+
+    function interpolateYear(anchors, yr) {
+      if (yr <= anchors[0].year) return anchors[0].vals;
+      if (yr >= anchors[anchors.length - 1].year) return anchors[anchors.length - 1].vals;
+      let a = anchors[0];
+      let b = anchors[anchors.length - 1];
+      for (let i = 0; i < anchors.length - 1; i++) {
+        if (yr >= anchors[i].year && yr <= anchors[i + 1].year) {
+          a = anchors[i];
+          b = anchors[i + 1];
+          break;
+        }
+      }
+      const t = (yr - a.year) / Math.max(1e-6, b.year - a.year);
+      const keys = new Set([...Object.keys(a.vals), ...Object.keys(b.vals)]);
+      const out = {};
+      keys.forEach((k) => {
+        const va = a.vals[k] || 0;
+        const vb = b.vals[k] || 0;
+        const v = va + (vb - va) * t;
+        if (v > 0.005) out[k] = v;
+      });
+      return out;
+    }
+
+    let mode = "modern"; // "modern" (1960..2025 逐年连续) | "historic" (1..1950 历史长波连续)
+    let curYear = 1960;
     let playing = false;
+    let lastTs = null;
 
     host.innerHTML = `
       <div class="gdp-race-head">
         <div>
-          <span class="gdp-race-year" id="gdp-race-year"></span>
+          <span class="gdp-race-year" id="gdp-race-year">1960 年</span>
           <span class="gdp-race-era" id="gdp-race-era"></span>
         </div>
         <div class="gdp-race-controls">
-          <button type="button" class="pill-btn active" id="gdp-play-btn">▶ 播放两千年排名演变</button>
-          <span class="gdp-race-unit" id="gdp-race-unit"></span>
+          <div class="lineage-filter-group" id="gdp-mode-tabs">
+            <button type="button" class="lineage-filter-btn active" data-gdp-mode="modern">📈 现代逐年竞速（1960—2025）</button>
+            <button type="button" class="lineage-filter-btn" data-gdp-mode="historic">🏛 两千年历史占比（公元1—1950）</button>
+          </div>
+          <button type="button" class="pill-btn active" id="gdp-play-btn">▶ 连续播放</button>
         </div>
       </div>
-      <div class="gdp-year-pills" id="gdp-year-pills">
-        ${SNAPSHOTS.map((s, i) => `<button type="button" class="gdp-year-pill" data-gdp-idx="${i}">${s.year.replace(" 年", "").replace("公元 ", "AD")}</button>`).join("")}
+      <div class="gdp-slider-row">
+        <span class="gdp-slider-bound" id="gdp-min-lbl">1960</span>
+        <input type="range" id="gdp-year-slider" class="gdp-year-slider" min="1960" max="2025" step="0.2" value="1960" aria-label="GDP 年份连续滑块" />
+        <span class="gdp-slider-bound" id="gdp-max-lbl">2025</span>
+        <span class="gdp-race-unit" id="gdp-race-unit"></span>
       </div>
       <div class="gdp-bars-list" id="gdp-bars-list"></div>
       <p class="gdp-race-note" id="gdp-race-note"></p>
@@ -2229,33 +2120,42 @@
     const listEl = host.querySelector("#gdp-bars-list");
     const noteEl = host.querySelector("#gdp-race-note");
     const playBtn = host.querySelector("#gdp-play-btn");
-    const pills = Array.from(host.querySelectorAll(".gdp-year-pill"));
+    const slider = host.querySelector("#gdp-year-slider");
+    const minLbl = host.querySelector("#gdp-min-lbl");
+    const maxLbl = host.querySelector("#gdp-max-lbl");
+    const modeBtns = Array.from(host.querySelectorAll("[data-gdp-mode]"));
 
-    const renderSnap = (i) => {
-      idx = Math.max(0, Math.min(SNAPSHOTS.length - 1, i));
-      const snap = SNAPSHOTS[idx];
-      const sorted = [...snap.rows].sort((a, b) => b.val - a.val);
-      const maxVal = sorted[0].val || 1;
-      const isPct = snap.unit.startsWith("%");
+    const getBounds = () => (mode === "modern" ? [1960, 2025] : [1, 1950]);
 
-      yearEl.textContent = snap.year;
-      eraEl.textContent = snap.era;
-      unitEl.textContent = `口径：${snap.unit}`;
-      noteEl.textContent = `💡 阶段解读：${snap.note}`;
+    const renderYear = (yr) => {
+      const [lo, hi] = getBounds();
+      curYear = Math.max(lo, Math.min(hi, yr));
+      const anchors = mode === "modern" ? MODERN_ANCHORS : HISTORIC_ANCHORS;
+      const vals = interpolateYear(anchors, curYear);
+      const sorted = Object.entries(vals)
+        .map(([name, val]) => ({ name, val }))
+        .sort((a, b) => b.val - a.val)
+        .slice(0, 8);
+      const maxVal = (sorted[0] && sorted[0].val) || 1;
+      const rounded = Math.round(curYear);
 
-      pills.forEach((p, pi) => p.classList.toggle("active", pi === idx));
+      yearEl.textContent = rounded === 1 ? "公元 1 年" : `${rounded} 年`;
+      eraEl.textContent = mode === "modern" ? "名义 GDP 逐年动态排名" : "全球 GDP 份额（Maddison PPP）";
+      unitEl.textContent = mode === "modern" ? "单位：万亿美元" : "单位：占全球 %";
+      noteEl.textContent = `💡 阶段解读：${getPhaseNote(mode, rounded)}`;
+      if (slider) slider.value = String(curYear);
 
       listEl.innerHTML = sorted
         .map((r, rank) => {
-          const pct = Math.max(5, (r.val / maxVal) * 100);
+          const pct = Math.max(4, (r.val / maxVal) * 100);
           const color = COLOR_MAP[r.name] || "#6c7a89";
-          const valText = isPct ? `${r.val.toFixed(1)}%` : `$${r.val.toFixed(2)} 万亿`;
+          const valText = mode === "modern" ? `$${r.val.toFixed(2)} 万亿` : `${r.val.toFixed(1)}%`;
           return `
             <div class="gdp-bar-row">
               <span class="gdp-rank-num">#${rank + 1}</span>
               <span class="gdp-country-name">${r.name}</span>
               <div class="gdp-bar-track">
-                <div class="gdp-bar-fill" style="width:${pct.toFixed(1)}%;background:${color};"></div>
+                <div class="gdp-bar-fill is-smooth" style="width:${pct.toFixed(1)}%;background:${color};"></div>
               </div>
               <span class="gdp-bar-val">${valText}</span>
             </div>
@@ -2264,47 +2164,72 @@
         .join("");
     };
 
-    pills.forEach((p) => {
-      p.addEventListener("click", () => {
-        if (playing) {
-          playing = false;
-          clearInterval(gdpRaceTimer);
-          gdpRaceTimer = null;
-          playBtn.textContent = "▶ 播放两千年排名演变";
-        }
-        renderSnap(Number(p.dataset.gdpIdx));
+    const stopPlay = () => {
+      playing = false;
+      lastTs = null;
+      if (gdpRaceRaf) {
+        cancelAnimationFrame(gdpRaceRaf);
+        gdpRaceRaf = null;
+      }
+      playBtn.textContent = "▶ 连续播放";
+    };
+
+    const tick = (ts) => {
+      if (!playing || !document.body.contains(host)) {
+        stopPlay();
+        return;
+      }
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(0.1, (ts - lastTs) / 1000);
+      lastTs = ts;
+      const [, hi] = getBounds();
+      // 现代 1960-2025 约 18 秒平滑播完（3.6年/秒）；历史 1-1950 约 20 秒平滑播完（前期更快、1800后放慢细看大分流）
+      const speed = mode === "modern" ? 3.6 : curYear < 1500 ? 150 : curYear < 1820 ? 55 : 22;
+      const nextYr = curYear + dt * speed;
+      if (nextYr >= hi) {
+        renderYear(hi);
+        stopPlay();
+        playBtn.textContent = "▶ 重新播放";
+        return;
+      }
+      renderYear(nextYr);
+      gdpRaceRaf = requestAnimationFrame(tick);
+    };
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopPlay();
+        mode = btn.dataset.gdpMode;
+        modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        const [lo, hi] = getBounds();
+        slider.min = String(lo);
+        slider.max = String(hi);
+        slider.step = mode === "modern" ? "0.2" : "1";
+        minLbl.textContent = lo === 1 ? "公元1年" : String(lo);
+        maxLbl.textContent = String(hi);
+        renderYear(mode === "modern" ? 2025 : 1820);
       });
+    });
+
+    slider.addEventListener("input", () => {
+      stopPlay();
+      renderYear(Number(slider.value));
     });
 
     playBtn.addEventListener("click", () => {
       if (playing) {
-        playing = false;
-        clearInterval(gdpRaceTimer);
-        gdpRaceTimer = null;
-        playBtn.textContent = "▶ 播放两千年排名演变";
+        stopPlay();
         return;
       }
+      const [lo, hi] = getBounds();
+      if (curYear >= hi - 0.5) curYear = lo;
       playing = true;
-      playBtn.textContent = "⏸ 暂停演变";
-      if (idx >= SNAPSHOTS.length - 1) renderSnap(0);
-      gdpRaceTimer = setInterval(() => {
-        if (!document.body.contains(host)) {
-          clearInterval(gdpRaceTimer);
-          gdpRaceTimer = null;
-          return;
-        }
-        if (idx >= SNAPSHOTS.length - 1) {
-          playing = false;
-          clearInterval(gdpRaceTimer);
-          gdpRaceTimer = null;
-          playBtn.textContent = "▶ 重播两千年排名演变";
-          return;
-        }
-        renderSnap(idx + 1);
-      }, 1350);
+      lastTs = null;
+      playBtn.textContent = "⏸ 暂停播放";
+      gdpRaceRaf = requestAnimationFrame(tick);
     });
 
-    renderSnap(idx);
+    renderYear(2025);
   }
 
   // 统一 URL Hash 路由：支持每一卷/章节/图谱独立 URL，刷新页面或分享链接原样恢复，支持浏览器前进/后退
