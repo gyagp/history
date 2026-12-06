@@ -818,16 +818,16 @@ body.map-drawer-closed .book-reader:not(.is-welcome-mode) {
   padding: 26px clamp(28px, 3vw, 56px) 52px;
 }
 
-/* 宽屏下正文/表格/卡片尽享全宽，而 1376×768 章节插画居中限制在原生锐利尺寸以内，避免拉伸发虚 */
+/* 4K/宽屏下正文/表格/卡片尽享全宽；章节插画已全线升级 2752×1536 (2K)，在 4K HiDPI 屏上依然纤毫毕现 */
 body.map-drawer-closed .illustration-frame {
-  max-width: 1040px;
+  max-width: 1180px;
   margin-left: auto;
   margin-right: auto;
 }
 
 body.map-drawer-closed .illustration-canvas {
   aspect-ratio: 16 / 9;
-  max-height: 585px;
+  max-height: 664px;
 }
 
 .chapter-art-img,
@@ -3758,6 +3758,57 @@ body.lineage-wide .lineage-view {
 
 .chapter-artifact-stage:hover .chapter-artifact-zoom {
   opacity: 1;
+}
+
+/* 历朝文物实物高清图鉴画廊 */
+.relic-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+
+.relic-gallery-card {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1d1a16 0%, #14181f 100%);
+  border: 1px solid rgba(212, 164, 74, 0.36);
+  box-shadow: 0 8px 22px rgba(24, 19, 14, 0.14);
+  cursor: zoom-in;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.relic-gallery-card:hover {
+  transform: translateY(-3px);
+  border-color: #f0ca75;
+  box-shadow: 0 14px 30px rgba(24, 19, 14, 0.26);
+}
+
+.relic-gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.relic-gallery-card figcaption {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #f6ead4;
+}
+
+.relic-gallery-card figcaption strong {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: #fff3d8 !important;
+}
+
+.relic-gallery-card figcaption span {
+  font-size: 11.2px;
+  color: #cbb99a;
 }
 
 .chapter-artifact-badge {

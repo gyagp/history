@@ -1794,6 +1794,17 @@
       });
     }
 
+    // 历朝文物高清实物图鉴卡片点击全屏赏析
+    els.chapterContainer.querySelectorAll(".relic-gallery-card[data-lightbox-src]").forEach((card) => {
+      card.addEventListener("click", () => {
+        openLightbox(
+          card.dataset.lightboxSrc,
+          card.dataset.lightboxTitle || "",
+          card.dataset.lightboxCaption || card.dataset.lightboxTitle || ""
+        );
+      });
+    });
+
     if (!opts.skipYearReset) {
       pausePlayback();
       const targetYear =

@@ -243,33 +243,107 @@
       ]
     },
 
-    // === 两晋 ===
+    // === 两晋（含八王之乱与五胡乱华） ===
     {
       id: "vol_jin",
       volumeNumber: "两晋",
-      shortTitle: "两晋风流",
+      shortTitle: "两晋·五胡十六国",
       category: "dynasty",
       coverImage: "assets/images/dyn_jin.jpg",
-      volumeTitle: "两晋风流：衣冠南渡、淝水之战与兰亭魏晋风度",
-      eraSpan: "公元 266 年 — 公元 420 年",
+      volumeTitle: "两晋与五胡十六国：八王之乱、五胡乱华、衣冠南渡与淝水奇迹",
+      eraSpan: "公元 266 年 — 公元 420 年（十六国至 439 年）",
       accentColor: "#5c6f82",
       intro:
-        "政治上最撕裂动荡的王朝，艺术上却是最自由飘逸的黄金时代。西晋八王之乱引爆衣冠南渡，东晋“王与马共天下”与谢安淝水奇迹，背后则是王羲之《兰亭集序》、顾恺之与陶渊明的绝代风流。",
+        "中国历史上最剧烈的崩塌与重组：西晋立国仅三十年便因“八王之乱”自我毁灭，随即引爆长达一百三十余年的“五胡乱华”（五胡十六国）与永嘉衣冠南渡；江南东晋靠“王与马共天下”与淝水之战守住文脉，更在乱世中绽放出王羲之与陶渊明的绝代魏晋风流。",
       chapters: [
         {
+          id: "dyn_jin_bawang",
+          number: "第一章",
+          title: "八王之乱与五胡乱华：西晋为何短命崩溃，北方如何坠入十六国百年浩劫？",
+          subtitle: "从贾南风干政、司马宗室十六年骨肉相残，到匈奴、鲜卑、羯、氐、羌五胡入华与永嘉衣冠南渡",
+          era: "公元 291 年 — 公元 439 年",
+          eraStart: 291,
+          eraEnd: 439,
+          regionLabel: "洛阳 · 长安 · 平阳（临汾）· 邺城 · 建康（南京）",
+          image: "assets/images/dyn_jin.jpg",
+          imageCaption: "从太康盛世到永嘉劫火：十六年八王内耗耗尽西晋精锐，直接引爆长达百余年的五胡十六国大动荡与胡汉大重组。",
+          accentColor: "#7a3b3b",
+          artifact: "sanguo_blade",
+          artifactTitle: "西晋铁甲与北方骑兵兵刃",
+          artifactDesc: "西晋宗室为争权竟主动引入鲜卑、匈奴雇佣骑兵参战，彻底打开了胡族逐鹿中原的闸门。",
+          mapConfig: {
+            centerLonLat: [113.2, 35.8],
+            zoomDist: 8.6,
+            routes: [
+              {
+                name: "311年永嘉之乱：刘渊/刘聪汉赵南下攻破洛阳与西晋衣冠南渡路线",
+                color: 0xd95343,
+                lonLats: [
+                  [111.51, 36.08], [112.45, 34.62], [114.35, 34.8], [117.2, 32.6], [118.8, 32.06]
+                ]
+              },
+              {
+                name: "五胡主要内迁方向（匈奴/羯入山西 · 鲜卑入河北辽西 · 氐/羌入关中陇右）",
+                color: 0xe8bb66,
+                lonLats: [
+                  [108.94, 34.27], [112.45, 34.62], [114.48, 36.6], [119.5, 41.5]
+                ]
+              }
+            ],
+            markers: [
+              { name: "洛阳（291—306八王之乱核心 · 311年永嘉之乱陷落）", lonLat: [112.45, 34.62], color: 0xd95343 },
+              { name: "平阳/临汾（304年匈奴刘渊建汉赵，十六国起点）", lonLat: [111.51, 36.08], color: 0xe8bb66 },
+              { name: "长安（316年晋愍帝投降，西晋灭亡）", lonLat: [108.94, 34.27], color: 0x5c6f82 },
+              { name: "邺城（后赵石勒/冉魏/前燕轮番争霸中心）", lonLat: [114.47, 36.28], color: 0x7e5a8c }
+            ]
+          },
+          sections: [
+            {
+              heading: "八王之乱（291—306年）：一场由“立傻太子 + 分封重兵”引爆的十六年宗室自毁",
+              paragraphs: [
+                "公元 280 年晋武帝司马炎灭吴统一天下，本有“太康之治”的短暂气象，却亲手埋下两颗剧毒定时炸弹：①为吸取曹魏宗室孤立的教训，大封二十七位同姓诸侯王并<strong>允许诸王自领重兵、统辖地方军政</strong>；②明知嫡长子司马衷（晋惠帝）智力低下，仍执意传位于他。",
+                "公元 290 年司马炎一死，皇后<strong>贾南风</strong>（贾充之女）为独揽朝政，先借楚王司马玮之手杀掉辅政外戚杨骏与汝南王司马亮，再反手杀掉司马玮，彻底打破了皇室不得相残的底线。公元 300 年贾南风废杀太子司马遹后，赵王司马伦率军政变杀贾后并干脆篡位称帝，随即引爆了<strong>汝南王司马亮、楚王司马玮、赵王司马伦、齐王司马冏、长沙王司马乂、成都王司马颖、河间王司马颙、东海王司马越</strong>八位司马宗室长达十六年、前后两阶段的疯狂混战（史称<strong>八王之乱</strong>）。",
+                "这场荒唐内战打光了西晋中央禁军与中原青壮，洛阳、长安屡遭洗劫，关中中原饿殍遍野；更致命的是，成都王司马颖与东海王司马越为打倒彼此，竟然<strong>主动招募内迁的匈奴、鲜卑、乌桓骑兵入关助战</strong>——让游牧首领亲眼看穿了西晋帝国的虚弱本质！"
+              ]
+            },
+            {
+              heading: "五胡乱华 / 五胡十六国（304—439年）：永嘉劫火、五胡谱系与北方大洗牌",
+              paragraphs: [
+                "早在东汉至曹魏时期，朝廷便将归附的塞外游牧部落大量迁入山西、关中、河北边郡耕牧纳税，形成<strong>匈奴、鲜卑、羯、氐、羌</strong>“五胡”与汉民杂居的格局（西晋大臣江统曾写《徙戎论》力劝迁出，却被朝廷束之高阁）。当八王之乱把中原打成废墟，五胡豪强顺势揭竿而起，开启了长达 135 年的<strong>五胡十六国时期</strong>（传统史称“五胡乱华”，现代史学亦称“五胡入华”大动荡与大融合期）：<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>五胡族群</th><th>主要分布与来源</th><th>建立的代表政权（十六国主力）</th><th>核心人物与历史转折</th></tr></thead><tbody><tr><td><strong>匈奴</strong></td><td>南匈奴内迁山西并州（平阳一带）</td><td><strong>汉赵（前赵）、北凉、胡夏</strong></td><td><strong>刘渊、刘聪</strong>（304年首建汉赵，311年攻破洛阳制造“<strong>永嘉之乱</strong>”，316年灭西晋）</td></tr><tr><td><strong>羯（jié）</strong></td><td>中亚塞种/匈奴别部，居山西上党</td><td><strong>后赵</strong></td><td><strong>石勒</strong>（由奴隶逆袭统一北方大半）、<strong>石虎</strong>（暴虐酷烈，死后引发冉闵“杀胡令”与后赵崩盘）</td></tr><tr><td><strong>鲜卑</strong></td><td>源自大兴安岭，分慕容、拓跋、乞伏、秃发诸部</td><td><strong>前燕、后燕、南燕、西秦、南凉 → 北魏</strong></td><td>慕容垂、<strong>拓跋珪/拓跋焘</strong>（最终于 439 年灭北凉统一北方，终结十六国进入北朝！）</td></tr><tr><td><strong>氐（dī）</strong></td><td>源自甘陕川交界古老农牧族群</td><td><strong>成汉、前秦、后凉</strong></td><td><strong>苻坚</strong>与汉相<strong>王猛</strong>（曾于 376 年短暂统一北方，383年淝水之战败于东晋后帝国瞬间解体）</td></tr><tr><td><strong>羌（qiāng）</strong></td><td>源自甘青川高原古羌族</td><td><strong>后秦</strong></td><td><strong>姚苌、姚兴</strong>（后秦奉佛兴学，延请高僧<strong>鸠摩罗什</strong>于长安译出海量汉传佛经）</td></tr></tbody></table></div>",
+                "公元 311 年（永嘉五年），匈奴汉赵大军攻破洛阳，焚毁宫庙、俘虏晋怀帝，屠杀王公士民三万余人（史称<strong>永嘉之乱</strong>）；316 年再破长安俘杀晋愍帝，西晋灭亡。随后百余年间北方政权如走马灯般更迭（实际前后建国逾二十余个，因北魏崔鸿《十六国春秋》定名“十六国”），战火与屠杀令华北人口锐减、中原千里无鸡鸣；但另一面，百万中原士民“<strong>衣冠南渡</strong>”彻底激活了长江流域与江南经济，而留在北方的五胡政权亦在王猛、崔浩与北魏孝文帝等推动下深度汉化，最终在剧烈阵痛后锻造出极具生命力的隋唐新华夏！"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "八王之乱", value: "291—306年（贾后乱政 + 八位司马诸王16年自毁）" },
+            { label: "五胡族群", value: "匈奴 · 鲜卑 · 羯 · 氐 · 羌（十六国 304—439年）" },
+            { label: "两大转折点", value: "311永嘉之乱（西晋崩塌衣冠南渡）· 439北魏统一北方" }
+          ],
+          folklore: [
+            {
+              title: "历史热议：五胡十六国期间的“冉闵《杀胡令》”在正史上究竟是怎么回事？",
+              tag: "十六国血火 · 正史考辨",
+              story:
+                "网络上常把冉魏武悼天王冉闵渲染成挽救北方汉人的孤胆战神，传说一道《杀胡令》就把羯族彻底赶出历史舞台。",
+              factCheck:
+                "正史考辨：《晋书》与《资治通鉴》确载公元 350 年后赵石虎死后诸子争位，汉人养孙<strong>冉闵</strong>乘乱夺权建“冉魏”，因石鉴勾结羯胡暗杀自己而下令屠胡（仅邺城一带便杀二十余万，连许多高鼻深目的胡人乃至误伤汉民亦遭惨祸），确实重创了凶暴的后赵羯族政权；但冉闵本人出身后赵军阀集团、两年后（352年）便在魏昌败于慕容鲜卑前燕被杀。这一惨烈悲剧正是当时北方多族混战、民不聊生的残酷缩影。"
+            }
+          ]
+        },
+        {
           id: "dyn_jin",
-          number: "专篇",
-          title: "从永嘉南渡到淝水奇迹：门阀政治与魏晋风度",
-          subtitle: "为什么“风声鹤唳、草木皆兵”的淝水之战，保住了江南衣冠与中华文脉？",
-          era: "公元 266 年 — 公元 420 年",
-          eraStart: 266,
+          number: "第二章",
+          title: "东晋衣冠南渡、淝水奇迹与魏晋风度",
+          subtitle: "为什么“王与马，共天下”的东晋能在淝水以八万北府兵击溃前秦百万大军？",
+          era: "公元 317 年 — 公元 420 年",
+          eraStart: 317,
           eraEnd: 420,
-          regionLabel: "洛阳 · 建康（南京）· 绍兴兰亭 · 安徽淝水",
+          regionLabel: "建康（南京）· 绍兴兰亭 · 安徽淝水",
           image: "assets/images/dyn_jin.jpg",
           imageCaption: "曲水流觞兰亭序，谈笑折冲淝水捷：两晋士人在乱世动荡中写就了中国美学最潇洒的一页。",
           accentColor: "#5c6f82",
           artifact: "keju_brush",
-          artifactTitle: "兰亭书卷与魏晋文房（3D 交互模型）",
+          artifactTitle: "兰亭书卷与魏晋文房",
           artifactDesc: "王羲之“天下第一行书”《兰亭集序》诞生于东晋永和九年，开启中国书法自觉美学高峰。",
           mapConfig: {
             centerLonLat: [116.8, 32.0],
@@ -284,7 +358,7 @@
               }
             ],
             markers: [
-              { name: "洛阳（西晋都城·八王之乱）", lonLat: [112.45, 34.62], color: 0x5c6f82 },
+              { name: "洛阳（西晋旧都）", lonLat: [112.45, 34.62], color: 0x5c6f82 },
               { name: "淝水古战场（383年以八万破八十万）", lonLat: [116.78, 32.57], color: 0xd95343 },
               { name: "建康（南京·东晋都城）", lonLat: [118.8, 32.06], color: 0x3fb381 },
               { name: "会稽兰亭（绍兴·王羲之曲水流觞）", lonLat: [120.5, 29.93], color: 0xe8bb66 }
@@ -292,16 +366,22 @@
           },
           sections: [
             {
-              heading: "八王之乱、永嘉南渡与“王与马，共天下”",
+              heading: "“王与马，共天下”与淝水之战的绝地奇迹",
               paragraphs: [
-                "公元 280 年西晋统一全国，但司马炎大封同姓宗室并纵容门阀奢靡，死后迅速爆发历时十六年的<strong>八王之乱</strong>，引发内迁胡族起兵与 311 年<strong>永嘉之乱</strong>。大量北方中原世家与百万百姓南迁长江流域（史称<strong>衣冠南渡</strong>），不仅带去了先进农耕与手工业技术，更第一次推动江南从蛮荒走向富庶。",
-                "317 年司马睿在琅琊王氏（王导、王敦）拥立下于建康建立<strong>东晋</strong>，形成皇帝与顶级门阀分享权力的“<strong>王与马，共天下</strong>”格局。公元 383 年，统一北方的前秦苻坚号称百万大军南下，东晋宰相<strong>谢安</strong>镇定自若、弈棋退敌，派谢玄率八万北府兵在<strong>淝水之战</strong>大破前秦，留下“投鞭断流、风声鹤唳、草木皆兵”等一串经典成语，稳固了江南半壁江山。"
+                "永嘉衣冠南渡后，公元 317 年司马睿在琅琊王氏（王导、王敦）及江南本土世族共同拥立下，于建康（今南京）重建<strong>东晋</strong>，形成皇帝与顶级门阀分享权力的“<strong>王与马，共天下</strong>”政治格局（先后历经王、庾、桓、谢四大家族轮流执政）。与此同时，祖逖“闻鸡起舞、中流击楫”与桓温三次北伐，虽未能彻底收复中原，却守住了江淮防线。",
+                "公元 383 年，统一北方的前秦天王<strong>苻坚</strong>亲率号称八十七万的各族联军大举南下，企图一举灭晋。生死存亡关头，东晋宰相<strong>谢安</strong>镇定自若、弈棋退敌，派谢石、谢玄率八万精锐<strong>北府兵</strong>在<strong>淝水之战</strong>利用前秦军内部民族离心与后撤失控的破绽一举大破敌军，留下“投鞭断流、风声鹤唳、草木皆兵”一连串千古成语——此战不仅保住了江南半壁江山与汉文化火种，更令前秦瞬间解体、北方再度陷入分裂，直接延续了南方政权两百年！"
+              ]
+            },
+            {
+              heading: "乱世里的艺术自觉：王羲之、顾恺之与陶渊明",
+              paragraphs: [
+                "政治愈是动荡，士人的个体精神与审美愈是觉醒。东晋永和九年（353 年）上巳节，书圣<strong>王羲之</strong>与谢安等四十二位名士在会稽山阴兰亭曲水流觞，酒酣挥毫写下“天下第一行书”<strong>《兰亭集序》</strong>；画圣<strong>顾恺之</strong>绘出《洛神赋图》《女史箴图》提出“以形写神”；不愿为五斗米折腰的<strong>陶渊明</strong>归隐田园，写下“采菊东篱下，悠然见南山”与《桃花源记》，成为中国文人千年不朽的精神避风港。"
               ]
             }
           ],
           keyFacts: [
-            { label: "历史大迁徙", value: "永嘉衣冠南渡（江南大开发关键起点）" },
-            { label: "以少胜多巅峰", value: "383年淝水之战（谢安/谢玄北府兵破前秦）" },
+            { label: "政治格局", value: "王与马共天下（琅琊王氏、陈郡谢氏门阀轮政）" },
+            { label: "以少胜多巅峰", value: "383年淝水之战（谢安/谢玄八万北府兵破前秦）" },
             { label: "艺术绝唱", value: "王羲之《兰亭集序》· 顾恺之 · 陶渊明" }
           ],
           folklore: [
@@ -683,6 +763,12 @@
           },
           sections: [
             {
+              heading: "先秦至魏晋南北朝·镇国重器实物图鉴（点击可高清放大）",
+              paragraphs: [
+                "<div class=\"relic-gallery-grid\"><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/liangzhu_cong.jpg\" data-lightbox-title=\"新石器 · 良渚玉琮王\" data-lightbox-caption=\"浙江良渚博物院藏 · 距今约5000年，刻有精美神人兽面纹，实证中华五千年玉礼文明\"><img src=\"assets/images/relics/liangzhu_cong.jpg\" alt=\"良渚玉琮王\" loading=\"lazy\"/><figcaption><strong>良渚玉琮王</strong><span>史前 · 良渚博物院</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/houmuwu_ding.jpg\" data-lightbox-title=\"商朝 · 后母戊鼎\" data-lightbox-caption=\"中国国家博物馆藏 · 重达832.84公斤，世界上出土最重的古代青铜礼器\"><img src=\"assets/images/relics/houmuwu_ding.jpg\" alt=\"后母戊鼎\" loading=\"lazy\"/><figcaption><strong>后母戊鼎</strong><span>商朝 · 国家博物馆</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/hezun.jpg\" data-lightbox-title=\"西周 · 何尊\" data-lightbox-caption=\"宝鸡青铜器博物院藏 · 内底铭文“宅兹中国”是“中国”一词最早的实物见证\"><img src=\"assets/images/relics/hezun.jpg\" alt=\"西周何尊\" loading=\"lazy\"/><figcaption><strong>西周何尊</strong><span>西周 · 宝鸡青铜器院</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/goujian_sword.jpg\" data-lightbox-title=\"春秋 · 越王勾践剑\" data-lightbox-caption=\"湖北省博物馆藏 · 地下沉睡2400年依然寒光凛冽、一剑可划破二十余层宣纸\"><img src=\"assets/images/relics/goujian_sword.jpg\" alt=\"越王勾践剑\" loading=\"lazy\"/><figcaption><strong>越王勾践剑</strong><span>春秋 · 湖北省博</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/zenghouyi_bells.jpg\" data-lightbox-title=\"战国 · 曾侯乙编钟\" data-lightbox-caption=\"湖北省博物馆藏 · 65件青铜编钟五声十二律齐全，一钟双音震撼世界音乐史\"><img src=\"assets/images/relics/zenghouyi_bells.jpg\" alt=\"曾侯乙编钟\" loading=\"lazy\"/><figcaption><strong>曾侯乙编钟</strong><span>战国 · 湖北省博</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/terracotta_warriors.jpg\" data-lightbox-title=\"秦朝 · 秦始皇陵兵马俑\" data-lightbox-caption=\"秦始皇帝陵博物院藏 · 八千陶俑千人千面，世界第八大奇迹\"><img src=\"assets/images/relics/terracotta_warriors.jpg\" alt=\"秦始皇陵兵马俑\" loading=\"lazy\"/><figcaption><strong>秦始皇陵兵马俑</strong><span>秦朝 · 西安临潼</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/flying_horse.jpg\" data-lightbox-title=\"东汉 · 铜奔马（马踏飞燕）\" data-lightbox-caption=\"甘肃省博物馆藏 · 三足腾空、一足轻踏飞燕，古代力学与雕塑美学巅峰\"><img src=\"assets/images/relics/flying_horse.jpg\" alt=\"马踏飞燕\" loading=\"lazy\"/><figcaption><strong>马踏飞燕（铜奔马）</strong><span>东汉 · 甘肃省博</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/changxin_lamp.jpg\" data-lightbox-title=\"西汉 · 长信宫灯\" data-lightbox-caption=\"河北博物院藏 · 鎏金宫女执灯，利用中空右臂导烟入腹，两千年前的环保黑科技\"><img src=\"assets/images/relics/changxin_lamp.jpg\" alt=\"长信宫灯\" loading=\"lazy\"/><figcaption><strong>长信宫灯</strong><span>西汉 · 河北博物院</span></figcaption></figure></div>"
+              ]
+            },
+            {
               heading: "先秦至魏晋南北朝·历朝顶级国宝一览表",
               paragraphs: [
                 "以下每一件均为国家首批禁止出境展览级别的中华镇国重器：<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>朝代</th><th>代表国宝</th><th>馆藏地</th><th>历史与艺术巅峰价值</th></tr></thead><tbody><tr><td><strong>史前 / 夏</strong></td><td><strong>贾湖骨笛 · 良渚玉琮王 · 绿松石龙形器</strong></td><td>河南/浙江/二里头</td><td>8000年前七声音阶骨笛；良渚神人兽面玉礼；二里头“华夏第一龙”</td></tr><tr><td><strong>商朝</strong></td><td><strong>后母戊鼎 · 四羊方尊 · 三星堆青铜神树</strong></td><td>国博 / 三星堆</td><td>832公斤世界最重青铜礼器；失蜡分铸绝技；古蜀通天宇宙观</td></tr><tr><td><strong>西周</strong></td><td><strong>何尊 · 利簋 · 毛公鼎</strong></td><td>宝鸡 / 国博 / 台北故宫</td><td>何尊铭文“宅兹中国”为<strong>“中国”一词最早实物</strong>；毛公鼎铭文长达500字</td></tr><tr><td><strong>春秋战国</strong></td><td><strong>越王勾践剑 · 曾侯乙编钟 · 莲鹤方壶</strong></td><td>湖北省博 / 河南博物院</td><td>千年不锈菱形暗纹青铜剑；65件青铜编钟一钟双音震撼世界音乐史</td></tr><tr><td><strong>秦朝</strong></td><td><strong>秦始皇陵兵马俑 · 铜车马 · 商鞅方升</strong></td><td>秦始皇帝陵 / 上博</td><td>八千陶俑千人千面；“青铜之冠”彩绘铜车马；统一标准度量衡铁证</td></tr><tr><td><strong>两汉</strong></td><td><strong>马踏飞燕（铜奔马）· 长信宫灯 · 马王堆素纱单衣 · 五星出东方利中国锦</strong></td><td>甘肃/河北/湖南/新疆</td><td>凌空飞驰的力学美学奇迹；49克蝉翼丝绸；环保虹吸导烟鎏金宫灯</td></tr><tr><td><strong>魏晋南北朝</strong></td><td><strong>《兰亭集序》摹本 · 《洛神赋图》· 云冈/龙门石窟造像 · 釉下彩青瓷</strong></td><td>故宫 / 辽博 / 各地石窟</td><td>书法与人物画自觉高峰；胡汉审美交融的石窟雕塑黄金时代</td></tr></tbody></table></div>",
@@ -741,6 +827,12 @@
             ]
           },
           sections: [
+            {
+              heading: "隋唐至明清·传世国宝实物图鉴（点击可高清放大）",
+              paragraphs: [
+                "<div class=\"relic-gallery-grid\"><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/agate_rhyton.jpg\" data-lightbox-title=\"唐朝 · 镶金兽首玛瑙杯\" data-lightbox-caption=\"陕西历史博物馆藏 · 俏色缠丝玛瑙雕就来通杯，盛唐丝路中外合璧绝品\"><img src=\"assets/images/relics/agate_rhyton.jpg\" alt=\"镶金兽首玛瑙杯\" loading=\"lazy\"/><figcaption><strong>镶金兽首玛瑙杯</strong><span>盛唐 · 陕西历博</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/qingming_scroll.jpg\" data-lightbox-title=\"北宋 · 《清明上河图》\" data-lightbox-caption=\"北京故宫博物院藏 · 张择端绘北宋东京汴梁虹桥夜市，中国风俗画千古巅峰\"><img src=\"assets/images/relics/qingming_scroll.jpg\" alt=\"清明上河图\" loading=\"lazy\"/><figcaption><strong>《清明上河图》</strong><span>北宋 · 北京故宫</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/qianli_jiangshan.jpg\" data-lightbox-title=\"北宋 · 《千里江山图》\" data-lightbox-caption=\"北京故宫博物院藏 · 18岁天才王希孟以孔雀石青绿矿彩绘就十二米绝世山水\"><img src=\"assets/images/relics/qianli_jiangshan.jpg\" alt=\"千里江山图\" loading=\"lazy\"/><figcaption><strong>《千里江山图》</strong><span>北宋 · 北京故宫</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/ruyao_bowl.jpg\" data-lightbox-title=\"北宋 · 汝窑天青无纹水仙盆\" data-lightbox-caption=\"台北故宫博物院藏 · 传世唯一通体无开片汝瓷，雨过天青云破处的宋代极简美学\"><img src=\"assets/images/relics/ruyao_bowl.jpg\" alt=\"汝窑天青水仙盆\" loading=\"lazy\"/><figcaption><strong>汝窑天青水仙盆</strong><span>北宋 · 台北故宫</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/yuan_bluewhite.jpg\" data-lightbox-title=\"元朝 · 青花萧何月下追韩信梅瓶\" data-lightbox-caption=\"南京博物院藏 · 进口波斯苏麻离青钴料与景德镇高岭土成就的元青花绝品\"><img src=\"assets/images/relics/yuan_bluewhite.jpg\" alt=\"元青花梅瓶\" loading=\"lazy\"/><figcaption><strong>元青花追韩信梅瓶</strong><span>元朝 · 南京博物院</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/ming_phoenix_crown.jpg\" data-lightbox-title=\"明朝 · 孝端皇后九龙九凤冠\" data-lightbox-caption=\"中国国家博物馆藏 · 镶嵌四千余颗珍珠与百余宝石，明代点翠工艺巅峰\"><img src=\"assets/images/relics/ming_phoenix_crown.jpg\" alt=\"明孝端皇后凤冠\" loading=\"lazy\"/><figcaption><strong>孝端皇后九龙凤冠</strong><span>明朝 · 国家博物馆</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/jinou_cup.jpg\" data-lightbox-title=\"清朝 · 金瓯永固杯\" data-lightbox-caption=\"北京故宫博物院藏 · 乾隆皇帝元旦开笔仪式的最高礼器，寓意江山永固\"><img src=\"assets/images/relics/jinou_cup.jpg\" alt=\"金瓯永固杯\" loading=\"lazy\"/><figcaption><strong>金瓯永固杯</strong><span>清朝 · 北京故宫</span></figcaption></figure><figure class=\"relic-gallery-card\" data-lightbox-src=\"assets/images/relics/jadeite_cabbage.jpg\" data-lightbox-title=\"清朝 · 翠玉白菜\" data-lightbox-caption=\"台北故宫博物院藏 · 巧用天然翡翠白绿俏色雕出菜叶与螽斯蝗虫，寓意清白多福\"><img src=\"assets/images/relics/jadeite_cabbage.jpg\" alt=\"翠玉白菜\" loading=\"lazy\"/><figcaption><strong>翠玉白菜</strong><span>清朝 · 台北故宫</span></figcaption></figure></div>"
+              ]
+            },
             {
               heading: "隋唐至明清·历朝传世国宝全景图鉴表",
               paragraphs: [
@@ -1014,20 +1106,20 @@
     },
     {
       id: "vol_cn_battles",
-      volumeNumber: "战役",
-      shortTitle: "中国经典战役",
+      volumeNumber: "战争",
+      shortTitle: "中国著名战争",
       category: "theme",
       coverImage: "assets/images/cn_battles.jpg",
-      volumeTitle: "改变国运的十场决战：中国史中的经典战役全复盘",
-      eraSpan: "公元前 1046 年 — 公元 1619 年",
+      volumeTitle: "中国著名战争与经典战役：改写三千年国运的铁血交锋",
+      eraSpan: "公元前 1046 年 — 公元 1949 年",
       accentColor: "#a82820",
       intro:
-        "牧野、长平、巨鹿、漠北、官渡、赤壁、淝水、虎牢关、郾城、鄱阳湖、萨尔浒——复盘中国三千年最具决定性的经典大战，看懂地形、后勤、心理与以少胜多的兵法精髓。",
+        "从决定单次胜负的十大经典战役（牧野、长平、巨鹿、官渡、赤壁、淝水、虎牢关、鄱阳湖、萨尔浒），到横跨数年乃至数十年的历代超级战争（楚汉争霸、汉匈百年战争、安史之乱、宋金战争、靖难之役、明清鼎革、甲午与抗战）——一卷看透中国军事史大势。",
       chapters: [
         {
           id: "cn_battles",
-          number: "专篇",
-          title: "中国史十大决战全景复盘：从长平合围、赤壁烈焰到鄱阳湖水战",
+          number: "第一章",
+          title: "中国史十大经典战役复盘：长平、赤壁、淝水与萨尔浒的战术密码",
           subtitle: "每一场经典战役背后，都是决定数百年王朝更替的命运拐点",
           era: "公元前 1046 年 — 公元 1619 年",
           eraStart: -260,
@@ -1052,19 +1144,22 @@
               }
             ],
             markers: [
-              { name: "长平（前260白起合围歼灭40万赵军）", lonLat: [112.92, 35.8], color: 0xe8bb66 },
-              { name: "赤壁（208孙刘火攻定三国鼎立）", lonLat: [113.9, 29.87], color: 0xd95343 },
-              { name: "淝水（383东晋以8万破前秦80万）", lonLat: [116.78, 32.57], color: 0x4daac4 },
-              { name: "虎牢关（621李世民玄甲军一战擒二王）", lonLat: [113.25, 34.82], color: 0x3fb381 },
-              { name: "鄱阳湖（1363朱元璋火攻决胜陈友谅）", lonLat: [116.3, 29.2], color: 0xe8bb66 },
-              { name: "萨尔浒（1619努尔哈赤集中兵力各个击破）", lonLat: [124.4, 41.9], color: 0xd95343 }
+              { name: "牧野（今河南新乡卫辉市 · 前1046周武王灭商）", lonLat: [114.06, 35.4], color: 0xe8bb66 },
+              { name: "长平（今山西晋城高平市 · 前260白起合围歼灭40万赵军）", lonLat: [112.92, 35.8], color: 0xe8bb66 },
+              { name: "巨鹿（今河北邢台平乡县 · 前207项羽破釜沉舟破秦）", lonLat: [115.03, 37.07], color: 0xd95343 },
+              { name: "官渡（今河南郑州中牟县东北 · 200曹操夜袭乌巢破袁绍）", lonLat: [114.0, 34.72], color: 0x3fb381 },
+              { name: "赤壁（今湖北咸宁赤壁市西北 · 208孙刘火攻定三国鼎立）", lonLat: [113.9, 29.87], color: 0xd95343 },
+              { name: "淝水（今安徽淮南寿县东南 · 383东晋以8万破前秦80万）", lonLat: [116.78, 32.57], color: 0x4daac4 },
+              { name: "虎牢关（今河南郑州荥阳市汜水镇 · 621李世民一战擒二王）", lonLat: [113.25, 34.82], color: 0x3fb381 },
+              { name: "鄱阳湖（今江西九江都昌/康山一带 · 1363朱元璋火攻决胜陈友谅）", lonLat: [116.3, 29.2], color: 0xe8bb66 },
+              { name: "萨尔浒（今辽宁抚顺大伙房水库东 · 1619努尔哈赤各个击破明军）", lonLat: [124.4, 41.9], color: 0xd95343 }
             ]
           },
           sections: [
             {
-              heading: "中国史十大经典决战一览表",
+              heading: "中国史十大经典决战一览表（含现代精确地理位置）",
               paragraphs: [
-                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>战役与年代</th><th>交战双方</th><th>核心统帅</th><th>战术绝杀密码</th><th>改写国运的结果</th></tr></thead><tbody><tr><td><strong>牧野之战</strong><br/>前1046</td><td>周联军 vs 商朝</td><td>周武王 · 姜尚</td><td>趁商主力东征奇袭朝歌，瓦解奴隶军心阵前倒戈</td><td>商亡周兴，开启800年礼乐时代</td></tr><tr><td><strong>长平之战</strong><br/>前260</td><td>秦国 vs 赵国</td><td>白起 vs 廉颇/赵括</td><td>反间换将 + 佯败诱敌 + 穿插分割绝粮46天合围</td><td>全歼赵军40余万，六国再无力抗秦</td></tr><tr><td><strong>巨鹿之战</strong><br/>前207</td><td>楚义军 vs 秦主力</td><td>项羽 vs 章邯/王离</td><td>破釜沉舟、绝境死战、九战击溃秦军主力</td><td>粉碎秦军脊梁，确立西楚霸权</td></tr><tr><td><strong>漠北之战</strong><br/>前119</td><td>西汉 vs 匈奴</td><td>卫青 · 霍去病</td><td>远程大兵团奔袭 + 武刚车阵 + 封狼居胥</td><td>打通丝路，“漠南无王庭”</td></tr><tr><td><strong>官渡之战</strong><br/>200</td><td>曹操 vs 袁绍</td><td>曹操（2万破10万）</td><td>以正合牵制正面，奇兵夜袭乌巢烧毁袁军粮仓</td><td>奠定曹操统一中国北方大局</td></tr><tr><td><strong>赤壁之战</strong><br/>208</td><td>孙刘联军 vs 曹操</td><td>周瑜 · 黄盖 · 诸葛亮</td><td>利用瘟疫与铁索连舟弱点，诈降火攻顺风焚营</td><td>阻止北方速统，确立三国鼎立</td></tr><tr><td><strong>淝水之战</strong><br/>383</td><td>东晋 vs 前秦</td><td>谢安 · 谢玄 vs 苻坚</td><td>要求秦军后撤半渡，趁其多民族杂牌军失控崩盘</td><td>保住江南衣冠，开启南北朝对峙</td></tr><tr><td><strong>虎牢关之战</strong><br/>621</td><td>唐朝 vs 窦建德/王世充</td><td>李世民（玄甲军）</td><td>围城打援、凭险疲敌、玄甲精骑正午决战一战擒二王</td><td>彻底锁定大唐统一天下大势</td></tr><tr><td><strong>鄱阳湖之战</strong><br/>1363</td><td>朱元璋 vs 陈友谅</td><td>朱元璋 · 徐达 · 常遇春</td><td>小船灵活火攻巨舰 + 扼守湖口绝敌粮道</td><td>朱元璋平定江南，奠定大明基业</td></tr><tr><td><strong>萨尔浒之战</strong><br/>1619</td><td>后金 vs 明朝四路大军</td><td>努尔哈赤 vs 杨镐</td><td>“凭尔几路来，我只一路去”集中优势兵力各个击破</td><td>明清辽东攻守彻底逆转</td></tr></tbody></table></div>",
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>战役与年代</th><th>对应今日地理位置</th><th>交战双方与统帅</th><th>战术绝杀密码</th><th>改写国运的结果</th></tr></thead><tbody><tr><td><strong>牧野之战</strong><br/>前1046</td><td><strong>河南省新乡市卫辉市</strong>（原汲县南郊牧野）</td><td>周联军（周武王·姜尚）vs 商朝</td><td>趁商主力东征奇袭朝歌，瓦解奴隶军心阵前倒戈</td><td>商亡周兴，开启800年礼乐时代</td></tr><tr><td><strong>长平之战</strong><br/>前260</td><td><strong>山西省晋城市高平市</strong>（长平关谷口）</td><td>秦国（白起）vs 赵国（廉颇/赵括）</td><td>反间换将 + 佯败诱敌 + 穿插分割绝粮46天合围</td><td>全歼赵军40余万，六国再无力抗秦</td></tr><tr><td><strong>巨鹿之战</strong><br/>前207</td><td><strong>河北省邢台市平乡县</strong>（古巨鹿城西南）</td><td>楚义军（项羽）vs 秦主力（章邯/王离）</td><td>破釜沉舟、绝境死战、九战击溃秦军主力</td><td>粉碎秦军脊梁，确立西楚霸权</td></tr><tr><td><strong>漠北之战</strong><br/>前119</td><td><strong>今蒙古国中部鄂尔浑河至肯特山</strong>（狼居胥山一带）</td><td>西汉（卫青·霍去病）vs 匈奴单于庭</td><td>远程大兵团奔袭 + 武刚车阵 + 封狼居胥</td><td>打通丝路，“漠南无王庭”</td></tr><tr><td><strong>官渡之战</strong><br/>200</td><td><strong>河南省郑州市中牟县东北</strong>（乌巢在今河南延津）</td><td>曹操（2万）vs 袁绍（10万）</td><td>以正合牵制正面，奇兵夜袭乌巢烧毁袁军粮仓</td><td>奠定曹操统一中国北方大局</td></tr><tr><td><strong>赤壁之战</strong><br/>208</td><td><strong>湖北省咸宁市赤壁市西北</strong>（长江南岸）</td><td>孙刘联军（周瑜·黄盖·诸葛亮）vs 曹操</td><td>利用瘟疫与铁索连舟弱点，诈降火攻顺风焚营</td><td>阻止北方速统，确立三国鼎立</td></tr><tr><td><strong>淝水之战</strong><br/>383</td><td><strong>安徽省淮南市寿县东南</strong>（八公山与淝水畔）</td><td>东晋（谢安·谢玄）vs 前秦（苻坚）</td><td>要求秦军后撤半渡，趁其多民族杂牌军失控崩盘</td><td>保住江南衣冠，开启南北朝对峙</td></tr><tr><td><strong>虎牢关之战</strong><br/>621</td><td><strong>河南省郑州市荥阳市汜水镇</strong></td><td>唐朝（李世民玄甲军）vs 窦建德/王世充</td><td>围城打援、凭险疲敌、玄甲精骑正午决战一战擒二王</td><td>彻底锁定大唐统一天下大势</td></tr><tr><td><strong>鄱阳湖之战</strong><br/>1363</td><td><strong>江西省九江市都昌县 / 上饶余干康山</strong>（鄱阳湖水域）</td><td>朱元璋（徐达·常遇春）vs 陈友谅</td><td>小船灵活火攻巨舰 + 扼守湖口绝敌粮道</td><td>朱元璋平定江南，奠定大明基业</td></tr><tr><td><strong>萨尔浒之战</strong><br/>1619</td><td><strong>辽宁省抚顺市东洲区大伙房水库一带</strong>（浑河与苏子河汇流处）</td><td>后金（努尔哈赤）vs 明朝四路大军（杨镐）</td><td>“凭尔几路来，我只一路去”集中优势兵力各个击破</td><td>明清辽东攻守彻底逆转</td></tr></tbody></table></div>",
                 "复盘这十场经典战役，你会发现一条跨越三千年的铁律：<strong>几乎每一场以少胜多，核心都是“以正合，以奇胜”</strong>——正面顶住压力，把致命一击精准砸在对手最脆弱的粮草、渡口、联军缝隙或心理防线上！"
               ]
             }
@@ -1082,6 +1177,66 @@
                 "明朝万历四十七年（1619 年），杨镐把十余万大军分成四路同时进攻赫图阿拉，纸面上四面合围天衣无缝，结果五天之内被努尔哈赤逐一吃掉三路！",
               factCheck:
                 "军事史剖析：在没有无线电的冷兵器时代，“分进合击”极易因地形风雪导致行军时间错位。当明军西路杜松贪功冒进率先抵达萨尔浒时，努尔哈赤精准抓住时间差，集中八旗全部六万主力先吃掉杜松，再转身全歼北路马林、南路刘綎——这是战争史上最经典的<strong>内线集中优势兵力各个击破</strong>教科书战例。"
+            }
+          ]
+        },
+        {
+          id: "cn_major_wars",
+          number: "第二章",
+          title: "改变中华格局的十二场著名大战争：从楚汉争霸、汉匈百年战到明清鼎革与近代国战",
+          subtitle: "超越单场战役的全局视角：看懂跨度数年至数十年的战略战争如何重塑中国版图与命运",
+          era: "公元前 206 年 — 公元 1949 年",
+          eraStart: -206,
+          eraEnd: 1949,
+          regionLabel: "关中 · 河西漠北 · 两京洛阳 · 淮河长江 · 辽东 · 沿海与全中国",
+          image: "assets/images/cn_battles.jpg",
+          imageCaption: "战争不只是刀剑碰撞，更是国力、财政、制度、地形与民心的终极总清算。",
+          accentColor: "#8c241c",
+          artifact: "tiger_tally",
+          artifactTitle: "秦汉调兵青铜杜虎符",
+          artifactDesc: "“甲兵之符，右在皇帝，左在阳陵”——历代大战背后皆是国家总动员能力与财政制度的终极考验。",
+          mapConfig: {
+            centerLonLat: [112.5, 35.0],
+            zoomDist: 9.8,
+            routes: [
+              {
+                name: "历代决定性大战争战略走廊（关中—中原—江南 / 漠北—燕云—辽东）",
+                color: 0xd95343,
+                lonLats: [
+                  [108.94, 34.27], [112.45, 34.62], [114.35, 34.8], [118.8, 32.06], [116.4, 39.9], [123.43, 41.8]
+                ]
+              }
+            ],
+            markers: [
+              { name: "鸿沟/垓下（前206—前202 楚汉战争）", lonLat: [117.32, 33.31], color: 0xe8bb66 },
+              { name: "河西走廊/漠北（前133—前60 汉匈百年战争）", lonLat: [100.45, 38.93], color: 0x4daac4 },
+              { name: "范阳→长安/睢阳（755—763 安史之乱）", lonLat: [115.65, 34.41], color: 0xd95343 },
+              { name: "开封/襄阳/崖山（1125—1279 宋金与宋元战争）", lonLat: [112.14, 32.01], color: 0x3fb381 },
+              { name: "山海关/扬州（1618—1662 明清鼎革战争）", lonLat: [119.75, 40.0], color: 0x7e5a8c },
+              { name: "卢沟桥/台儿庄/武汉（1931—1945 抗日战争）", lonLat: [116.22, 39.85], color: 0xb82d24 }
+            ]
+          },
+          sections: [
+            {
+              heading: "中国历史上最具深远影响的十二场著名大战争总览（含主要战区现代位置）",
+              paragraphs: [
+                "单场“战役”决定一次胜负，而持续数年乃至百年的“战争”则直接决定一个时代的兴亡与文明走向：<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>著名战争与年代</th><th>主要战区（今日位置）</th><th>交战双方</th><th>决定性进程与关键转折</th><th>对中国历史的深远改变</th></tr></thead><tbody><tr><td><strong>秦灭六国统一战争</strong><br/>前230—前221</td><td><strong>河南·河北·湖北·山东·辽宁</strong>全境</td><td>秦国 vs 韩赵魏楚燕齐</td><td>十年连灭六国（王翦60万灭楚定乾坤）</td><td>终结五百年诸侯割据，缔造中国首个大一统中央集权帝国</td></tr><tr><td><strong>楚汉战争</strong><br/>前206—前202</td><td><strong>陕西宝鸡→河南荥阳→安徽蚌埠固镇</strong>（垓下）</td><td>刘邦（汉）vs 项羽（楚）</td><td>暗度陈仓、萧何关中供粮、韩信背水灭赵齐、垓下十面埋伏</td><td>确立四百年大汉帝国，“汉族、汉字、汉语”由此定型</td></tr><tr><td><strong>汉匈百年战争</strong><br/>前133—公元91</td><td><strong>甘肃河西走廊 · 内蒙古 · 蒙古国漠北</strong></td><td>两汉帝国 vs 匈奴单于庭</td><td>马邑之谋启幕 → 河西/漠北决战 → 窦宪燕然勒功</td><td>打通丝绸之路、西域纳入版图，北匈奴西迁间接撼动欧洲罗马</td></tr><tr><td><strong>八王之乱与五胡十六国混战</strong><br/>291—439</td><td><strong>河南洛阳 · 陕西西安 · 山西临汾 · 河北临漳</strong>（邺城）</td><td>西晋宗室 → 五胡 vs 东晋</td><td>永嘉之乱、衣冠南渡、淝水之战、北魏统一北方</td><td>推动江南第一次大开发与北方胡汉深度大融合</td></tr><tr><td><strong>安史之乱</strong><br/>755—763</td><td><strong>北京（范阳）→河南洛阳/商丘（睢阳）→陕西西安</strong></td><td>大唐 vs 安禄山/史思明叛军</td><td>渔阳鼙鼓、马嵬坡、睢阳死守、郭子仪李光弼收复两京</td><td>大唐由盛转衰、藩镇割据百五十年，经济重心加速南移</td></tr><tr><td><strong>宋辽、宋金与宋元战争</strong><br/>979—1279</td><td><strong>河北·河南开封·湖北襄阳·重庆合川·广东江门新会</strong>（崖山）</td><td>两宋 vs 辽 · 金 · 蒙古/元</td><td>雍熙北伐/澶渊之盟 → 靖康之变/岳飞北伐 → 襄阳血战38年与崖山海战</td><td>持续三百年的东亚陆海拉锯，最终由元朝结束三百多年南北分裂</td></tr><tr><td><strong>靖难之役</strong><br/>1399—1402</td><td><strong>北京（北平）→河北沧州/山东济南→江苏南京</strong></td><td>燕王朱棣 vs 建文帝朱允炆</td><td>朱棣以“清君侧”起兵北京，奇袭渡江攻克南京</td><td>明成祖迁都北京、派郑和下西洋、修《永乐大典》</td></tr><tr><td><strong>明清鼎革战争</strong><br/>1618—1662</td><td><strong>辽宁抚顺/锦州→河北秦皇岛（山海关）→江苏扬州/江南</strong></td><td>明朝/李自成/南明 vs 后金/大清</td><td>萨尔浒 → 松锦决战 → 甲申国变与山海关大战 → 南明抗清</td><td>满洲入主中原，清朝完成蒙藏疆台大整合，奠定现代中国版图轮廓</td></tr><tr><td><strong>鸦片战争与甲午战争</strong><br/>1840—1895</td><td><strong>广东虎门/浙江定海/南京 · 黄海大东沟/山东威海卫</strong></td><td>清朝 vs 英国 / 明治日本</td><td>《南京条约》五口通商；甲午黄海海战北洋水师覆没与《马关条约》</td><td>中国彻底卷入近代半殖民地危机，激起维新变法与辛亥革命救亡浪潮</td></tr><tr><td><strong>太平天国战争</strong><br/>1851—1864</td><td><strong>广西桂平（金田）→湖南湖北→江苏南京（天京）</strong></td><td>太平天国 vs 清廷（湘军/淮军）</td><td>金田起义、定都天京、天京事变、曾国藩湘军破南京</td><td>沉重动摇清廷八旗绿营根基，促成汉族督抚崛起与洋务运动</td></tr><tr><td><strong>中国人民抗日战争</strong><br/>1931—1945</td><td><strong>东北·北京卢沟桥·上海·山东台儿庄·武汉·湖南·敌后根据地</strong></td><td>全民族统一战线 vs 日本侵略者</td><td>九一八、七七事变、淞沪/台儿庄/武汉/百团大战/敌后抗战直至胜利</td><td>近代以来中国首次取得完全胜利的反侵略民族解放战争，光复台湾并确立联合国安理会常任理事国地位</td></tr><tr><td><strong>解放战争</strong><br/>1946—1949</td><td><strong>辽宁锦州沈阳（辽沈）·徐州宿州（淮海）·京津（平津）·长江</strong></td><td>中国共产党 vs 国民党当局</td><td>孟良崮扭转局势 → 辽沈、淮海、平津三大战役 → 渡江战役</td><td>结束百年战乱与割据，1949年中华人民共和国成立，开启现代中国新纪元</td></tr></tbody></table></div>"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "古代大一统三战", value: "秦灭六国 · 楚汉战争 · 明清鼎革" },
+            { label: "文明转折两战", value: "汉匈百年战（开丝路）· 安史之乱（重心南移）" },
+            { label: "近代涅槃国战", value: "十四年抗日战争（1931—1945）与解放战争" }
+          ],
+          folklore: [
+            {
+              title: "战史冷知识：为什么南宋在军事上常被说“弱”，却硬生生顶住了横扫欧亚的蒙古铁骑长达 45 年？",
+              tag: "襄阳攻防 · 世界战史奇迹",
+              story:
+                "蒙古铁骑几年便灭金、横扫中亚与东欧，可打南宋竟然耗了整整四十五年（1234—1279），连蒙古大汗蒙哥都亲自战死在重庆合川钓鱼城下！",
+              factCheck:
+                "军事史剖析：南宋绝非软柿子！依托长江天堑与四川山城防御体系（余玠建钓鱼城等八柱山城）、世界最先进的水师战船与突火枪/震天雷早期火药兵器，加上孟珙、王坚、吕文焕与军民死守，单是一座<strong>襄阳樊城</strong>就顶了整整六年——直到忽必烈专门从波斯请来回回炮（配重投石机）并打造庞大水师，才最终攻克长江防线。"
             }
           ]
         }
@@ -1463,7 +1618,7 @@
     if (vol.id === "vol_chunqiu") vol.volumeNumber = "春秋";
     if (vol.id === "vol_zhanguo") vol.volumeNumber = "战国";
     if (vol.id === "vol_zhuzi") vol.volumeNumber = "百家";
-    if (vol.id === "vol_cn_battles") vol.volumeNumber = "战役";
+    if (vol.id === "vol_cn_battles") vol.volumeNumber = "战争";
     if (vol.id === "vol_tang_poetry") vol.volumeNumber = "唐诗";
     if (vol.id === "vol_song_ci") vol.volumeNumber = "宋词";
     if (vol.id === "vol_yuan_qu") vol.volumeNumber = "元曲";
@@ -1581,6 +1736,22 @@
         chapterId: "dyn_han",
         lonLat: [94.66, 40.14],
         summary: "打通长安经河西走廊通往中亚欧洲的文明大动脉，前60年设西域都护府。"
+      },
+      {
+        id: "m_bawang_wuhu",
+        year: 291,
+        title: "西晋八王之乱（291—306）：司马宗室十六年内耗摧毁帝国",
+        chapterId: "dyn_jin_bawang",
+        lonLat: [112.45, 34.62],
+        summary: "贾南风乱政引爆司马八王十六年混战，并招引胡族骑兵入关助战，西晋由此彻底崩塌。"
+      },
+      {
+        id: "m_yongjia_wuhu",
+        year: 311,
+        title: "永嘉之乱与五胡乱华（304—439）：匈奴鲜卑羯氐羌入主北方",
+        chapterId: "dyn_jin_bawang",
+        lonLat: [111.51, 36.08],
+        summary: "匈奴刘聪攻破洛阳，西晋覆灭并引发大规模衣冠南渡，北方进入百余年五胡十六国大动荡与大融合期。"
       },
       {
         id: "m_feishui",

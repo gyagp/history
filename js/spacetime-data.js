@@ -401,8 +401,8 @@ window.SPACETIME_DATA = {
     },
     {
       id: "t_shiliuguo",
-      name: "北方十六国（前秦等）",
-      startYear: 317,
+      name: "五胡十六国（匈奴·鲜卑·羯·氐·羌）",
+      startYear: 304,
       endYear: 385,
       color: "#7a6882",
       labelPos: [111.5, 36.8],
