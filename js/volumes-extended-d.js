@@ -1273,6 +1273,158 @@
           ]
         }
       ]
+    },
+
+    // === 中国古今地名对照 ===
+    {
+      id: "vol_placenames",
+      volumeNumber: "地名",
+      shortTitle: "古今地名对照",
+      category: "theme",
+      coverImage: "assets/images/cn_placenames.jpg",
+      volumeTitle: "古今地名对照：千年古都、地理大区与诗词关隘全解",
+      eraSpan: "先秦两汉 — 现当代中国",
+      accentColor: "#2f746c",
+      intro:
+        "读史读诗最怕“不知身在何处”——长安、金陵、汴梁、临安、晋阳、邺城、陈仓、江东、关中、河西走廊、龟兹、碎叶今天究竟是哪座城市？一卷打通中国五千年古今地名与地理方位密码。",
+      chapters: [
+        {
+          id: "cn_placenames_cities",
+          number: "第一章",
+          title: "历代古都名城与地理大区：读懂中国史必须认清的古今地名",
+          subtitle: "从长安、金陵、幽州到“山南水北为阳”——一表对照中国核心名城与地理板块",
+          era: "先秦 — 现代",
+          eraStart: -1046,
+          eraEnd: 2026,
+          regionLabel: "长安（西安）· 洛阳 · 金陵（南京）· 幽州（北京）· 汴梁（开封）· 临安（杭州）",
+          image: "assets/images/cn_placenames.jpg",
+          imageCaption: "山河依旧，城名几度变迁：对照古今地名，历史书与古诗词里的山川格局瞬间在现代地图上鲜活起来。",
+          accentColor: "#2f746c",
+          artifact: "official_jade",
+          artifactTitle: "古代舆图与地理印信意象（3D 交互模型）",
+          artifactDesc: "“山南水北为阳，山北水南为阴”——中国地名藏着最精准的山水方位密码。",
+          mapConfig: {
+            centerLonLat: [113.5, 34.2],
+            zoomDist: 9.2,
+            routes: [
+              {
+                name: "中国核心古都地理走廊（长安—洛阳—开封—北京 / 南京—杭州）",
+                color: 0x3fb381,
+                lonLats: [
+                  [108.94, 34.27], [112.45, 34.62], [114.35, 34.8], [116.4, 39.9]
+                ]
+              }
+            ],
+            markers: [
+              { name: "长安 / 镐京 / 京兆 → 今陕西西安", lonLat: [108.94, 34.27], color: 0xd95343 },
+              { name: "洛邑 / 东都 / 神都 → 今河南洛阳", lonLat: [112.45, 34.62], color: 0xe8bb66 },
+              { name: "汴梁 / 东京 / 大梁 → 今河南开封", lonLat: [114.35, 34.8], color: 0x3d8575 },
+              { name: "幽州 / 燕京 / 大都 / 顺天 → 今北京", lonLat: [116.4, 39.9], color: 0xb82d24 },
+              { name: "金陵 / 建康 / 应天 / 江宁 → 今江苏南京", lonLat: [118.8, 32.06], color: 0x4daac4 },
+              { name: "临安 / 钱塘 / 钱唐 → 今浙江杭州", lonLat: [120.15, 30.28], color: 0x3fb381 },
+              { name: "晋阳 / 并州 → 今山西太原", lonLat: [112.55, 37.87], color: 0x9c7244 },
+              { name: "益州 / 锦官城 → 今四川成都", lonLat: [104.06, 30.67], color: 0xd48828 }
+            ]
+          },
+          sections: [
+            {
+              heading: "历代古都与高频历史名城古今对照总表",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>古代常见地名</th><th>现代对应城市 / 地区</th><th>历史地位与典故提示</th></tr></thead><tbody><tr><td><strong>镐京 / 长安 / 大兴 / 京兆 / 奉元</strong></td><td><strong>陕西 · 西安</strong></td><td>西周、西汉、隋、唐等十三朝古都（秦都<strong>咸阳</strong>在今西安西北渭河北岸）</td></tr><tr><td><strong>洛邑 / 雒阳 / 东都 / 神都 / 西京</strong></td><td><strong>河南 · 洛阳</strong></td><td>东周、东汉、曹魏、西晋、北魏、武周都城，“天下之中”</td></tr><tr><td><strong>大梁 / 汴州 / 汴梁 / 东京</strong></td><td><strong>河南 · 开封</strong></td><td>战国魏都、五代后梁晋汉周及<strong>北宋</strong>国都（《清明上河图》）</td></tr><tr><td><strong>蓟 / 幽州 / 燕京 / 南京(辽) / 中都(金) / 大都(元) / 顺天</strong></td><td><strong>北京</strong></td><td>战国燕都，辽金元明清八百余年北方核心都城</td></tr><tr><td><strong>金陵 / 秣陵 / 建业 / 建康 / 江宁 / 应天</strong></td><td><strong>江苏 · 南京</strong></td><td>东吴、东晋、南朝宋齐梁陈、南唐与明初<strong>六朝十代古都</strong></td></tr><tr><td><strong>钱塘 / 余杭 / 临安</strong></td><td><strong>浙江 · 杭州</strong></td><td>吴越国与<strong>南宋</strong>行在都城，“暖风熏得游人醉，直把杭州作汴州”</td></tr><tr><td><strong>姑苏 / 吴郡 / 平江</strong></td><td><strong>江苏 · 苏州</strong></td><td>春秋吴国都城，“姑苏城外寒山寺”</td></tr><tr><td><strong>广陵 / 维扬 / 江都</strong></td><td><strong>江苏 · 扬州</strong></td><td>汉代吴国、隋炀帝离宫、唐宋大运河首富都市，“烟花三月下扬州”</td></tr><tr><td><strong>晋阳 / 并州 / 龙城</strong></td><td><strong>山西 · 太原</strong></td><td>战国赵起家地、李渊父子起兵太原、北汉国都</td></tr><tr><td><strong>邺城</strong></td><td><strong>河北邯郸临漳县 / 河南安阳北</strong></td><td>曹操魏王都城、后赵/冉魏/前燕/东魏/北齐<strong>六朝古都</strong>，建安文学摇篮</td></tr><tr><td><strong>益州 / 蜀郡 / 锦官城</strong></td><td><strong>四川 · 成都</strong></td><td>古蜀、蜀汉、前蜀后蜀都城，“晓看红湿处，花重锦官城”</td></tr><tr><td><strong>江夏 / 鄂州 / 武昌(古)</strong></td><td><strong>湖北 · 武汉</strong></td><td>长江中游枢纽，黄鹤楼所在地（注：古武昌最早指今湖北鄂州，元明以后移指今武汉武昌）</td></tr><tr><td><strong>番禺 / 广州</strong></td><td><strong>广东 · 广州</strong></td><td>秦代南海郡治、南越国都城、唐宋海上丝绸之路第一大港</td></tr><tr><td><strong>刺桐 / 温陵</strong></td><td><strong>福建 · 泉州</strong></td><td>宋元世界第一大东方贸易港，马可·波罗笔下的 Zaytun</td></tr><tr><td><strong>盛京 / 奉天</strong></td><td><strong>辽宁 · 沈阳</strong></td><td>后金与清入关前国都，清初留都</td></tr><tr><td><strong>会稽 / 越州</strong></td><td><strong>浙江 · 绍兴</strong></td><td>越王勾践卧薪尝胆、王羲之《兰亭集序》曲水流觞之地</td></tr><tr><td><strong>洪都 / 豫章</strong></td><td><strong>江西 · 南昌</strong></td><td>“豫章故郡，洪都新府”（王勃《滕王阁序》）</td></tr><tr><td><strong>潭州 / 长沙国</strong></td><td><strong>湖南 · 长沙</strong></td><td>汉初长沙国、马王堆汉墓、岳麓书院所在地</td></tr><tr><td><strong>陈仓</strong></td><td><strong>陕西 · 宝鸡</strong></td><td>韩信“明修栈道，暗度陈仓”所在，关中通往汉中的咽喉</td></tr><tr><td><strong>庐州</strong></td><td><strong>安徽 · 合肥</strong></td><td>三国逍遥津古战场、包拯故里（“合肥”之名其实汉代就有，隋唐以后常称庐州）</td></tr><tr><td><strong>徽州 / 歙州 / 新安</strong></td><td><strong>安徽 · 黄山市及江西婺源</strong></td><td>徽商、徽菜、徽剧与新安理学发源地</td></tr><tr><td><strong>琅琊 / 兰陵</strong></td><td><strong>山东 · 临沂（兰陵今属临沂兰陵县）</strong></td><td>诸葛亮与王羲之祖籍（琅琊临沂）、荀子与兰陵王封地</td></tr><tr><td><strong>谯郡 / 亳州</strong></td><td><strong>安徽 · 亳州</strong></td><td>曹操与神医华佗故里，建安风骨源头</td></tr><tr><td><strong>汝南 / 蔡州</strong></td><td><strong>河南 · 驻马店（汝南/上蔡一带）</strong></td><td>东汉名门袁绍故里、唐代李愬雪夜入蔡州之地</td></tr></tbody></table></div>"
+              ]
+            },
+            {
+              heading: "读史必懂的地理大区与“阴阳”命名密码",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>历史地理大区</th><th>现代地理范围</th><th>历史含义与常见误区</th></tr></thead><tbody><tr><td><strong>关中 / 关内</strong></td><td>陕西中部渭河平原（西安、咸阳、宝鸡、渭南）</td><td>东有函谷关/潼关、南有武关、西有散关、北有萧关，故称“四塞之地”，周秦汉唐龙兴根基</td></tr><tr><td><strong>山东（古代）</strong></td><td><strong>崤山（函谷关）以东的广大中原地区</strong>（今河南、山东、河北、山西等）</td><td>⚠️ 秦汉说“山东六国”“山东豪俊”<strong>不是今天的山东省</strong>，而是指崤山/华山以东！</td></tr><tr><td><strong>河西 / 河西走廊</strong></td><td>甘肃黄河以西（武威凉州、张掖甘州、酒泉肃州、敦煌沙州）</td><td>丝绸之路唯一陆上咽喉，汉武帝霍去病置“河西四郡”</td></tr><tr><td><strong>河套</strong></td><td>内蒙古与宁夏黄河“几”字形大拐弯（含前套呼包、后套巴彦淖尔、西套银川）</td><td>“黄河百害，唯富一套”，农牧必争的黄金粮仓</td></tr><tr><td><strong>河东 / 山西</strong></td><td>黄河东岸的今<strong>山西省南部</strong>（运城、临汾一带）</td><td>晋文公、关羽、卫青霍去病、柳宗元皆出身“河东”</td></tr><tr><td><strong>江东 / 江左 / 江南</strong></td><td>长江下游芜湖—南京以下<strong>南岸及太湖流域</strong>（苏南、皖南、上海、浙北）</td><td>长江在九江至南京段呈西南向东北流，故称南岸为“江东”；古人坐北朝南看地图，东在左，故江东又称<strong>江左</strong>（东晋/南朝称江左）</td></tr><tr><td><strong>江表 / 淮右</strong></td><td>江表=长江以南（同江南）；淮右=淮河以西（今安徽北部与豫东）</td><td>北方政权称江南为“江表”（长江之外）</td></tr><tr><td><strong>中原 / 河洛 / 中州</strong></td><td>以今<strong>河南</strong>为核心，辐射晋南、冀南、鲁西、皖北、关中</td><td>“得中原者得天下”的核心农耕平原</td></tr><tr><td><strong>巴蜀 / 天府</strong></td><td>今<strong>四川盆地与重庆</strong>（西为蜀/成都，东为巴/重庆）</td><td>四面环山易守难攻，屡成乱世战略大后方</td></tr><tr><td><strong>关东 / 关外（明清）</strong></td><td><strong>山海关以东</strong>的东北三省（辽宁、吉林、黑龙江）</td><td>⚠️ 秦汉“关东”指函谷关以东；<strong>明清以后“关东/关外”指山海关以东的东北</strong>（如“闯关东”）</td></tr><tr><td><strong>岭南 / 百越</strong></td><td>五岭（南岭）以南的今<strong>广东、广西、海南</strong></td><td>秦始皇开灵渠平定岭南，置南海、桂林、象郡</td></tr><tr><td><strong>西域 / 漠北 / 漠南</strong></td><td>西域=玉门关阳关以西（今<strong>新疆及中亚</strong>）；漠南=内蒙古；漠北=蒙古国</td><td>“漠”指横亘蒙古高原中部的戈壁大沙漠</td></tr></tbody></table></div>",
+                "<strong>顺口溜记牢“阴阳”地名：</strong>中国古代以阳光照射方向命名城市——<strong>“山南水北为阳，山北水南为阴”</strong>！例如：<strong>洛阳</strong>在洛水之北，<strong>咸阳</strong>在九嵕山之南、渭水之北（山水俱阳，故名“咸阳”），<strong>衡阳</strong>在衡山之南，<strong>江阴</strong>在长江之南，<strong>淮阴</strong>在淮河之南，<strong>华阴</strong>在华山之北。掌握这一条，看地名就能直接判断城池与山水的位置！"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "最大易混坑", value: "秦汉“山东”=崤山以东中原；明清“关东”=山海关外东北" },
+            { label: "山水方位密码", value: "山南水北为阳（洛阳/衡阳）· 山北水南为阴（江阴/华阴）" },
+            { label: "江东与江左", value: "同一概念：长江芜湖—南京段下游南岸（古人面南东为左）" }
+          ],
+          folklore: [
+            {
+              title: "趣味热议：哪些历史名城“改名之后”让现代人最觉惋惜？",
+              tag: "地名演变 · 文化趣谈",
+              story:
+                "网上常流传一张“改名最让人意难平的城市榜”：长安变西安、徽州变黄山、兰陵变苍山（后已于2014年复名兰陵县！）、庐州变合肥、汝南变驻马店、陈仓变宝鸡、大都变北京、夷陵变宜昌。",
+              factCheck:
+                "历史考辨：其实很多“现代名”同样极具古意！比如<strong>西安</strong>定名于明太祖洪武二年（1369年，寓意“安定西北”），已有 650 多年历史；<strong>合肥</strong>早在西汉就已设县（因东淝河与南淝河在此汇合），历史甚至比“庐州”更古老；而<strong>兰陵</strong>确实在 2014 年正式恢复了千年古县名，<strong>荆州、襄阳</strong>也先后恢复了响当当的历史大名。"
+            }
+          ]
+        },
+        {
+          id: "cn_placenames_passes",
+          number: "第二章",
+          title: "边关要隘、古战场与西域丝路：诗词兵法里的古今坐标",
+          subtitle: "玉门关、雁门关、函谷关、长平、赤壁、淝水、龟兹、碎叶城今天都在哪？",
+          era: "战国 — 明清",
+          eraStart: -475,
+          eraEnd: 1912,
+          regionLabel: "函谷关 · 雁门关 · 阳关玉门关 · 龟兹（库车）· 碎叶（吉尔吉斯斯坦）",
+          image: "assets/images/cn_placenames.jpg",
+          imageCaption: "“羌笛何须怨杨柳，春风不度玉门关”——把诗词名句和经典战场的古地名精准钉在今天的高德行政区划地图上。",
+          accentColor: "#9c5624",
+          artifact: "tiger_tally",
+          artifactTitle: "古代边关兵符（3D 交互模型）",
+          artifactDesc: "调动天下兵马守御雄关险隘的青铜虎符，见证了千年关山铁马。",
+          mapConfig: {
+            centerLonLat: [105.0, 36.8],
+            zoomDist: 9.8,
+            routes: [
+              {
+                name: "丝路雄关线（函谷关—潼关—嘉峪关—玉门关—高昌—龟兹—疏勒）",
+                color: 0xe8bb66,
+                lonLats: [
+                  [110.92, 34.64], [110.24, 34.61], [98.21, 39.8], [93.86, 40.35], [89.53, 42.85], [82.96, 41.72], [75.99, 39.47]
+                ]
+              }
+            ],
+            markers: [
+              { name: "函谷关 → 今河南灵宝市", lonLat: [110.92, 34.64], color: 0xd95343 },
+              { name: "潼关 → 今陕西渭南潼关县", lonLat: [110.24, 34.61], color: 0xe8bb66 },
+              { name: "雁门关 → 今山西忻州代县", lonLat: [112.87, 39.19], color: 0xb82d24 },
+              { name: "玉门关 / 阳关 → 今甘肃敦煌市西北/西南", lonLat: [93.86, 40.35], color: 0x3fb381 },
+              { name: "龟兹（安西都护府）→ 今新疆阿克苏库车市", lonLat: [82.96, 41.72], color: 0x4daac4 },
+              { name: "疏勒 → 今新疆喀什市", lonLat: [75.99, 39.47], color: 0x7e5a8c },
+              { name: "碎叶城（李白出生地）→ 今吉尔吉斯斯坦托克马克附近", lonLat: [75.2, 42.8], color: 0xd48828 }
+            ]
+          },
+          sections: [
+            {
+              heading: "天下雄关与著名古战场古今对照表",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>古代雄关 / 战场</th><th>现代准确位置</th><th>关联历史名战与千古名句</th></tr></thead><tbody><tr><td><strong>函谷关</strong></td><td><strong>河南三门峡 · 灵宝市</strong>（汉新关在洛阳新安）</td><td>“一夫当关，万夫莫开”，秦国阻挡六国合纵东出的铁闸、老子出关著《道德经》</td></tr><tr><td><strong>潼关</strong></td><td><strong>陕西渭南 · 潼关县</strong>（陕晋豫三省交界）</td><td>东汉末年起取代函谷关成为关中东大门；安史之乱哥舒翰兵败潼关</td></tr><tr><td><strong>剑门关</strong></td><td><strong>四川广元 · 剑阁县</strong></td><td>诸葛亮修栈道设关、姜维拒钟会，“剑阁峥嵘而崔嵬”</td></tr><tr><td><strong>虎牢关（汜水关）</strong></td><td><strong>河南郑州 · 荥阳市汜水镇</strong></td><td>李世民大破窦建德定中原；《三国演义》三英战吕布舞台</td></tr><tr><td><strong>雁门关 / 偏头关 / 宁武关</strong></td><td><strong>山西忻州（代县/偏关/宁武）</strong></td><td>“外三关”，战国李牧、汉李广、宋杨业死守的山西北大门，“黑云压城城欲摧”</td></tr><tr><td><strong>居庸关 / 紫荆关 / 倒马关</strong></td><td><strong>北京昌平 / 河北保定（易县/唐县）</strong></td><td>拱卫京师的“内三关”，燕云十六州南下中原必经之路</td></tr><tr><td><strong>山海关</strong></td><td><strong>河北秦皇岛 · 山海关区</strong></td><td>明长城东端“天下第一关”，1644年吴三桂引清兵入关处</td></tr><tr><td><strong>嘉峪关 / 阳关 / 玉门关</strong></td><td><strong>甘肃嘉峪关市 / 甘肃敦煌市</strong></td><td>嘉峪关为明长城西端；阳关与玉门关为汉唐通往西域的南北两道门户</td></tr><tr><td><strong>长平 / 牧野 / 巨鹿 / 垓下</strong></td><td><strong>山西高平 / 河南新乡卫辉 / 河北邢台平乡 / 安徽蚌埠固镇</strong></td><td>先秦秦汉四大决定国运的旷世大决战</td></tr><tr><td><strong>官渡 / 赤壁 / 街亭 / 五丈原</strong></td><td><strong>河南郑州中牟 / 湖北咸宁赤壁 / 甘肃天水秦安 / 陕西宝鸡岐山</strong></td><td>三国从曹操统一北方到诸葛亮秋风陨落的四大坐标</td></tr><tr><td><strong>淝水 / 澶渊 / 郾城 / 崖山</strong></td><td><strong>安徽淮南寿县 / 河南濮阳 / 河南漯河郾城 / 广东江门新会</strong></td><td>东晋保江南、宋辽百年和约、岳飞大破铁浮屠、南宋最后海战</td></tr><tr><td><strong>土木堡 / 萨尔浒</strong></td><td><strong>河北张家口怀来县 / 辽宁抚顺浑河东</strong></td><td>明朝由盛转衰（1449）与明清辽东易势（1619）的转折战场</td></tr></tbody></table></div>"
+              ]
+            },
+            {
+              heading: "西域丝路与边疆古地名古今对照表",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>古代西域 / 边疆地名</th><th>现代准确位置</th><th>历史亮点与记忆点</th></tr></thead><tbody><tr><td><strong>龟兹（qiū cí）</strong></td><td><strong>新疆阿克苏 · 库车市</strong></td><td>西域乐舞圣地、鸠摩罗什故乡、唐代<strong>安西大都护府</strong>长期治所</td></tr><tr><td><strong>高昌 / 西州 / 交河</strong></td><td><strong>新疆 · 吐鲁番市</strong></td><td>唐太宗平高昌置西州，火焰山畔千年土城遗址至今犹存</td></tr><tr><td><strong>疏勒</strong></td><td><strong>新疆 · 喀什市</strong></td><td>帕米尔高原东麓重镇，班超经营西域大本营、安西四镇之一</td></tr><tr><td><strong>于阗（yú tián）</strong></td><td><strong>新疆 · 和田地区</strong></td><td>和田美玉原产地，古代丝路南道佛教王国、安西四镇之一</td></tr><tr><td><strong>楼兰 / 鄯善</strong></td><td><strong>新疆巴音郭楞 · 若羌县罗布泊西岸</strong></td><td>“不破楼兰终不还”，汉代扼守丝路咽喉的神秘绿洲古国</td></tr><tr><td><strong>北庭 / 庭州</strong></td><td><strong>新疆昌吉 · 吉木萨尔县</strong></td><td>武则天设立的<strong>北庭大都护府</strong>，统管天山以北至巴尔喀什湖广大草原</td></tr><tr><td><strong>碎叶城</strong></td><td><strong>今吉尔吉斯斯坦 · 托克马克附近</strong></td><td>唐代安西四镇最西端重镇，诗仙<strong>李白</strong>的出生地！</td></tr><tr><td><strong>逻些（luó xiē）</strong></td><td><strong>西藏 · 拉萨</strong></td><td>吐蕃赞普松赞干布定都之地，文成公主入藏终点</td></tr><tr><td><strong>兴庆府 / 中兴府</strong></td><td><strong>宁夏 · 银川市</strong></td><td>党项西夏王朝都城，“塞上江南”核心</td></tr><tr><td><strong>上京临潢府 / 会宁府</strong></td><td><strong>内蒙古赤峰巴林左旗 / 黑龙江哈尔滨阿城区</strong></td><td>分别为契丹大辽与女真大金的龙兴开国都城</td></tr><tr><td><strong>和林（哈拉和林）</strong></td><td><strong>今蒙古国 · 前杭爱省鄂尔浑河谷</strong></td><td>蒙古帝国早期都城，窝阔台建城，元朝岭北行省治所</td></tr><tr><td><strong>夷洲 / 琉求(隋) / 大员</strong></td><td><strong>中国 · 台湾省</strong></td><td>三国孙权派卫温赴夷洲、元设澎湖巡检司、郑成功收复台湾（热兰遮城在大员，今台南安平）</td></tr></tbody></table></div>"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "关中四塞", value: "东函谷/潼关 · 南武关 · 西散关 · 北萧关" },
+            { label: "安西四镇", value: "龟兹（库车）· 疏勒（喀什）· 于阗（和田）· 碎叶/焉耆" },
+            { label: "边关双线", value: "外三关（雁门/宁武/偏头）+ 内三关（居庸/紫荆/倒马）" }
+          ],
+          folklore: [
+            {
+              title: "最容易读错的四大古代地名：为什么“龟兹”读 qiū cí，“大宛”读 dà yuān？",
+              tag: "古音留存 · 读史避坑",
+              story:
+                "很多人第一次读汉唐西域史，总把“龟兹”念成 guī zī、“大宛”念成 dà wǎn、“番禺”念成 fān yú、“六安”念成 liù ān。",
+              factCheck:
+                "语言学真相：这些地名保留了<strong>古代译音或古汉语语音化石</strong>！<strong>龟兹（qiū cí）</strong>是对古印欧语地名 Kuči 的音译；<strong>大宛（dà yuān，今中亚费尔干纳盆地，产汗血宝马）</strong>源自古波斯语对希腊人（Ionia）的音译；<strong>番禺（pān yú，今广州）</strong>与<strong>六安（lù ān，今安徽）</strong>则完整保留了上古汉语读音。"
+            }
+          ]
+        }
+      ]
     }
   );
 
@@ -1303,6 +1455,7 @@
     if (vol.id === "vol_tang_poetry") vol.volumeNumber = "唐诗";
     if (vol.id === "vol_song_ci") vol.volumeNumber = "宋词";
     if (vol.id === "vol_yuan_qu") vol.volumeNumber = "元曲";
+    if (vol.id === "vol_placenames") vol.volumeNumber = "地名";
     if (vol.id === "vol_sanguo") vol.volumeNumber = "三国";
     if (vol.id === "vol_suitang") vol.volumeNumber = "隋唐";
     if (vol.id === "vol_wudai") vol.volumeNumber = "五代";

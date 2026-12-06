@@ -69,113 +69,121 @@
       }
     }
 
+    _parseYearsRange(dyn, flowNode) {
+      if (typeof dyn.startYear === "number" && typeof dyn.endYear === "number") {
+        return { start: dyn.startYear, end: dyn.endYear };
+      }
+      const raw = (flowNode && flowNode.years) || dyn.period || "";
+      const m = raw.match(/(前)?(\d+)[^0-9前至]+(?:(前)?(\d+)|(至今))/);
+      if (m) {
+        const s = (m[1] ? -1 : 1) * Number(m[2]);
+        const e = m[5] ? 2026 : (m[3] ? -1 : 1) * Number(m[4]);
+        return { start: s, end: e };
+      }
+      return { start: -500, end: 500 };
+    }
+
+    _formatYearAxis(y) {
+      const r = Math.round(y);
+      if (r === 0) return "公元元年";
+      return r < 0 ? `前${Math.abs(r)}` : `${r}`;
+    }
+
+    _formatYearFull(y) {
+      const r = Math.round(y);
+      if (r === 0) return "公元元年";
+      return r < 0 ? `公元前 ${Math.abs(r)} 年` : `公元 ${r} 年`;
+    }
+
     _renderFlowSvg() {
       if (!this.flowHost) return;
-      const { flowNodes, flowEdges } = this.data;
-      const nodeMap = new Map(flowNodes.map((n) => [n.id, n]));
-      const W = 1140;
-      const H = 390;
-
-      // 背景大时代阶段色带（根据中国史或世界史自动切换）
       const isWorld = this.data === window.WORLD_ATLAS_DATA;
-      const phaseBands = isWorld
-        ? [
-            { x: 24, w: 136, label: "大河文明", bg: "rgba(200,146,56,0.09)" },
-            { x: 166, w: 136, label: "古典波斯希腊", bg: "rgba(44,125,160,0.09)" },
-            { x: 310, w: 146, label: "罗马帝国", bg: "rgba(194,59,43,0.08)" },
-            { x: 464, w: 274, label: "中世纪 · 文艺复兴与大航海", bg: "rgba(46,139,106,0.08)" },
-            { x: 746, w: 178, label: "工业与列强", bg: "rgba(47,107,158,0.09)" },
-            { x: 932, w: 184, label: "现代多极世界", bg: "rgba(184,45,36,0.08)" }
-          ]
-        : [
-            { x: 18, w: 314, label: "先秦三代 · 礼乐青铜", bg: "rgba(179,131,67,0.08)" },
-            { x: 340, w: 206, label: "秦汉 · 帝国定型", bg: "rgba(44,107,148,0.08)" },
-            { x: 554, w: 108, label: "大分裂与融合", bg: "rgba(92,111,130,0.09)" },
-            { x: 670, w: 182, label: "隋唐 · 开放巅峰", bg: "rgba(194,59,43,0.08)" },
-            { x: 858, w: 102, label: "多元并立", bg: "rgba(61,133,117,0.08)" },
-            { x: 966, w: 158, label: "元明清大一统", bg: "rgba(45,106,79,0.08)" }
-          ];
+      const flowNodeMap = new Map((this.data.flowNodes || []).map((n) => [n.id, n]));
 
-      const bandsSvg = phaseBands
-        .map(
-          (b) => `
-        <g>
-          <rect x="${b.x}" y="12" width="${b.w}" height="${H - 26}" rx="10" fill="${b.bg}" stroke="rgba(160,136,105,0.22)" stroke-width="1"/>
-          <text x="${b.x + b.w / 2}" y="32" text-anchor="middle" fill="#6f5d48" font-size="11" font-weight="700">${b.label}</text>
-        </g>`
-        )
-        .join("");
+      const items = (this.data.dynasties || []).map((d) => {
+        const fn = flowNodeMap.get(d.id);
+        const { start, end } = this._parseYearsRange(d, fn);
+        return {
+          id: d.id,
+          label: (fn && fn.label) || d.guohao.split("（")[0] || d.title,
+          shortLabel: d.guohao.split("（")[0].split("·")[0].trim(),
+          years: (fn && fn.years) || d.period,
+          start,
+          end,
+          color: d.color || (fn && fn.color) || "#8c6d46",
+          featured: !!(fn && fn.featured),
+          dyn: d
+        };
+      });
 
-      const edgesSvg = flowEdges
-        .map(([fromId, toId]) => {
-          const a = nodeMap.get(fromId);
-          const b = nodeMap.get(toId);
-          if (!a || !b) return "";
-          const x1 = a.x + a.w / 2;
-          const y1 = a.y;
-          const x2 = b.x - b.w / 2;
-          const y2 = b.y;
-          // 垂直衔接（同列上下节点）或水平贝塞尔衔接
-          let d;
-          if (Math.abs(a.x - b.x) < 20) {
-            d = `M ${a.x},${a.y + 22} L ${b.x},${b.y - 22}`;
-          } else {
-            const mx = (x1 + x2) / 2;
-            d = `M ${x1},${y1} C ${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+      const minYear = isWorld ? -3100 : -2070;
+      const maxYear = isWorld ? 2026 : 1912;
+      const span = maxYear - minYear;
+
+      // 按开始时间排序并贪心分配泳道：凡时间轴重叠的朝代自动上下并排，重叠一目了然
+      const sorted = [...items].sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+      const laneEnds = [];
+      const placed = sorted.map((it) => {
+        let lane = -1;
+        for (let i = 0; i < laneEnds.length; i++) {
+          if (it.start >= laneEnds[i]) {
+            lane = i;
+            break;
           }
-          return `<path d="${d}" fill="none" stroke="#9d8b74" stroke-width="1.8" marker-end="url(#dyn-arrow)" opacity="0.72"/>`;
-        })
-        .join("");
+        }
+        if (lane === -1) {
+          lane = laneEnds.length;
+          laneEnds.push(-Infinity);
+        }
+        laneEnds[lane] = it.end;
+        return { ...it, lane };
+      });
 
-      const nodesSvg = flowNodes
-        .map(
-          (n) => `
-        <g class="dyn-flow-node ${n.featured ? "is-featured" : ""}" data-dyn-id="${n.id}" transform="translate(${n.x}, ${n.y})" style="cursor:pointer;">
-          <rect
-            class="dyn-flow-rect"
-            x="${-n.w / 2}"
-            y="-22"
-            width="${n.w}"
-            height="44"
-            rx="8"
-            fill="${n.featured ? "#fff2db" : "#fffcf5"}"
-            stroke="${n.color}"
-            stroke-width="${n.featured ? 2.5 : 1.7}"
-          />
-          <text y="-2" text-anchor="middle" fill="${n.featured ? n.color : "#241e18"}" font-size="12.5" font-weight="700" font-family="serif">${n.label}</text>
-          <text y="13" text-anchor="middle" fill="#776859" font-size="8.8">${n.years}</text>
-        </g>`
-        )
-        .join("");
+      // 自动计算所有真实的同期重叠时间区间（用于半透明琥珀色垂直重叠高亮带）
+      const rawOverlaps = [];
+      for (let i = 0; i < placed.length; i++) {
+        for (let j = i + 1; j < placed.length; j++) {
+          const a = placed[i];
+          const b = placed[j];
+          const os = Math.max(a.start, b.start);
+          const oe = Math.min(a.end, b.end);
+          if (oe - os >= 5) {
+            rawOverlaps.push({ start: os, end: oe, names: [a.label, b.label] });
+          }
+        }
+      }
+      // 合并相连或包含的垂直高亮带，避免多层叠加过暗
+      rawOverlaps.sort((a, b) => a.start - b.start);
+      const mergedBands = [];
+      rawOverlaps.forEach((ov) => {
+        const last = mergedBands[mergedBands.length - 1];
+        if (last && ov.start <= last.end) {
+          last.end = Math.max(last.end, ov.end);
+          ov.names.forEach((nm) => {
+            if (!last.names.includes(nm)) last.names.push(nm);
+          });
+        } else {
+          mergedBands.push({ start: ov.start, end: ov.end, names: [...ov.names] });
+        }
+      });
 
-      const overlapArcs = isWorld
-        ? []
-        : [
-            { x1: 650, y1: 108, x2: 642, y2: 170, label: "重叠14年", cx: 668, cy: 139 },
-            { x1: 652, y1: 254, x2: 652, y2: 332, label: "南北并立", cx: 676, cy: 293 },
-            { x1: 938, y1: 215, x2: 942, y2: 318, label: "长期并立", cx: 966, cy: 266 },
-            { x1: 1114, y1: 155, x2: 1114, y2: 278, label: "重叠28年", cx: 1134, cy: 216 }
-          ];
-
-      const overlapSvg = overlapArcs
-        .map(
-          (o) => `
-        <g class="dyn-overlap-mark">
-          <path d="M ${o.x1},${o.y1} Q ${o.cx},${o.cy} ${o.x2},${o.y2}" fill="none" stroke="#c97a29" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <text x="${o.cx}" y="${o.cy + 3}" text-anchor="middle" fill="#a84a18" font-size="8.6" font-weight="700" paint-order="stroke" stroke="#fffbf2" stroke-width="3">${o.label}</text>
-        </g>`
-        )
-        .join("");
+      this._timelineZoom = this._timelineZoom || 1;
+      const numLanes = Math.max(2, laneEnds.length);
+      const laneH = 44;
+      const padTop = 38;
+      const padBottom = 30;
+      const padX = 28;
+      const H = padTop + numLanes * laneH + padBottom;
 
       const overlapsBarHtml = (this.data.overlaps || []).length
         ? `
         <div class="dyn-overlaps-strip">
-          <div class="dyn-overlaps-title">⏳ 时间轴重叠 / 同期并立标注（以下朝代并非首尾相接，而是存在真实年份交错，点击可跳转查看）：</div>
+          <div class="dyn-overlaps-title">⏳ 时间轴重叠 / 同期并立速览（点击自动放大并定位到该交错期）：</div>
           <div class="dyn-overlaps-list">
             ${this.data.overlaps
               .map(
-                (ov) => `
-              <button type="button" class="dyn-overlap-chip" data-overlap-dyn="${ov.ids[0]}" title="${ov.note}">
+                (ov, idx) => `
+              <button type="button" class="dyn-overlap-chip" data-overlap-idx="${idx}" data-overlap-dyn="${ov.ids[0]}" title="${ov.note}">
                 <strong>${ov.pair}</strong>
                 <span>${ov.period}</span>
               </button>`
@@ -186,29 +194,255 @@
         : "";
 
       this.flowHost.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="dynasty-flow-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中国历代王朝演进全景图">
-          <defs>
-            <marker id="dyn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8c7a64"/>
-            </marker>
-          </defs>
-          ${bandsSvg}
-          <g>${edgesSvg}</g>
-          <g>${overlapSvg}</g>
-          <g>${nodesSvg}</g>
-        </svg>
+        <div class="dyn-tl-toolbar">
+          <div class="dyn-tl-live" id="dyn-tl-live">
+            📏 真实年份比例时间轴（${this._formatYearAxis(minYear)} — ${this._formatYearAxis(maxYear)}）· 悬停任意位置查看当年同期并立政权
+          </div>
+          <div class="dyn-tl-zoom-group" aria-label="朝代时间轴缩放">
+            <button type="button" class="st-zoom-btn dyn-tl-zoom-out" title="缩小时间轴">－</button>
+            <span class="dyn-tl-zoom-val" id="dyn-tl-zoom-val">1×</span>
+            <button type="button" class="st-zoom-btn dyn-tl-zoom-in" title="放大查看秦/三国/隋/五代及重叠细节">＋</button>
+            <button type="button" class="st-zoom-btn dyn-tl-zoom-reset" title="恢复全史总览">全览</button>
+          </div>
+        </div>
+        <div class="dyn-tl-viewport" id="dyn-tl-viewport">
+          <div class="dyn-tl-canvas" id="dyn-tl-canvas"></div>
+        </div>
         ${overlapsBarHtml}
       `;
 
-      this.flowHost.querySelectorAll(".dyn-flow-node").forEach((el) => {
-        el.addEventListener("click", () => {
-          this.selectDynasty(el.dataset.dynId);
-        });
-      });
+      const viewport = this.flowHost.querySelector("#dyn-tl-viewport");
+      const canvasEl = this.flowHost.querySelector("#dyn-tl-canvas");
+      const liveEl = this.flowHost.querySelector("#dyn-tl-live");
+      const zoomValEl = this.flowHost.querySelector("#dyn-tl-zoom-val");
 
+      const drawTimelineSvg = (zoom, centerYear) => {
+        this._timelineZoom = Math.max(1, Math.min(8, Math.round(zoom * 10) / 10));
+        const baseW = Math.max(980, (viewport && viewport.clientWidth) || 1080);
+        const W = Math.round(baseW * this._timelineZoom);
+        const usableW = W - padX * 2;
+        const yearToX = (y) => padX + ((y - minYear) / span) * usableW;
+        const xToYear = (x) => minYear + ((x - padX) / usableW) * span;
+
+        if (zoomValEl) {
+          zoomValEl.textContent = `${Number.isInteger(this._timelineZoom) ? this._timelineZoom : this._timelineZoom.toFixed(1)}×`;
+        }
+
+        // 动态刻度步长
+        let step = 500;
+        if (this._timelineZoom >= 6) step = 50;
+        else if (this._timelineZoom >= 3.5) step = 100;
+        else if (this._timelineZoom >= 1.8) step = 200;
+
+        const gridLines = [];
+        const firstTick = Math.ceil(minYear / step) * step;
+        for (let yr = firstTick; yr <= maxYear; yr += step) {
+          const x = yearToX(yr);
+          const isZero = yr === 0;
+          gridLines.push(`
+            <line x1="${x.toFixed(1)}" y1="${padTop - 10}" x2="${x.toFixed(1)}" y2="${H - padBottom + 4}"
+              stroke="${isZero ? "#b8362a" : "rgba(132,116,99,0.22)"}"
+              stroke-width="${isZero ? 1.5 : 1}"
+              stroke-dasharray="${isZero ? "4 3" : "2 3"}" />
+            <text x="${x.toFixed(1)}" y="${padTop - 16}" text-anchor="middle"
+              fill="${isZero ? "#a82820" : "#6f5d48"}" font-size="10.5" font-weight="${isZero ? 700 : 600}">
+              ${this._formatYearAxis(yr)}
+            </text>
+          `);
+        }
+
+        // 泳道底纹分隔线
+        const laneBgSvg = Array.from({ length: numLanes }, (_, i) => {
+          const y = padTop + i * laneH;
+          return `
+            <rect x="${padX}" y="${y}" width="${usableW}" height="${laneH}"
+              fill="${i % 2 === 0 ? "rgba(184,134,45,0.035)" : "rgba(44,95,124,0.03)"}" />
+            <line x1="${padX}" y1="${y + laneH}" x2="${W - padX}" y2="${y + laneH}"
+              stroke="rgba(160,136,105,0.16)" stroke-width="1" />
+          `;
+        }).join("");
+
+        // 同期重叠垂直琥珀色高亮区（直观标示所有年份重叠）
+        const overlapBandsSvg = mergedBands
+          .map((b) => {
+            const x1 = yearToX(b.start);
+            const x2 = yearToX(b.end);
+            const bw = Math.max(4, x2 - x1);
+            const showLabel = bw >= 42;
+            return `
+              <g class="dyn-tl-overlap-band">
+                <rect x="${x1.toFixed(1)}" y="${padTop}" width="${bw.toFixed(1)}" height="${numLanes * laneH}"
+                  fill="rgba(217, 132, 36, 0.14)" stroke="rgba(196, 106, 24, 0.42)" stroke-width="1" stroke-dasharray="3 3" />
+                ${
+                  showLabel
+                    ? `<text x="${(x1 + bw / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#a84a18" font-size="9.5" font-weight="700">⏳ 并立 ${b.end - b.start}年</text>`
+                    : ""
+                }
+              </g>
+            `;
+          })
+          .join("");
+
+        // 真实时间长度朝代条
+        const barsSvg = placed
+          .map((n) => {
+            const x1 = yearToX(n.start);
+            const x2 = yearToX(n.end);
+            const realW = x2 - x1;
+            const drawW = Math.max(12, realW);
+            const y = padTop + n.lane * laneH + 6;
+            const barH = laneH - 12;
+            const isSel = n.id === this.selectedId;
+            const labelInside = drawW >= 46;
+            const showYears = drawW >= 106;
+            const textLabel = drawW >= 82 ? n.label : n.shortLabel;
+
+            return `
+              <g class="dyn-flow-node ${isSel ? "is-selected" : ""}" data-dyn-id="${n.id}" style="cursor:pointer;">
+                <title>${n.label}（${n.years}，历时约 ${n.end - n.start} 年）</title>
+                <rect
+                  class="dyn-flow-rect"
+                  x="${x1.toFixed(1)}"
+                  y="${y}"
+                  width="${drawW.toFixed(1)}"
+                  height="${barH}"
+                  rx="6"
+                  fill="${isSel ? "#ffe8bd" : "#fffcf5"}"
+                  stroke="${n.color}"
+                  stroke-width="${isSel ? 2.8 : 1.8}"
+                />
+                <rect
+                  x="${x1.toFixed(1)}"
+                  y="${y}"
+                  width="${Math.min(5, drawW).toFixed(1)}"
+                  height="${barH}"
+                  rx="2"
+                  fill="${n.color}"
+                />
+                ${
+                  labelInside
+                    ? `<text x="${(x1 + drawW / 2 + 2).toFixed(1)}" y="${showYears ? y + 13 : y + 20}" text-anchor="middle"
+                         fill="${isSel ? n.color : "#241e18"}" font-size="${drawW >= 72 ? 11.5 : 10.5}" font-weight="700" font-family="serif">${textLabel}</text>
+                       ${
+                         showYears
+                           ? `<text x="${(x1 + drawW / 2 + 2).toFixed(1)}" y="${y + 26}" text-anchor="middle" fill="#6f5f4e" font-size="8.6">${n.years}</text>`
+                           : ""
+                       }`
+                    : `<text x="${(x1 + drawW + 4).toFixed(1)}" y="${y + 20}" text-anchor="start"
+                         fill="${n.color}" font-size="10.5" font-weight="700" font-family="serif"
+                         paint-order="stroke" stroke="#fffbf2" stroke-width="3">${n.shortLabel}</text>`
+                }
+              </g>
+            `;
+          })
+          .join("");
+
+        canvasEl.style.width = `${W}px`;
+        canvasEl.innerHTML = `
+          <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="dynasty-flow-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="真实年份时间轴朝代演进图">
+            <line x1="${padX}" y1="${padTop - 8}" x2="${W - padX}" y2="${padTop - 8}" stroke="#b89f7d" stroke-width="1.4" />
+            ${laneBgSvg}
+            ${overlapBandsSvg}
+            <g>${gridLines.join("")}</g>
+            <g>${barsSvg}</g>
+            <line id="dyn-tl-crosshair" x1="-10" y1="${padTop - 10}" x2="-10" y2="${H - padBottom + 4}"
+              stroke="#b82d24" stroke-width="1.4" stroke-dasharray="3 2" opacity="0" pointer-events="none" />
+          </svg>
+        `;
+
+        // 点击朝代条选中
+        canvasEl.querySelectorAll(".dyn-flow-node").forEach((el) => {
+          el.addEventListener("click", () => {
+            this.selectDynasty(el.dataset.dynId);
+          });
+        });
+
+        // 悬停时间轴十字准线：实时高亮该年份所有同期并立政权
+        const svgEl = canvasEl.querySelector("svg");
+        const crosshair = canvasEl.querySelector("#dyn-tl-crosshair");
+        if (svgEl && crosshair) {
+          svgEl.addEventListener("mousemove", (e) => {
+            const rect = svgEl.getBoundingClientRect();
+            const mx = ((e.clientX - rect.left) / rect.width) * W;
+            if (mx < padX || mx > W - padX) {
+              crosshair.setAttribute("opacity", "0");
+              return;
+            }
+            crosshair.setAttribute("x1", mx.toFixed(1));
+            crosshair.setAttribute("x2", mx.toFixed(1));
+            crosshair.setAttribute("opacity", "0.9");
+            const yr = Math.round(xToYear(mx));
+            const co = placed.filter((it) => yr >= it.start && yr <= it.end);
+            if (liveEl) {
+              if (co.length > 1) {
+                liveEl.innerHTML = `⏳ <strong>${this._formatYearFull(yr)}</strong> · <span class="dyn-tl-co-badge">同期并立 ${co.length} 个</span>：<strong>${co.map((c) => c.label).join("  ⇄  ")}</strong>`;
+              } else if (co.length === 1) {
+                liveEl.innerHTML = `📍 <strong>${this._formatYearFull(yr)}</strong> · 当期政权：<strong>${co[0].label}</strong>（${co[0].years}）`;
+              } else {
+                liveEl.innerHTML = `📍 <strong>${this._formatYearFull(yr)}</strong>`;
+              }
+            }
+          });
+          svgEl.addEventListener("mouseleave", () => {
+            crosshair.setAttribute("opacity", "0");
+          });
+        }
+
+        // 若指定聚焦年份，平滑居中滚动
+        if (viewport && typeof centerYear === "number") {
+          const targetX = yearToX(centerYear);
+          viewport.scrollLeft = Math.max(0, Math.min(W - viewport.clientWidth, targetX - viewport.clientWidth * 0.5));
+        }
+      };
+
+      drawTimelineSvg(1);
+
+      const getCurrentCenterYear = () => {
+        if (!viewport) return 200;
+        const W = Math.max(980, viewport.clientWidth) * this._timelineZoom;
+        const usableW = W - padX * 2;
+        const centerX = viewport.scrollLeft + viewport.clientWidth * 0.5;
+        return Math.max(minYear, Math.min(maxYear, minYear + ((centerX - padX) / usableW) * span));
+      };
+
+      const btnIn = this.flowHost.querySelector(".dyn-tl-zoom-in");
+      const btnOut = this.flowHost.querySelector(".dyn-tl-zoom-out");
+      const btnReset = this.flowHost.querySelector(".dyn-tl-zoom-reset");
+      if (btnIn) btnIn.addEventListener("click", () => drawTimelineSvg(this._timelineZoom * 1.6, getCurrentCenterYear()));
+      if (btnOut) btnOut.addEventListener("click", () => drawTimelineSvg(this._timelineZoom / 1.6, getCurrentCenterYear()));
+      if (btnReset) btnReset.addEventListener("click", () => drawTimelineSvg(1, (minYear + maxYear) / 2));
+
+      if (viewport) {
+        viewport.addEventListener(
+          "wheel",
+          (e) => {
+            if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.25 : 0.8;
+            const rect = viewport.getBoundingClientRect();
+            const W = Math.max(980, viewport.clientWidth) * this._timelineZoom;
+            const usableW = W - padX * 2;
+            const cursorX = viewport.scrollLeft + (e.clientX - rect.left);
+            const focusYr = Math.max(minYear, Math.min(maxYear, minYear + ((cursorX - padX) / usableW) * span));
+            drawTimelineSvg(this._timelineZoom * factor, focusYr);
+          },
+          { passive: false }
+        );
+      }
+
+      // 点击下方重叠速览标签：自动放大到 3× 并定位到该交错区间中心
       this.flowHost.querySelectorAll("[data-overlap-dyn]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.overlapIdx);
+          const ov = (this.data.overlaps || [])[idx];
           this.selectDynasty(btn.dataset.overlapDyn);
+          if (ov && ov.period) {
+            const m = ov.period.match(/(\d+)\s*[—–-]\s*(\d+)/);
+            if (m) {
+              const mid = (Number(m[1]) + Number(m[2])) / 2;
+              drawTimelineSvg(Math.max(this._timelineZoom, 3.2), mid);
+            }
+          }
         });
       });
     }

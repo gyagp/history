@@ -5,6 +5,13 @@
 (function () {
   // 高频历史生僻词与易误读多音专名（优先按完整词组精准匹配，避免误伤常见字）
   const PINYIN_PHRASES = [
+    ["番禺", "<ruby>番<rt>pān</rt></ruby><ruby>禺<rt>yú</rt></ruby>"],
+    ["崤山", "<ruby>崤<rt>xiáo</rt></ruby>山"],
+    ["汜水", "<ruby>汜<rt>sì</rt></ruby>水"],
+    ["荥阳", "<ruby>荥<rt>xíng</rt></ruby>阳"],
+    ["亳州", "<ruby>亳<rt>bó</rt></ruby>州"],
+    ["谯郡", "<ruby>谯<rt>qiáo</rt></ruby>郡"],
+    ["歙州", "<ruby>歙<rt>shè</rt></ruby>州"],
     ["石峁", "石<ruby>峁<rt>mǎo</rt></ruby>"],
     ["玉琮", "玉<ruby>琮<rt>cóng</rt></ruby>"],
     ["涿鹿", "<ruby>涿<rt>zhuō</rt></ruby>鹿"],
