@@ -318,7 +318,14 @@
     ["大扎撒", "Yassa"],
     ["金帐汗国", "Golden Horde"],
     ["马可·波罗", "Marco Polo"],
-    ["伊本·白图泰", "Ibn Battuta"]
+    ["伊本·白图泰", "Ibn Battuta"],
+    ["十字军东征", "Crusades"],
+    ["威斯特伐利亚和约", "Peace of Westphalia"],
+    ["麦克斯韦方程组", "Maxwell's Equations"],
+    ["狭义相对论", "Special Relativity"],
+    ["广义相对论", "General Relativity"],
+    ["量子力学", "Quantum Mechanics"],
+    ["元素周期表", "Periodic Table"]
   ];
 
   // 仅处理 HTML 字符串中的文本节点（跳过标签属性、已存在的 <ruby> 或 <code> 标签）

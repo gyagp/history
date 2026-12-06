@@ -27,6 +27,7 @@
   let artifact3D = null;
   let lineageView = null;
   let dynastyView = null;
+  let worldCivChart = null;
   let factionBarEls = [];
 
   const els = {
@@ -64,6 +65,9 @@
 
     closeDynastyBtn: document.getElementById("close-dynasty-btn"),
     closeLineageBtn: document.getElementById("close-lineage-btn"),
+    closeWorldChartBtn: document.getElementById("close-world-chart-btn"),
+    worldCivChartContainer: document.getElementById("world-civ-chart-container"),
+    worldCivChartHost: document.getElementById("world-civ-chart-host"),
 
     tocList: document.getElementById("toc-list"),
     readerScroll: document.getElementById("book-reader"),
@@ -201,6 +205,14 @@
           badge: "卷首",
           shortTitle: "世界史长卷",
           subtitle: "五千年全球文明总览画卷"
+        },
+        {
+          id: "atlas_world_spacetime",
+          viewMode: "worldchart",
+          category: "atlas",
+          badge: "脉络",
+          shortTitle: "五千年国家脉络图",
+          subtitle: "纵向5000年 × 横向18现代国家全景对照"
         },
         {
           id: "atlas_world_empire",
@@ -462,6 +474,7 @@
     if (activeView === "welcome") return `#/${scope}`;
     if (activeView === "dynasty") return `#/${scope}/dynasty`;
     if (activeView === "lineage") return `#/${scope}/lineage`;
+    if (activeView === "worldchart") return "#/world/spacetime";
     if (activeView === "reader") {
       const vol = getCurrentVolume();
       if (!vol) return `#/${scope}`;
@@ -786,6 +799,7 @@
     els.chapterContainer.classList.remove("hidden");
     els.dynastyContainer.classList.add("hidden");
     els.lineageContainer.classList.add("hidden");
+    if (els.worldCivChartContainer) els.worldCivChartContainer.classList.add("hidden");
 
     renderChapter(chapterIdx, opts);
     renderTOC();
@@ -998,12 +1012,34 @@
         els.headerVolumeSubtitle.textContent = "血缘 · 中国周边少数民族血缘与族源关系图谱";
       }
       if (els.progressText) els.progressText.textContent = "当前阅读：民族血缘图谱卷";
+    } else if (mode === "worldchart") {
+      if (els.headerVolumeSubtitle) {
+        els.headerVolumeSubtitle.textContent = "时空脉络 · 5000年世界文明演进与现代国家全景对照图";
+      }
+      if (els.progressText) els.progressText.textContent = "当前阅读：5000年国家脉络图";
+      if (!worldCivChart && window.WorldCivSpacetimeChart && els.worldCivChartHost) {
+        worldCivChart = new window.WorldCivSpacetimeChart({
+          host: els.worldCivChartHost,
+          onOpenTarget: (targetId) => {
+            if (!targetId) return;
+            if (targetId.startsWith("china:")) {
+              const cnVol = targetId.slice(6);
+              switchScope("china", { skipWelcome: true });
+              openVolumeById(cnVol, 0);
+            } else {
+              if (currentScope !== "world") switchScope("world", { skipWelcome: true });
+              openVolumeById(targetId, 0);
+            }
+          }
+        });
+      }
     }
 
     if (els.welcomeContainer) els.welcomeContainer.classList.toggle("hidden", mode !== "welcome");
     els.chapterContainer.classList.toggle("hidden", mode !== "reader");
     els.dynastyContainer.classList.toggle("hidden", mode !== "dynasty");
     els.lineageContainer.classList.toggle("hidden", mode !== "lineage");
+    if (els.worldCivChartContainer) els.worldCivChartContainer.classList.toggle("hidden", mode !== "worldchart");
 
     els.readerScroll.scrollTop = 0;
 
@@ -1052,6 +1088,11 @@
         }
       },
       onOpenVolume: (volId) => {
+        if (volId && volId.startsWith("china:")) {
+          switchScope("china", { skipWelcome: true });
+          openVolumeById(volId.slice(6), 0);
+          return;
+        }
         openVolumeById(volId, 0);
       }
     });
@@ -1112,6 +1153,7 @@
     }
     if (els.wideLineageBtn) els.wideLineageBtn.addEventListener("click", toggleWideMode);
     if (els.closeLineageBtn) els.closeLineageBtn.addEventListener("click", () => switchView("reader"));
+    if (els.closeWorldChartBtn) els.closeWorldChartBtn.addEventListener("click", () => switchView("reader"));
   }
 
   let ganttZoom = 1;
@@ -2302,6 +2344,11 @@
       }
       if (targetKey === "lineage" && currentScope === "china") {
         switchView("lineage", "xianbei");
+        return;
+      }
+      if (targetKey === "spacetime" || targetKey === "worldchart") {
+        if (currentScope !== "world") switchScope("world", { skipWelcome: true });
+        switchView("worldchart");
         return;
       }
 

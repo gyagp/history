@@ -12,12 +12,15 @@
       { id: "modern", label: "现代世界格局" }
     ],
     overlaps: [
+      { period: "前3100 — 至今（五千年唯一未中断）", pair: "中华文明 ⇄ 全球各大古文明与现代大国", ids: ["w_china", "w_egypt"], note: "中华文明与古埃及、两河、古印度同步迈入早期文明，历经夏商周、秦汉、唐宋元明清至现代中国五千年从未断绝。" },
       { period: "前3100 — 前539（并行2500余年）", pair: "古埃及 ⇄ 美索不达米亚", ids: ["w_egypt", "w_meso"], note: "尼罗河与两河流域几乎同步诞生文字与国家，长期在叙利亚巴勒斯坦展开拉锯与通商。" },
       { period: "前550 — 前330（对峙220年）", pair: "古希腊城邦 ⇄ 波斯第一帝国", ids: ["w_greece", "w_persia"], note: "希波战争塑造了西方自由城邦与东方大帝国的第一次世纪碰撞。" },
       { period: "632 — 1453（交锋820年）", pair: "拜占庭帝国 ⇄ 阿拉伯 / 奥斯曼", ids: ["w_byzantine", "w_arab"], note: "地中海东岸基督教与伊斯兰两大文明历经八百年战争与学术交流。" },
       { period: "1947 — 1991（冷战44年）", pair: "美国（北约） ⇄ 苏联（华约）", ids: ["w_usa", "w_ussr"], note: "核威慑下的两极对峙，催生登月竞赛与互联网雏形，1991年以苏联解体告终。" }
     ],
     flowNodes: [
+      { id: "w_china", label: "中华文明（五千年绵延）", years: "前3100—至今", x: 540, y: 50, w: 148, color: "#c4382c" },
+      { id: "w_india", label: "印度文明（哈拉帕·莫卧儿·现代）", years: "前2600—至今", x: 540, y: 315, w: 136, color: "#d47a24" },
       { id: "w_egypt", label: "古埃及", years: "前3100—前332", x: 92, y: 120, w: 92, color: "#c89238" },
       { id: "w_meso", label: "两河文明", years: "前3100—前539", x: 92, y: 245, w: 92, color: "#3b8bb0" },
       { id: "w_persia", label: "波斯帝国", years: "前550—前330", x: 230, y: 245, w: 96, color: "#b87a24" },
@@ -39,6 +42,37 @@
       ["w_byzantine", "w_europe"], ["w_europe", "w_britain"], ["w_britain", "w_usa"], ["w_britain", "w_ussr"]
     ],
     dynasties: [
+      {
+        id: "w_china", eraGroup: "ancient", guohao: "中华文明（良渚·夏商周·秦汉·唐宋元明清至现代中国）", title: "中华文明（五千年连续演进）",
+        period: "约公元前 3300 年 — 至今", duration: "五千余年（唯一未中断的古老大文明）", surname: "多朝代传承 · 汉字与礼乐一脉相承",
+        capital: "长安（西安）· 洛阳 · 开封 · 南京 · 北京", founder: "炎黄 · 大禹 · 秦始皇 · 历代雄主", color: "#c4382c",
+        atlasYear: 742, atlasLonLat: [108.94, 34.26], volumeId: "china:vol_xiazhou",
+        riseType: "大河农耕探源 · 郡县科举大一统",
+        howGainedPower: "自五千余年前良渚、红山、陶寺“满天星斗”迈入文明社会，经夏商周礼乐与春秋战国诸子百家奠基，秦汉确立郡县大一统、隋唐创立三省六部与科举制、两宋推动商业科技高峰、元明清实现多民族版图整合，近代历经磨难后通过改革开放实现伟大复兴。",
+        summary: "与世界史地图上的中华文明疆域完全同步！四大发明（造纸术、印刷术、火药、指南针）、丝绸之路与瓷器深刻重塑了欧亚与现代世界史。",
+        emperorNote: "跨时代核心代表（点击右侧按钮直达《中国史》全部 35 卷）",
+        emperors: [
+          { title: "首位大一统皇帝", name: "秦始皇嬴政", eraName: "秦朝", reign: "前221—前210", note: "废分封行郡县、书同文车同轨，奠定两千年帝国架构。" },
+          { title: "丝路开拓雄主", name: "汉武帝刘彻", eraName: "西汉", reign: "前141—前87", note: "张骞凿空西域打通丝绸之路，与西方罗马遥相呼应。" },
+          { title: "天可汗盛世舵手", name: "唐太宗李世民", eraName: "大唐", reign: "626—649", note: "贞观之治开启万国来朝盛唐，长安成为世界第一国际都会。" },
+          { title: "远洋与京师奠基者", name: "明成祖朱棣", eraName: "大明", reign: "1402—1424", note: "营建北京紫禁城，遣郑和七下西洋领先大航海近百年。" }
+        ]
+      },
+      {
+        id: "w_india", eraGroup: "ancient", guohao: "哈拉帕 · 孔雀王朝 · 笈多 · 莫卧儿 · 现代印度", title: "印度文明",
+        period: "约公元前 2600 年 — 至今", duration: "四千六百余年", surname: "多王朝轮替（孔雀/笈多/莫卧儿）",
+        capital: "华氏城 · 德里 · 阿格拉", founder: "月护王 / 阿育王 / 巴布尔", color: "#d47a24",
+        atlasYear: -260, atlasLonLat: [78.04, 27.17], volumeId: "wvol_india",
+        riseType: "印度河恒河大河文明 · 宗教数学巨擘",
+        howGainedPower: "印度河哈拉帕城市文明与恒河流域吠陀文化交融，前322年孔雀王朝首次大致统一南亚次大陆，4—6世纪笈多王朝贡献包含“0”的十进制数字，16世纪莫卧儿帝国创经济建筑高峰，1947年摆脱英属殖民独立。",
+        summary: "孕育佛教与印度教，发明全球通用十进制数字，农耕时代长期与中国并列世界前两大经济体。",
+        emperorNote: "代表历史人物",
+        emperors: [
+          { title: "孔雀王朝雄主", name: "阿育王", eraName: "孔雀王朝", reign: "前268—前232", note: "统一南亚大部并推动佛教走向全亚洲。" },
+          { title: "莫卧儿明君", name: "阿克巴大帝", eraName: "莫卧儿帝国", reign: "1556—1605", note: "推行宗教宽容与赋税改革，缔造南亚繁盛高峰。" },
+          { title: "独立运动精神领袖", name: "圣雄甘地", eraName: "非暴力不合作", reign: "1915—1948", note: "引领印度摆脱大英帝国殖民统治赢得独立。" }
+        ]
+      },
       {
         id: "w_egypt", eraGroup: "ancient", guohao: "古埃及（上下埃及统一）", title: "古埃及文明",
         period: "公元前 3100 年 — 公元前 332 年", duration: "约 2768 年", surname: "31 个法老王朝",
