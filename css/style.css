@@ -1204,39 +1204,6 @@ body.map-drawer-closed .stage-panel {
   letter-spacing: 0.04em;
 }
 
-.floating-map-fab {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 1050;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(240, 202, 117, 0.65);
-  background: linear-gradient(135deg, #1b2a3a, #121b26);
-  color: #fff6e2;
-  font-family: var(--font-serif);
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
-  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-}
-
-.floating-map-fab:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
-  border-color: #ffe094;
-}
-
-body.map-drawer-open .floating-map-fab {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .atlas-wrapper {
   position: relative;
   z-index: 1;

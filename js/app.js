@@ -61,7 +61,6 @@
     stageResizer: document.getElementById("stage-resizer"),
     workspaceEl: document.querySelector(".book-workspace"),
     tocSidebarEl: document.querySelector(".toc-sidebar"),
-    floatingMapFab: document.getElementById("floating-map-fab"),
     mapDrawerBackdrop: document.getElementById("map-drawer-backdrop"),
 
     closeDynastyBtn: document.getElementById("close-dynasty-btn"),
@@ -655,7 +654,6 @@
     initStageResizer();
     if (els.toggleMapDrawerBtn) els.toggleMapDrawerBtn.addEventListener("click", toggleMapDrawer);
     if (els.closeMapDrawerBtn) els.closeMapDrawerBtn.addEventListener("click", closeMapDrawer);
-    if (els.floatingMapFab) els.floatingMapFab.addEventListener("click", openMapDrawer);
     if (els.mapDrawerBackdrop) els.mapDrawerBackdrop.addEventListener("click", closeMapDrawer);
   }
 
