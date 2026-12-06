@@ -310,6 +310,18 @@ window.WORLD_SPACETIME_DATA = {
       ]
     },
     {
+      id: "wt_khwarazm",
+      name: "花剌子模帝国（中亚阿姆河 · 伊朗 · 阿富汗）",
+      startYear: 1077,
+      endYear: 1231,
+      color: "#1f8a9c",
+      labelPos: [61.5, 39.2],
+      polygon: [
+        [46.5, 38.5], [53.5, 42.5], [61.0, 44.0], [69.5, 43.2], [72.5, 38.5],
+        [69.5, 32.0], [61.5, 25.5], [52.0, 27.5], [47.0, 32.5]
+      ]
+    },
+    {
       id: "wt_mongol_eurasia",
       name: "蒙古帝国（四大汗国 · 横跨欧亚3300万km²）",
       startYear: 1206,
