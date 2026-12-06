@@ -308,9 +308,9 @@
       }
     } else {
       if (els.welcomeScrollImg) els.welcomeScrollImg.src = "assets/images/cover.jpg";
-      if (els.welcomeSealMark) els.welcomeSealMark.innerHTML = "史海<br />浮沉";
+      if (els.welcomeSealMark) els.welcomeSealMark.innerHTML = "中国<br />史卷";
       if (els.welcomeTag) els.welcomeTag.textContent = "中国历史图文交互长卷 · 五千年中华文明典藏";
-      if (els.welcomeTitle) els.welcomeTitle.textContent = "史海浮沉录";
+      if (els.welcomeTitle) els.welcomeTitle.textContent = "中国史长卷";
       if (els.welcomeSubtitle) {
         els.welcomeSubtitle.textContent = "以山河为卷，以岁月为轴——从五千年文明探源、夏商周至明清及近现代全史漫游";
       }
