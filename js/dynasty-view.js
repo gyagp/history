@@ -396,6 +396,11 @@
       };
 
       drawTimelineSvg(1);
+      this._redrawTimeline = () => {
+        if (viewport && viewport.clientWidth > 0) {
+          drawTimelineSvg(this._timelineZoom || 1);
+        }
+      };
 
       const getCurrentCenterYear = () => {
         if (!viewport) return 200;
@@ -630,6 +635,12 @@
 
       if (!opts.silentMap && this.onSyncAtlas) {
         this.onSyncAtlas(dyn, { openDrawer: false });
+      }
+    }
+
+    resize() {
+      if (typeof this._redrawTimeline === "function") {
+        this._redrawTimeline();
       }
     }
   }

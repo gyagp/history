@@ -524,6 +524,7 @@
     setTimeout(() => {
       if (atlas3D) atlas3D.resize();
       if (artifact3D) artifact3D.resize();
+      if (dynastyView && typeof dynastyView.resize === "function") dynastyView.resize();
     }, 180);
   }
 
@@ -662,6 +663,9 @@
       els.toggleMapDrawerBtn.classList.remove("active");
       els.toggleMapDrawerBtn.textContent = "🗺 显示地图";
     }
+    setTimeout(() => {
+      if (dynastyView && typeof dynastyView.resize === "function") dynastyView.resize();
+    }, 80);
   }
 
   function toggleMapDrawer() {
@@ -950,6 +954,9 @@
         els.progressText.textContent =
           currentScope === "world" ? "当前阅读：世界帝国图谱卷" : "当前阅读：朝代帝王图谱卷";
       }
+      setTimeout(() => {
+        if (dynastyView && typeof dynastyView.resize === "function") dynastyView.resize();
+      }, 80);
     } else if (mode === "lineage") {
       if (els.headerVolumeSubtitle) {
         els.headerVolumeSubtitle.textContent = "血缘 · 中国周边少数民族血缘与族源关系图谱";
@@ -1466,10 +1473,6 @@
         '<div style="padding:24px;color:#e6c278;">地图引擎未能加载，请检查脚本文件。</div>';
     }
 
-    if (typeof THREE !== "undefined" && typeof window.ArtifactStage3D === "function") {
-      artifact3D = new window.ArtifactStage3D(null);
-    }
-
     els.resetViewBtn.addEventListener("click", () => {
       if (atlas3D) atlas3D.resetView();
     });
@@ -1659,11 +1662,20 @@
         ${
           ch.artifact && ch.artifactTitle
             ? `
-        <section class="chapter-artifact-card" aria-label="本章专属3D文物模型">
-          <div id="chapter-artifact-canvas-host" class="chapter-artifact-stage" title="按住鼠标拖拽自由旋转 3D 器物"></div>
+        <section class="chapter-artifact-card" aria-label="本章专属馆藏文物图鉴">
+          <div id="chapter-artifact-photo-wrap" class="chapter-artifact-stage is-photo-stage" title="点击放大高清馆藏文物图片">
+            <img
+              id="chapter-artifact-img"
+              class="chapter-artifact-img"
+              src="assets/images/artifacts/${ch.artifact}.jpg"
+              alt="${ch.artifactTitle.replace(/[（(][^）)]*3D[^）)]*[）)]/gi, "").trim()}"
+              loading="lazy"
+            />
+            <span class="chapter-artifact-zoom">🔍 点击赏析</span>
+          </div>
           <div class="chapter-artifact-meta">
-            <div class="chapter-artifact-badge">🏺 本章专属 3D 器物模型 · 可拖拽旋转</div>
-            <h4>${ch.artifactTitle}</h4>
+            <div class="chapter-artifact-badge">🏺 本章专属馆藏器物图鉴</div>
+            <h4>${ch.artifactTitle.replace(/[（(][^）)]*3D[^）)]*[）)]/gi, "").trim()}</h4>
             <p>${ch.artifactDesc || ""}</p>
           </div>
         </section>`
@@ -1770,13 +1782,16 @@
     els.readerScroll.scrollTop = 0;
 
     if (atlas3D) atlas3D.setChapter(ch);
-    const inlineArtifactHost = document.getElementById("chapter-artifact-canvas-host");
-    if (artifact3D && inlineArtifactHost && ch.artifact) {
-      artifact3D.setArtifact(ch.artifact);
-      artifact3D.mountTo(inlineArtifactHost);
-      setTimeout(() => {
-        if (artifact3D) artifact3D.resize();
-      }, 60);
+    const artifactPhotoWrap = document.getElementById("chapter-artifact-photo-wrap");
+    if (artifactPhotoWrap && ch.artifact) {
+      const cleanTitle = (ch.artifactTitle || "").replace(/[（(][^）)]*3D[^）)]*[）)]/gi, "").trim();
+      artifactPhotoWrap.addEventListener("click", () => {
+        openLightbox(
+          `assets/images/artifacts/${ch.artifact}.jpg`,
+          cleanTitle,
+          `${cleanTitle} — ${ch.artifactDesc || ""}`
+        );
+      });
     }
 
     if (!opts.skipYearReset) {
