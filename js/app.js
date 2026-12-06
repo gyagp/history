@@ -455,7 +455,41 @@
     });
   }
 
-  function switchScope(scope) {
+  let isApplyingRoute = false;
+
+  function buildCurrentRouteHash() {
+    const scope = currentScope === "world" ? "world" : "china";
+    if (activeView === "welcome") return `#/${scope}`;
+    if (activeView === "dynasty") return `#/${scope}/dynasty`;
+    if (activeView === "lineage") return `#/${scope}/lineage`;
+    if (activeView === "reader") {
+      const vol = getCurrentVolume();
+      if (!vol) return `#/${scope}`;
+      const ch = vol.chapters && vol.chapters[currentChapterIdx];
+      if (ch && vol.chapters.length > 1) {
+        return `#/${scope}/${vol.id}/${ch.id}`;
+      }
+      return `#/${scope}/${vol.id}`;
+    }
+    return `#/${scope}`;
+  }
+
+  function syncUrlHash(opts = {}) {
+    if (isApplyingRoute) return;
+    const nextHash = buildCurrentRouteHash();
+    if (window.location.hash === nextHash) return;
+    try {
+      if (opts.replace && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", nextHash);
+      } else {
+        window.location.hash = nextHash;
+      }
+    } catch (_) {
+      window.location.hash = nextHash;
+    }
+  }
+
+  function switchScope(scope, opts = {}) {
     const next = scope === "world" ? "world" : "china";
     if (next === currentScope) return;
     pausePlayback();
@@ -501,7 +535,9 @@
     renderSidebarCatPills();
     updateWelcomeMetadata();
     setSpaceTimeYear(savedScopeYears[currentScope] ?? stData.defaultYear ?? stData.minYear);
-    switchView("welcome");
+    if (!opts.skipWelcome) {
+      switchView("welcome");
+    }
   }
 
   function initScopeSwitcher() {
@@ -978,6 +1014,7 @@
       dynastyView.selectDynasty(focusArg);
     }
     renderTOC();
+    syncUrlHash();
   }
 
   function toggleWideMode() {
@@ -1825,6 +1862,8 @@
           `<span class="legend-chip"><span class="legend-dot" style="background:${hexToCss(r.color)};"></span>${r.name}</span>`
       )
       .join("");
+
+    syncUrlHash();
   }
 
   window.addEventListener("keydown", (e) => {
@@ -1883,28 +1922,85 @@
   initDynastyModule();
   initLineageModule();
 
-  // 解析 URL hash 直达任意图谱、专卷或章节；默认直接进入工作区（左：全书索引，右：卷首历史长卷主图）
-  const hash = (window.location.hash || "").replace(/^#/, "");
-  if (hash === "dynasty") {
-    switchView("dynasty", "tang");
-  } else if (hash === "lineage") {
-    switchView("lineage", "xianbei");
-  } else if (hash === "tang" || hash === "vol2_tang") {
-    openVolumeById("vol2_tang", 0);
-  } else if (hash === "ming" || hash === "vol3_ming") {
-    openVolumeById("vol3_ming", 0);
-  } else if (hash) {
-    let found = false;
-    for (let v = 0; v < volumes.length; v++) {
-      const cIdx = volumes[v].chapters.findIndex((c) => c.id === hash);
-      if (cIdx >= 0) {
-        selectVolume(v, cIdx);
-        found = true;
-        break;
+  // 统一 URL Hash 路由：支持每一卷/章节/图谱独立 URL，刷新页面或分享链接原样恢复，支持浏览器前进/后退
+  function applyRouteFromHash(rawHash) {
+    const cleaned = decodeURIComponent((rawHash || window.location.hash || "").replace(/^#\/?/, "")).trim();
+    isApplyingRoute = true;
+    try {
+      if (!cleaned) {
+        if (currentScope !== "china") switchScope("china", { skipWelcome: true });
+        switchView("welcome");
+        return;
       }
+
+      const segs = cleaned.split("/").filter(Boolean);
+      let targetScope = null;
+      let targetKey = segs[0];
+      let targetCh = segs[1] || null;
+
+      if (segs[0] === "china" || segs[0] === "world") {
+        targetScope = segs[0];
+        targetKey = segs[1] || "";
+        targetCh = segs[2] || null;
+      } else {
+        // 兼容旧版或简短 hash（如 #vol_sanguo、#wvol_ai、#dynasty、#sanguo_chibi）
+        if (worldVolumes.some((v) => v.id === segs[0] || v.chapters.some((c) => c.id === segs[0]))) {
+          targetScope = "world";
+        } else {
+          targetScope = "china";
+        }
+      }
+
+      if (targetScope && targetScope !== currentScope) {
+        switchScope(targetScope, { skipWelcome: true });
+      }
+
+      if (!targetKey || targetKey === "welcome") {
+        switchView("welcome");
+        return;
+      }
+      if (targetKey === "dynasty") {
+        switchView("dynasty", currentScope === "world" ? "w_rome" : "tang");
+        return;
+      }
+      if (targetKey === "lineage" && currentScope === "china") {
+        switchView("lineage", "xianbei");
+        return;
+      }
+
+      // 兼容旧别名
+      const aliasVol = targetKey === "tang" ? "vol2_tang" : targetKey === "ming" ? "vol3_ming" : targetKey;
+      const vIdx = volumes.findIndex((v) => v.id === aliasVol);
+      if (vIdx >= 0) {
+        let chIdx = 0;
+        if (targetCh) {
+          const foundCh = volumes[vIdx].chapters.findIndex((c) => c.id === targetCh);
+          if (foundCh >= 0) chIdx = foundCh;
+        }
+        selectVolume(vIdx, chIdx);
+        return;
+      }
+
+      // 按章节 id 查找
+      for (let v = 0; v < volumes.length; v++) {
+        const cIdx = volumes[v].chapters.findIndex((c) => c.id === targetKey);
+        if (cIdx >= 0) {
+          selectVolume(v, cIdx);
+          return;
+        }
+      }
+
+      switchView("welcome");
+    } finally {
+      isApplyingRoute = false;
+      syncUrlHash({ replace: true });
     }
-    if (!found) switchView("welcome");
-  } else {
-    switchView("welcome");
   }
+
+  window.addEventListener("hashchange", () => {
+    if (isApplyingRoute) return;
+    applyRouteFromHash(window.location.hash);
+  });
+
+  applyRouteFromHash(window.location.hash);
 })();
