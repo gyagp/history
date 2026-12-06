@@ -57,7 +57,6 @@
 
     toggleMapDrawerBtn: document.getElementById("toggle-map-drawer-btn"),
     expandMapDrawerBtn: document.getElementById("expand-map-drawer-btn"),
-    closeMapDrawerBtn: document.getElementById("close-map-drawer-btn"),
     stageResizer: document.getElementById("stage-resizer"),
     workspaceEl: document.querySelector(".book-workspace"),
     tocSidebarEl: document.querySelector(".toc-sidebar"),
@@ -676,7 +675,6 @@
     closeMapDrawer();
     initStageResizer();
     if (els.toggleMapDrawerBtn) els.toggleMapDrawerBtn.addEventListener("click", toggleMapDrawer);
-    if (els.closeMapDrawerBtn) els.closeMapDrawerBtn.addEventListener("click", closeMapDrawer);
     if (els.mapDrawerBackdrop) els.mapDrawerBackdrop.addEventListener("click", closeMapDrawer);
   }
 
@@ -1414,7 +1412,7 @@
     isPlaying = false;
     lastFrameTs = null;
     if (els.stPlayBtn) {
-      els.stPlayBtn.textContent = "▶ 播放两千年时空演变";
+      els.stPlayBtn.textContent = "▶ 播放五千年时空演变";
       els.stPlayBtn.classList.remove("playing");
     }
   }
