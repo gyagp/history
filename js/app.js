@@ -136,13 +136,36 @@
   }
 
   function yearToPercent(y) {
-    const span = stData.maxYear - stData.minYear;
-    return Math.max(0, Math.min(100, ((y - stData.minYear) / span) * 100));
+    const minY = stData.minYear;
+    const maxY = stData.maxYear;
+    const splitY = stData.compressedSplitYear;
+    const prefixPct = stData.compressedPrefixPct;
+    if (typeof splitY === "number" && typeof prefixPct === "number" && splitY > minY && splitY < maxY) {
+      const clamped = Math.max(minY, Math.min(maxY, y));
+      if (clamped <= splitY) {
+        return ((clamped - minY) / (splitY - minY)) * prefixPct;
+      }
+      return prefixPct + ((clamped - splitY) / (maxY - splitY)) * (100 - prefixPct);
+    }
+    const span = maxY - minY;
+    return Math.max(0, Math.min(100, ((y - minY) / span) * 100));
   }
 
   function percentToYear(pct) {
-    const span = stData.maxYear - stData.minYear;
-    return Math.round(stData.minYear + Math.max(0, Math.min(1, pct)) * span);
+    const p = Math.max(0, Math.min(1, pct));
+    const minY = stData.minYear;
+    const maxY = stData.maxYear;
+    const splitY = stData.compressedSplitYear;
+    const prefixPct = stData.compressedPrefixPct;
+    if (typeof splitY === "number" && typeof prefixPct === "number" && splitY > minY && splitY < maxY) {
+      const splitRatio = prefixPct / 100;
+      if (p <= splitRatio) {
+        return Math.round(minY + (p / splitRatio) * (splitY - minY));
+      }
+      return Math.round(splitY + ((p - splitRatio) / (1 - splitRatio)) * (maxY - splitY));
+    }
+    const span = maxY - minY;
+    return Math.round(minY + p * span);
   }
 
   function hideCover() {
@@ -198,7 +221,7 @@
         category: "atlas",
         badge: "卷首",
         shortTitle: "中国史长卷",
-        subtitle: "四千年中华风云总览画卷"
+        subtitle: "五千年中华文明总览画卷"
       },
       {
         id: "atlas_dynasty",
@@ -288,10 +311,10 @@
     } else {
       if (els.welcomeScrollImg) els.welcomeScrollImg.src = "assets/images/cover.jpg";
       if (els.welcomeSealMark) els.welcomeSealMark.innerHTML = "史海<br />浮沉";
-      if (els.welcomeTag) els.welcomeTag.textContent = "中国历史图文交互长卷 · 四千年时空典藏";
+      if (els.welcomeTag) els.welcomeTag.textContent = "中国历史图文交互长卷 · 五千年中华文明典藏";
       if (els.welcomeTitle) els.welcomeTitle.textContent = "史海浮沉录";
       if (els.welcomeSubtitle) {
-        els.welcomeSubtitle.textContent = "以山河为卷，以岁月为轴——从夏商周、春秋战国至明清及近现代全史漫游";
+        els.welcomeSubtitle.textContent = "以山河为卷，以岁月为轴——从五千年文明探源、夏商周至明清及近现代全史漫游";
       }
       if (els.welcomeEpigraph) {
         els.welcomeEpigraph.innerHTML =
@@ -308,7 +331,7 @@
       if (els.dynastyMainTitle) els.dynastyMainTitle.textContent = "中国历代王朝与帝王全景图谱";
       if (els.dynastyMainSub) {
         els.dynastyMainSub.textContent =
-          "涵盖夏商周、秦汉、三国两晋、南朝与北朝并立、隋唐五代、两宋辽夏金元至明清四千年国号、都城、皇室姓氏、如何获得政权与帝王世系。";
+          "上溯良渚炎黄五千年中华文明渊源，详列夏商周、秦汉、三国两晋、南朝与北朝并立、隋唐五代、两宋辽夏金元至明清国号、都城、皇室姓氏、如何获得政权与帝王世系。";
       }
     }
   }
@@ -459,10 +482,10 @@
       });
     }
 
-    // 同步时间轴滑块范围、重建独立甘特时间轴与独立地图视野
+    // 同步时间轴滑块范围（使用 0..1000 映射以与前段压缩比例甘特图严丝合缝对齐）
     if (els.stSlider) {
-      els.stSlider.min = String(stData.minYear);
-      els.stSlider.max = String(stData.maxYear);
+      els.stSlider.min = "0";
+      els.stSlider.max = "1000";
     }
     ganttZoom = 1;
     rebuildSpaceTimeGantt();
@@ -911,7 +934,7 @@
         els.headerVolumeSubtitle.textContent =
           currentScope === "world"
             ? "世界历史图文交互长卷 · 五千年全球文明典藏"
-            : "中国历史图文交互长卷 · 四千年时空典藏";
+            : "中国历史图文交互长卷 · 五千年中华文明典藏";
       }
       if (els.progressText) els.progressText.textContent = "择左栏任意一卷即可展读";
     } else if (mode === "reader") {
@@ -1064,8 +1087,28 @@
     else if (ganttZoom >= 3) step = 200;
     else if (ganttZoom >= 1.8) step = 400;
 
-    const firstTick = Math.ceil(stData.minYear / step) * step;
+    const hasCompressedPrefix =
+      typeof stData.compressedSplitYear === "number" && typeof stData.compressedPrefixPct === "number";
+
+    if (hasCompressedPrefix) {
+      const originTick = document.createElement("span");
+      originTick.className = "st-tick-label is-origin-tick";
+      originTick.style.left = "0.4%";
+      originTick.style.transform = "none";
+      originTick.textContent = "前3300·探源(压缩)";
+      ganttTicksRow.appendChild(originTick);
+
+      const splitTick = document.createElement("span");
+      splitTick.className = "st-tick-label is-split-tick";
+      splitTick.style.left = `${yearToPercent(stData.compressedSplitYear)}%`;
+      splitTick.textContent = "前2070·夏";
+      ganttTicksRow.appendChild(splitTick);
+    }
+
+    const linearStart = hasCompressedPrefix ? stData.compressedSplitYear : stData.minYear;
+    const firstTick = Math.ceil(linearStart / step) * step;
     for (let yr = firstTick; yr <= stData.maxYear; yr += step) {
+      if (hasCompressedPrefix && Math.abs(yr - stData.compressedSplitYear) < step * 0.45) continue;
       const tick = document.createElement("span");
       tick.className = "st-tick-label";
       tick.style.left = `${yearToPercent(yr)}%`;
@@ -1156,7 +1199,7 @@
       trackEnds[lane] = Math.max(trackEnds[lane], d.end);
 
       const bar = document.createElement("div");
-      bar.className = `st-dynasty-bar ${hasOverlap ? "is-overlap-lane" : ""}`;
+      bar.className = `st-dynasty-bar ${hasOverlap ? "is-overlap-lane" : ""} ${d.isOriginCompressed ? "is-origin-compressed" : ""}`;
       bar.style.left = `${left}%`;
       bar.style.width = `${Math.max(0.9, right - left)}%`;
       bar.style.top = lane === 0 ? "2px" : "15px";
@@ -1283,7 +1326,10 @@
     currentYear = Math.max(stData.minYear, Math.min(stData.maxYear, year));
     const rounded = Math.round(currentYear);
 
-    if (els.stSlider) els.stSlider.value = String(rounded);
+    if (els.stSlider) {
+      els.stSlider.value = String(Math.round(yearToPercent(currentYear) * 10));
+      els.stSlider.setAttribute("aria-valuetext", formatYearFull(rounded));
+    }
     if (els.stSliderYear) els.stSliderYear.textContent = formatYearShort(rounded);
     if (els.stYearReadout) els.stYearReadout.textContent = formatYearFull(rounded);
     if (els.stPlayhead) els.stPlayhead.style.left = `${yearToPercent(currentYear)}%`;
@@ -1393,7 +1439,7 @@
     if (els.stSlider) {
       els.stSlider.addEventListener("input", () => {
         pausePlayback();
-        setSpaceTimeYear(Number(els.stSlider.value));
+        setSpaceTimeYear(percentToYear(Number(els.stSlider.value) / 1000));
       });
     }
     if (els.stPlayBtn) {

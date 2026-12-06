@@ -17,14 +17,14 @@ window.WORLD_SPACETIME_DATA = {
   subPillPrefix: "文明主轴",
 
   centralDynasties: [
-    { name: "大河文明（埃及·两河·印度）", start: -3100, end: -800, color: "#a87638" },
-    { name: "轴心时代（希腊·波斯）", start: -800, end: -300, color: "#3b7ea1" },
-    { name: "古典帝国（罗马·安息·贵霜）", start: -300, end: 476, color: "#b8362a" },
-    { name: "中世纪（拜占庭·阿拉伯·欧洲）", start: 476, end: 1453, color: "#5e6f8c" },
-    { name: "文艺复兴与大航海", start: 1400, end: 1650, color: "#c98528" },
+    { name: "大河文明（埃及·两河·印度·中华）", start: -3100, end: -800, color: "#a87638" },
+    { name: "轴心时代（希腊·波斯·先秦百家）", start: -800, end: -300, color: "#3b7ea1" },
+    { name: "古典帝国（罗马·汉·安息·贵霜）", start: -300, end: 476, color: "#b8362a" },
+    { name: "中世纪（唐宋·拜占庭·阿拉伯·欧洲）", start: 476, end: 1453, color: "#5e6f8c" },
+    { name: "文艺复兴、大航海与明清", start: 1400, end: 1650, color: "#c98528" },
     { name: "启蒙、革命与工业化", start: 1650, end: 1914, color: "#2d7c70" },
     { name: "两次世界大战", start: 1914, end: 1945, color: "#7a3b3b" },
-    { name: "冷战与全球化时代", start: 1945, end: 2026, color: "#2c5f9e" }
+    { name: "冷战与多极全球化时代", start: 1945, end: 2026, color: "#2c5f9e" }
   ],
 
   climateEpochs: [
@@ -38,7 +38,7 @@ window.WORLD_SPACETIME_DATA = {
     { start: 1946, end: 2026, label: "太空、信息与多极时代", tempNote: "阿波罗登月、互联网与全球科技协作开启人类新纪元", shiftLat: 0 }
   ],
 
-  // 世界各大文明与帝国并行甘特条（4 行，点击直达对应世界史卷）
+  // 世界各大文明与帝国并行甘特条（4 行，含贯穿五千年的中华文明主轴）
   factions: [
     { id: "w_egypt", name: "古埃及 / 美索不达米亚", shortName: "埃及·两河", chapterId: "world_egypt_meso", cssColor: "#c89238", startYear: -3100, endYear: -332, row: 1 },
     { id: "w_greece_persia", name: "波斯 · 古希腊 · 亚历山大", shortName: "希腊·波斯", chapterId: "world_greece", cssColor: "#3b8bb0", startYear: -800, endYear: -146, row: 2 },
@@ -46,8 +46,9 @@ window.WORLD_SPACETIME_DATA = {
     { id: "w_byzantium", name: "拜占庭帝国（东罗马）", shortName: "拜占庭", chapterId: "world_rome", cssColor: "#7e5a8c", startYear: 395, endYear: 1453, row: 3 },
     { id: "w_islam", name: "阿拉伯帝国 · 奥斯曼帝国", shortName: "阿拉伯·奥斯曼", chapterId: "world_islam", cssColor: "#2e8b6a", startYear: 632, endYear: 1922, row: 1 },
     { id: "w_ren_voy", name: "文艺复兴 · 海洋帝国", shortName: "文艺复兴·大航海", chapterId: "world_voyages", cssColor: "#d48828", startYear: 1400, endYear: 1750, row: 2 },
-    { id: "w_britain", name: "工业革命 · 大英与列强", shortName: "工业革命·日不落", chapterId: "world_industrial", cssColor: "#2f6b9e", startYear: 1760, endYear: 1945, row: 4 },
-    { id: "w_modern", name: "现代世界 · 美苏与多极化", shortName: "二战·冷战·当代", chapterId: "world_coldwar", cssColor: "#b8362a", startYear: 1914, endYear: 2026, row: 2 }
+    { id: "w_china_civ", name: "中华文明（良渚·夏商周·汉唐宋元明清至现代中国）", shortName: "中华文明（五千年绵延）", chapterId: "world_egypt_meso", cssColor: "#c44536", startYear: -3100, endYear: 2026, row: 4 },
+    { id: "w_britain", name: "工业革命 · 大英与列强", shortName: "工业革命·日不落", chapterId: "world_industrial", cssColor: "#2f6b9e", startYear: 1760, endYear: 1945, row: 3 },
+    { id: "w_modern", name: "现代世界 · 美苏与多极化", shortName: "二战·冷战·当代", chapterId: "world_coldwar", cssColor: "#3b6ea5", startYear: 1914, endYear: 2026, row: 2 }
   ],
 
   // 真实全球经纬度历史帝国疆域多边形（与时间轴联动）
@@ -258,18 +259,110 @@ window.WORLD_SPACETIME_DATA = {
       polygon: [
         [-9.0, 38.0], [-4.0, 48.5], [18.0, 60.0], [26.0, 52.0], [24.0, 38.0], [2.0, 41.0]
       ]
+    },
+
+    // === 东亚中华文明（贯穿五千年全球地图对照） ===
+    {
+      id: "wt_china_origin",
+      name: "中华文明起源（良渚 · 仰韶 · 陶寺 · 红山）",
+      startYear: -3100,
+      endYear: -2071,
+      color: "#c45b36",
+      labelPos: [114.5, 34.0],
+      polygon: [
+        [107.5, 35.5], [112.5, 42.0], [122.0, 42.5], [122.0, 30.0], [118.0, 29.0], [108.5, 32.5]
+      ]
+    },
+    {
+      id: "wt_china_sandai",
+      name: "中国 · 夏商周三代与春秋战国",
+      startYear: -2070,
+      endYear: -222,
+      color: "#b86b35",
+      labelPos: [113.5, 34.5],
+      polygon: [
+        [103.5, 35.5], [110.5, 40.5], [122.0, 40.5], [121.8, 30.8], [119.5, 27.5],
+        [112.0, 27.0], [104.5, 29.0]
+      ]
+    },
+    {
+      id: "wt_china_qinhan",
+      name: "中国 · 秦汉帝国（丝路东端）",
+      startYear: -221,
+      endYear: 580,
+      color: "#c23b2b",
+      labelPos: [111.0, 33.5],
+      polygon: [
+        [75.5, 39.5], [96.0, 41.0], [116.5, 41.5], [126.0, 40.0], [121.8, 30.8],
+        [119.5, 24.5], [108.5, 20.5], [100.0, 24.5], [102.5, 34.5], [88.0, 37.5]
+      ]
+    },
+    {
+      id: "wt_china_tangsong",
+      name: "中国 · 隋唐盛世与两宋文明",
+      startYear: 581,
+      endYear: 1270,
+      color: "#d48828",
+      labelPos: [111.5, 34.0],
+      polygon: [
+        [73.5, 41.5], [95.0, 45.5], [120.0, 45.0], [128.0, 41.0], [121.8, 30.8],
+        [119.5, 24.5], [108.5, 20.0], [100.5, 24.5], [102.0, 34.5], [82.0, 36.5]
+      ]
+    },
+    {
+      id: "wt_china_yuan",
+      name: "元帝国与蒙古横跨欧亚体系",
+      startYear: 1271,
+      endYear: 1367,
+      color: "#a85624",
+      labelPos: [108.0, 40.5],
+      polygon: [
+        [74.0, 40.0], [88.0, 53.0], [128.0, 56.0], [136.0, 44.0], [122.0, 31.0],
+        [115.0, 22.0], [100.0, 22.5], [84.0, 29.0]
+      ]
+    },
+    {
+      id: "wt_china_mingqing",
+      name: "中国 · 明清帝国",
+      startYear: 1368,
+      endYear: 1911,
+      color: "#b8362a",
+      labelPos: [108.0, 35.5],
+      polygon: [
+        [74.0, 39.5], [88.0, 50.5], [126.0, 53.0], [135.5, 43.5], [122.0, 31.0],
+        [121.0, 23.0], [109.0, 19.0], [98.0, 24.5], [84.0, 29.0]
+      ]
+    },
+    {
+      id: "wt_china_modern",
+      name: "现代中国（五千年中华文明复兴）",
+      startYear: 1912,
+      endYear: 2026,
+      color: "#c82d24",
+      labelPos: [105.0, 35.5],
+      polygon: [
+        [73.6, 39.5], [82.0, 47.0], [90.0, 48.2], [96.5, 42.8], [111.5, 43.2],
+        [119.5, 49.5], [124.5, 53.2], [134.8, 48.3], [130.6, 42.6], [124.2, 39.8],
+        [122.0, 37.0], [121.8, 30.8], [121.5, 24.5], [114.0, 22.0], [109.0, 18.8],
+        [102.0, 21.8], [97.5, 27.5], [87.5, 27.8], [78.5, 32.5]
+      ]
     }
   ],
 
   // 全球关键时空锚点
   moments: [
+    { id: "wm_liangzhu", year: -3050, title: "中国良渚古城与古埃及同期迈入早期文明国家", chapterId: "world_egypt_meso", lonLat: [119.99, 30.39], summary: "与尼罗河、两河文明同步，长江下游良渚筑起大型水利王城，开启中华五千年文明史。" },
     { id: "wm_pyramids", year: -2560, title: "吉萨胡夫大金字塔建成，古埃及王权巅峰", chapterId: "world_egypt_meso", lonLat: [31.13, 29.98], summary: "230万块巨石堆砌的几何奇迹，屹立尼罗河畔四千五百年。" },
     { id: "wm_hammurabi", year: -1754, title: "古巴比伦《汉谟拉比法典》镌刻成文法先河", chapterId: "world_egypt_meso", lonLat: [44.42, 32.54], summary: "“以眼还眼，以牙还牙”的楔形文字石碑，奠定古代成文法传统。" },
+    { id: "wm_confucius", year: -500, title: "东西方轴心时代同频：孔子、释迦牟尼与古希腊哲学家", chapterId: "world_greece", lonLat: [116.98, 35.59], summary: "春秋百家、印度佛教与古希腊理性哲学在欧亚大陆两端几乎同时爆发，塑造人类核心精神底色。" },
     { id: "wm_marathon", year: -490, title: "希波战争马拉松战役与雅典黄金时代", chapterId: "world_greece", lonLat: [23.96, 38.15], summary: "希腊城邦重装步兵击退波斯大军，迎来伯里克利与苏格拉底、柏拉图、亚里士多德哲学盛世。" },
     { id: "wm_alexander", year: -331, title: "亚历山大高加米拉破波斯，开启希腊化时代", chapterId: "world_greece", lonLat: [43.25, 36.36], summary: "十余年东征横跨希腊、埃及、波斯至印度河，深度融合东西方古典文明。" },
+    { id: "wm_silkroad", year: -138, title: "张骞凿空西域，丝绸之路贯通大汉与地中海罗马世界", chapterId: "world_rome", lonLat: [108.94, 34.34], summary: "长安至罗马的陆上大动脉打通，丝绸、造纸术与西域作物重塑欧亚古代贸易网。" },
     { id: "wm_caesar", year: -49, title: "凯撒渡过卢比孔河，罗马由共和迈向帝国", chapterId: "world_rome", lonLat: [12.49, 41.9], summary: "屋大维开创元首制与两百年“罗马和平”，罗马法与建筑惠及整个西方世界。" },
     { id: "wm_byzantine", year: 537, title: "查士丁尼编纂《民法大全》与建成圣索菲亚大教堂", chapterId: "world_rome", lonLat: [28.98, 41.01], summary: "东罗马帝国守望欧亚咽喉千年，保存了大量古希腊罗马学术典籍。" },
+    { id: "wm_changan_tang", year: 742, title: "大唐长安百万国际都会与阿拉伯巴格达交相辉映", chapterId: "world_islam", lonLat: [108.94, 34.26], summary: "长安汇聚波斯、粟特、阿拉伯与日本遣唐使，造纸术、印刷术与瓷器陆续西传。" },
     { id: "wm_baghdad", year: 830, title: "巴格达“智慧宫”与阿拉伯百年翻译运动", chapterId: "world_islam", lonLat: [44.36, 33.31], summary: "融合希腊哲学、印度数字与中华造纸术，代数学、医学与天文学冠绝中世纪世界。" },
+    { id: "wm_zhenghe", year: 1405, title: "郑和宝船七下西洋，领先大航海时代近一世纪", chapterId: "world_voyages", lonLat: [118.8, 32.06], summary: "明代巨型船队远航印度洋直抵东非沿岸，开启亚非和平海上贸易高峰。" },
     { id: "wm_1453", year: 1453, title: "奥斯曼攻克君士坦丁堡，中世纪落幕并倒逼大航海", chapterId: "world_islam", lonLat: [28.98, 41.01], summary: "拜占庭学者西迁点燃文艺复兴，陆上香料商路受阻直接刺激西欧寻找海上新航路。" },
     { id: "wm_florence", year: 1436, title: "佛罗伦萨圣母百花大教堂穹顶落成，文艺复兴腾飞", chapterId: "world_renaissance", lonLat: [11.25, 43.77], summary: "达·芬奇、米开朗基罗、拉斐尔与哥白尼伽利略重塑人类艺术与现代科学精神。" },
     { id: "wm_columbus", year: 1492, title: "哥伦布横渡大西洋抵达美洲，“哥伦布大交换”开启", chapterId: "world_voyages", lonLat: [-74.5, 24.0], summary: "玉米、马铃薯、番茄与美洲白银重塑全球农业与经济，世界首次连为一体。" },

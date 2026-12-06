@@ -7,10 +7,15 @@
 // - moments: 全部关键历史事件真实经纬度锚点
 
 window.SPACETIME_DATA = {
-  minYear: -2070,
+  minYear: -3300,
   maxYear: 2026,
+  // 前段压缩映射：前3300—前2070五千年文明探源（良渚/红山/陶寺/炎黄）压缩占时间轴最左 10%，
+  // 从夏朝（前2070）至今按真实线性比例展开，既展现五千年中华文明又不挤占各朝代视觉宽度
+  compressedSplitYear: -2070,
+  compressedPrefixPct: 10,
 
   centralDynasties: [
+    { name: "五千年起源（良渚·红山·炎黄）", start: -3300, end: -2071, color: "#7a5e3c", isOriginCompressed: true },
     { name: "夏", start: -2070, end: -1600, color: "#8c6d46" },
     { name: "商", start: -1600, end: -1046, color: "#9c7244" },
     { name: "西周", start: -1046, end: -771, color: "#b38343" },
@@ -34,6 +39,7 @@ window.SPACETIME_DATA = {
   ],
 
   climateEpochs: [
+    { start: -3300, end: -2071, label: "全新世大暖期（五千年文明探源）", tempNote: "良渚水利王城、红山坛庙、陶寺与石峁满天星斗，实证五千年中华文明", shiftLat: 2.2 },
     { start: -2070, end: -1046, label: "夏商仰韶暖期", tempNote: "黄河流域气候温润，象群栖息中原（豫）", shiftLat: 1.8 },
     { start: -1045, end: -251, label: "西周转冷与春秋战国回暖", tempNote: "农业铁器牛耕普及，诸侯争霸开发江淮", shiftLat: 0.6 },
     { start: -250, end: 180, label: "秦汉温暖期", tempNote: "农耕带偏北，河套绿洲丰茂", shiftLat: 1.1 },
@@ -58,8 +64,54 @@ window.SPACETIME_DATA = {
     { id: "manchu", name: "满洲 · 大清", shortName: "满洲清", chapterId: "manchu", cssColor: "#3fb381", startYear: 1616, endYear: 1912, row: 1 }
   ],
 
-  // 真实经纬度历史疆域多边形（夏商周至今全朝代精确对应）
+  // 真实经纬度历史疆域多边形（五千年文明探源至现当代全史精确对应）
   territorySnapshots: [
+    // ===== 五千年中华文明探源（约前3300 — 前2071：满天星斗） =====
+    {
+      id: "t_liangzhu",
+      name: "良渚古国（5300年水利王城 · 玉琮礼制）",
+      startYear: -3300,
+      endYear: -2300,
+      color: "#2f8574",
+      labelPos: [120.2, 30.6],
+      polygon: [
+        [118.6, 32.0], [121.6, 32.1], [122.0, 29.8], [119.6, 29.2], [118.4, 30.4]
+      ]
+    },
+    {
+      id: "t_hongshan",
+      name: "红山文化（牛河梁坛庙冢 · 玉猪龙）",
+      startYear: -3300,
+      endYear: -2500,
+      color: "#9a6338",
+      labelPos: [119.5, 41.8],
+      polygon: [
+        [116.8, 43.2], [122.4, 43.4], [122.6, 40.5], [117.2, 40.3]
+      ]
+    },
+    {
+      id: "t_yangshao_taosi",
+      name: "仰韶—陶寺—炎黄尧舜（中原河洛晋南中心）",
+      startYear: -3300,
+      endYear: -2071,
+      color: "#b07b3b",
+      labelPos: [111.8, 35.4],
+      polygon: [
+        [107.6, 36.2], [112.0, 37.5], [115.6, 36.2], [115.2, 33.4], [110.2, 33.4], [107.4, 34.4]
+      ]
+    },
+    {
+      id: "t_shimao",
+      name: "石峁古城（陕北巨型石砌王城）",
+      startYear: -2300,
+      endYear: -2071,
+      color: "#8a5a44",
+      labelPos: [110.3, 38.9],
+      polygon: [
+        [108.5, 39.8], [111.8, 40.2], [112.0, 37.9], [108.6, 37.8]
+      ]
+    },
+
     // ===== 夏商周三代与古蜀三星堆（前2070 — 前222） =====
     {
       id: "t_xia",
@@ -690,6 +742,30 @@ window.SPACETIME_DATA = {
 
   // 全部关键时空坐标锚点（真实经纬度 [lon, lat]）
   moments: [
+    {
+      id: "m_liangzhu",
+      year: -3100,
+      title: "良渚古城与世界最早大型水利系统建成",
+      chapterId: "dyn_xiazhou",
+      lonLat: [119.99, 30.39],
+      summary: "浙江余杭良渚筑起百万方水利水坝与莫角山宫殿，玉琮礼制实证中华五千多年文明史。"
+    },
+    {
+      id: "m_yanhuang",
+      year: -2650,
+      title: "炎黄联盟 · 华夏人文初祖形成",
+      chapterId: "dyn_xiazhou",
+      lonLat: [115.2, 40.35],
+      summary: "炎帝、黄帝部落联盟经阪泉、涿鹿融汇中原与北方诸部，奠定华夏共同体文化认同。"
+    },
+    {
+      id: "m_taosi",
+      year: -2150,
+      title: "陶寺古观象台与石峁石城（尧舜禹时代）",
+      chapterId: "dyn_xiazhou",
+      lonLat: [111.49, 35.88],
+      summary: "山西陶寺建成世界最早观象台与朱书文字，陕北石峁矗立巨型石城，开启“最初的中国”。"
+    },
     {
       id: "m_wall",
       year: -214,

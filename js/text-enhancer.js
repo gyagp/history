@@ -5,6 +5,9 @@
 (function () {
   // 高频历史生僻词与易误读多音专名（优先按完整词组精准匹配，避免误伤常见字）
   const PINYIN_PHRASES = [
+    ["石峁", "石<ruby>峁<rt>mǎo</rt></ruby>"],
+    ["玉琮", "玉<ruby>琮<rt>cóng</rt></ruby>"],
+    ["涿鹿", "<ruby>涿<rt>zhuō</rt></ruby>鹿"],
     ["折德扆", "折德<ruby>扆<rt>yǐ</rt></ruby>"],
     ["萧咄李", "萧<ruby>咄<rt>duō</rt></ruby>李"],
     ["刘綎", "刘<ruby>綎<rt>tǐng</rt></ruby>"],
