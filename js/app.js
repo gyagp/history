@@ -487,7 +487,40 @@
     return `#/${scope}`;
   }
 
+  function updateDocumentTitle() {
+    const brand = "史海浮沉录";
+    const scopeName = currentScope === "world" ? "世界史" : "中国史";
+    if (activeView === "welcome") {
+      document.title = currentScope === "world" ? `世界史长卷 · ${brand}` : `中国史长卷 · ${brand}`;
+      return;
+    }
+    if (activeView === "dynasty") {
+      const label = currentScope === "world" ? "世界文明与帝国图谱" : "朝代帝王图谱";
+      document.title = `${label} · ${scopeName} · ${brand}`;
+      return;
+    }
+    if (activeView === "lineage") {
+      document.title = `民族血缘图谱 · 中国史 · ${brand}`;
+      return;
+    }
+    if (activeView === "worldchart") {
+      document.title = `五千年国家脉络图 · 世界史 · ${brand}`;
+      return;
+    }
+    if (activeView === "reader") {
+      const vol = getCurrentVolume();
+      if (vol) {
+        const ch = vol.chapters && vol.chapters[currentChapterIdx];
+        const chShort = ch && vol.chapters.length > 1 ? ` - ${ch.title.split("：")[0]}` : "";
+        document.title = `${vol.shortTitle}${chShort} · ${scopeName} · ${brand}`;
+        return;
+      }
+    }
+    document.title = `${brand} · 中国史与世界史五千年交互长卷`;
+  }
+
   function syncUrlHash(opts = {}) {
+    updateDocumentTitle();
     if (isApplyingRoute) return;
     const nextHash = buildCurrentRouteHash();
     if (window.location.hash === nextHash) return;
