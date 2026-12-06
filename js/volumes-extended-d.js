@@ -1138,10 +1138,10 @@
     {
       id: "vol_cn_battles",
       volumeNumber: "战争",
-      shortTitle: "中国著名战争",
+      shortTitle: "著名战争",
       category: "theme",
       coverImage: "assets/images/cn_battles.jpg",
-      volumeTitle: "中国著名战争与经典战役：改写三千年国运的铁血交锋",
+      volumeTitle: "著名战争与经典战役：改写三千年国运的铁血交锋",
       eraSpan: "公元前 1046 年 — 公元 1949 年",
       accentColor: "#a82820",
       intro:
