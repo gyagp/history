@@ -518,16 +518,85 @@ html, body {
   color: #ffe3a1;
 }
 
-/* 主阅读工作区：默认三栏（目录 + 正文 + 最右侧时空地图）；隐藏地图时平滑切换为宽屏双栏 */
+/* 主阅读工作区：支持拖动中间分隔条自由调节右侧地图与时间轴宽度，最高可占据整个右侧区域 */
 .book-workspace {
+  --stage-width: 46vw;
   display: grid;
-  grid-template-columns: 245px minmax(0, 1.08fr) minmax(380px, 0.92fr);
+  grid-template-columns: 245px minmax(0, 1fr) 8px minmax(340px, var(--stage-width));
   height: calc(100vh - 60px);
   overflow: hidden;
 }
 
 body.map-drawer-closed .book-workspace {
   grid-template-columns: 260px minmax(0, 1fr);
+}
+
+body.map-drawer-closed .stage-resizer {
+  display: none;
+}
+
+/* 右侧地图与时间轴铺满整个右侧（保留左侧目录索引，中间正文区折叠为 0） */
+body.map-stage-full .book-workspace {
+  grid-template-columns: 245px 0px 8px minmax(0, 1fr);
+}
+
+body.map-stage-full .book-reader {
+  overflow: hidden;
+  padding: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.is-resizing-stage {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+body.is-resizing-stage iframe,
+body.is-resizing-stage .leaflet-container {
+  pointer-events: none;
+}
+
+.stage-resizer {
+  position: relative;
+  z-index: 25;
+  width: 8px;
+  cursor: col-resize;
+  background: linear-gradient(180deg, #252b35 0%, #1a2029 100%);
+  border-left: 1px solid rgba(212, 164, 74, 0.24);
+  border-right: 1px solid #0e1217;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.16s ease, border-color 0.16s ease;
+  touch-action: none;
+}
+
+.stage-resizer:hover,
+body.is-resizing-stage .stage-resizer {
+  background: linear-gradient(180deg, rgba(212, 164, 74, 0.45) 0%, rgba(168, 40, 32, 0.42) 100%);
+  border-left-color: rgba(244, 207, 122, 0.85);
+}
+
+.stage-resizer-grip {
+  width: 3px;
+  height: 46px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(240, 202, 117, 0.78) 0px,
+    rgba(240, 202, 117, 0.78) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  pointer-events: none;
+}
+
+.stage-drawer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 /* 左侧目录栏 */
@@ -1945,9 +2014,10 @@ body.map-drawer-open .floating-map-fab {
 
 /* 全宽浏览模式：让血缘图谱在需要时可展开占据右侧空间 */
 body.lineage-wide .book-workspace {
-  grid-template-columns: 230px minmax(0, 1fr) 0px;
+  grid-template-columns: 230px minmax(0, 1fr) 0px 0px;
 }
 
+body.lineage-wide .stage-resizer,
 body.lineage-wide .stage-panel {
   display: none;
 }
@@ -3128,6 +3198,9 @@ body.lineage-wide .lineage-view {
   .book-workspace {
     grid-template-columns: 220px minmax(0, 1fr);
   }
+  .stage-resizer {
+    display: none;
+  }
   .stage-panel {
     position: fixed;
     top: 60px;
@@ -3136,6 +3209,9 @@ body.lineage-wide .lineage-view {
     width: min(680px, 94vw);
     z-index: 1260;
     box-shadow: -18px 0 50px rgba(0, 0, 0, 0.52);
+  }
+  body.map-stage-full .stage-panel {
+    width: calc(100vw - 220px);
   }
   .map-drawer-backdrop {
     display: block;

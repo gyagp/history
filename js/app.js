@@ -56,7 +56,11 @@
     stGanttTitle: document.getElementById("st-gantt-title"),
 
     toggleMapDrawerBtn: document.getElementById("toggle-map-drawer-btn"),
+    expandMapDrawerBtn: document.getElementById("expand-map-drawer-btn"),
     closeMapDrawerBtn: document.getElementById("close-map-drawer-btn"),
+    stageResizer: document.getElementById("stage-resizer"),
+    workspaceEl: document.querySelector(".book-workspace"),
+    tocSidebarEl: document.querySelector(".toc-sidebar"),
     floatingMapFab: document.getElementById("floating-map-fab"),
     mapDrawerBackdrop: document.getElementById("map-drawer-backdrop"),
 
@@ -505,9 +509,136 @@
     }, 180);
   }
 
+  let isStageFullRight = false;
+  let lastCustomStageWidthPx = null;
+
+  function syncStageVisualsAfterResize() {
+    if (atlas3D) atlas3D.resize();
+    if (artifact3D) artifact3D.resize();
+    if (typeof applyGanttZoom === "function" && ganttZoom > 1) {
+      applyGanttZoom(ganttZoom, currentYear);
+    }
+  }
+
+  function setStageFullRight(full) {
+    isStageFullRight = !!full;
+    document.body.classList.toggle("map-stage-full", isStageFullRight);
+    if (els.expandMapDrawerBtn) {
+      els.expandMapDrawerBtn.classList.toggle("active", isStageFullRight);
+      els.expandMapDrawerBtn.textContent = isStageFullRight ? "◫ 恢复分屏" : "⛶ 铺满右侧";
+    }
+    try {
+      localStorage.setItem("history_stage_full", isStageFullRight ? "1" : "0");
+    } catch (_) {}
+    setTimeout(syncStageVisualsAfterResize, 60);
+  }
+
+  function applyStageWidthPx(px) {
+    if (!els.workspaceEl) return;
+    const sidebarW = els.tocSidebarEl ? els.tocSidebarEl.getBoundingClientRect().width : 245;
+    const availW = Math.max(420, window.innerWidth - sidebarW - 8);
+    const minW = 340;
+    const clamped = Math.max(minW, Math.min(availW, Math.round(px)));
+    if (clamped >= availW - 48) {
+      setStageFullRight(true);
+      return;
+    }
+    if (isStageFullRight) {
+      isStageFullRight = false;
+      document.body.classList.remove("map-stage-full");
+      if (els.expandMapDrawerBtn) {
+        els.expandMapDrawerBtn.classList.remove("active");
+        els.expandMapDrawerBtn.textContent = "⛶ 铺满右侧";
+      }
+      try {
+        localStorage.setItem("history_stage_full", "0");
+      } catch (_) {}
+    }
+    lastCustomStageWidthPx = clamped;
+    els.workspaceEl.style.setProperty("--stage-width", `${clamped}px`);
+    try {
+      localStorage.setItem("history_stage_width_px", String(clamped));
+    } catch (_) {}
+  }
+
+  function initStageResizer() {
+    if (!els.stageResizer || !els.workspaceEl) return;
+    try {
+      const savedPx = Number(localStorage.getItem("history_stage_width_px"));
+      if (Number.isFinite(savedPx) && savedPx >= 340) {
+        lastCustomStageWidthPx = savedPx;
+        els.workspaceEl.style.setProperty("--stage-width", `${savedPx}px`);
+      }
+    } catch (_) {}
+
+    let dragging = false;
+    let rafId = null;
+
+    const onPointerMove = (e) => {
+      if (!dragging) return;
+      const desiredW = window.innerWidth - e.clientX;
+      applyStageWidthPx(desiredW);
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          if (atlas3D) atlas3D.resize();
+        });
+      }
+    };
+
+    const onPointerUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove("is-resizing-stage");
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      setTimeout(syncStageVisualsAfterResize, 40);
+    };
+
+    els.stageResizer.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      e.preventDefault();
+      dragging = true;
+      document.body.classList.add("is-resizing-stage");
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerUp);
+    });
+
+    els.stageResizer.addEventListener("dblclick", () => {
+      setStageFullRight(false);
+      lastCustomStageWidthPx = null;
+      els.workspaceEl.style.removeProperty("--stage-width");
+      try {
+        localStorage.removeItem("history_stage_width_px");
+      } catch (_) {}
+      setTimeout(syncStageVisualsAfterResize, 60);
+    });
+
+    if (els.expandMapDrawerBtn) {
+      els.expandMapDrawerBtn.addEventListener("click", () => {
+        if (isStageFullRight) {
+          setStageFullRight(false);
+          if (lastCustomStageWidthPx && els.workspaceEl) {
+            els.workspaceEl.style.setProperty("--stage-width", `${lastCustomStageWidthPx}px`);
+          }
+        } else {
+          setStageFullRight(true);
+        }
+      });
+    }
+  }
+
   function closeMapDrawer() {
     isMapDrawerOpen = false;
     document.body.classList.remove("map-drawer-open");
+    document.body.classList.remove("map-stage-full");
+    isStageFullRight = false;
+    if (els.expandMapDrawerBtn) {
+      els.expandMapDrawerBtn.classList.remove("active");
+      els.expandMapDrawerBtn.textContent = "⛶ 铺满右侧";
+    }
     document.body.classList.add("map-drawer-closed");
     if (els.toggleMapDrawerBtn) {
       els.toggleMapDrawerBtn.classList.remove("active");
@@ -523,6 +654,7 @@
   function initMapDrawerControls() {
     // 初入卷首画卷默认收起地图（左边索引 + 右边大气长卷主图），点选任意卷或按 M / 点按钮即可随时展开/隐藏最右侧时空地图
     closeMapDrawer();
+    initStageResizer();
     if (els.toggleMapDrawerBtn) els.toggleMapDrawerBtn.addEventListener("click", toggleMapDrawer);
     if (els.closeMapDrawerBtn) els.closeMapDrawerBtn.addEventListener("click", closeMapDrawer);
     if (els.floatingMapFab) els.floatingMapFab.addEventListener("click", openMapDrawer);

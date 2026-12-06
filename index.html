@@ -161,8 +161,18 @@
       </div>
     </section>
 
-    <!-- 右侧真实中文时空地图与 3D 文物栏（默认显示在最右边，支持一键隐藏释放版面） -->
+    <!-- 右侧真实中文时空地图与时间轴栏（支持拖拽左侧边界自由调节宽度，最高可占据整个右侧区域） -->
     <div id="map-drawer-backdrop" class="map-drawer-backdrop" aria-hidden="true"></div>
+    <div
+      id="stage-resizer"
+      class="stage-resizer"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="拖动调节地图与时间轴宽度（双击恢复默认）"
+      title="左右拖动调节地图与时间轴宽度 · 拖到最左可铺满右侧 · 双击恢复默认"
+    >
+      <span class="stage-resizer-grip" aria-hidden="true"></span>
+    </div>
     <aside id="stage-panel" class="stage-panel" aria-label="真实中文地理时空地图">
       <div class="stage-drawer-bar">
         <span class="stage-drawer-title" id="stage-drawer-title">🗺 中国史 · 真实中文时空地图</span>
@@ -175,7 +185,15 @@
           />
           <div id="map-search-results" class="map-search-results hidden"></div>
         </div>
-        <button type="button" id="close-map-drawer-btn" class="hud-btn">✕ 隐藏</button>
+        <div class="stage-drawer-actions">
+          <button
+            type="button"
+            id="expand-map-drawer-btn"
+            class="hud-btn"
+            title="让地图与时间轴铺满整个右侧区域 / 恢复分屏"
+          >⛶ 铺满右侧</button>
+          <button type="button" id="close-map-drawer-btn" class="hud-btn">✕ 隐藏</button>
+        </div>
       </div>
       <div class="atlas-wrapper">
         <div class="atlas-hud-top">
