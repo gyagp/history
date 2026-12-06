@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>史海浮沉录 · 中国历史长卷与时空交互典藏</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="map-drawer-closed">
+  <!-- 顶部栏 -->
+  <header class="book-header">
+    <div class="brand-group" id="brand-home-trigger" title="返回卷首长卷画面" style="cursor:pointer;">
+      <div class="seal-badge">史海<br />浮沉</div>
+      <div class="brand-titles">
+        <h1>史海浮沉录</h1>
+        <span id="header-volume-subtitle">中国历史图文交互长卷 · 四千年时空典藏</span>
+      </div>
+    </div>
+
+    <div class="scope-switcher" id="scope-switcher" role="tablist" aria-label="中国史与世界史切换">
+      <button type="button" class="scope-tab-btn active" data-scope="china" role="tab" aria-selected="true">🏯 中国史</button>
+      <button type="button" class="scope-tab-btn" data-scope="world" role="tab" aria-selected="false">🌍 世界史</button>
+    </div>
+
+    <div class="header-controls">
+      <button id="toggle-map-drawer-btn" class="pill-btn" title="显示或隐藏右侧真实中文地理时空地图 (快捷键 M)">
+        🗺 显示地图
+      </button>
+      <button id="toggle-folklore-btn" class="pill-btn active" title="一键显示或隐藏全书野史趣闻卡片">
+        📜 野史：开
+      </button>
+    </div>
+  </header>
+
+  <!-- 主工作区（左：统一卷目树形索引 · 右：大气满屏卷首长卷 / 书页 / 图谱 + 可显示/隐藏的独立时空地图） -->
+  <main class="book-workspace">
+    <!-- 左：唯一统一导航索引（含卷首、图谱及全部朝代/专题/大国卷） -->
+    <aside class="toc-sidebar">
+      <div class="sidebar-search-box">
+        <input
+          type="search"
+          id="sidebar-search-input"
+          class="sidebar-search-input"
+          placeholder="🔍 搜书卷 / 章节 / 人物 ( / )"
+        />
+        <div class="sidebar-cat-pills" id="sidebar-cat-pills">
+          <button type="button" class="sidebar-cat-pill active" data-cat="all">全部</button>
+          <button type="button" class="sidebar-cat-pill" data-cat="atlas">图谱</button>
+          <button type="button" class="sidebar-cat-pill" data-cat="dynasty">朝代</button>
+          <button type="button" class="sidebar-cat-pill" data-cat="theme">专题</button>
+          <button type="button" class="sidebar-cat-pill" data-cat="modern">近现代</button>
+        </div>
+      </div>
+      <nav id="toc-list" class="toc-list" aria-label="全书卷目索引"></nav>
+      <div class="toc-footer">
+        <div id="reading-progress-text">择左栏任意一卷即可展读</div>
+        <div style="margin-top:4px;">← / → 切章 · M 地图 · / 搜卷</div>
+      </div>
+    </aside>
+
+    <!-- 中/右主内容区：满屏卷首历史长卷（无冗余按钮）/ 图文书页 / 全景图谱 -->
+    <section id="book-reader" class="book-reader is-welcome-mode">
+      <div id="welcome-container" class="welcome-scroll-stage">
+        <div class="welcome-scroll-visual">
+          <img id="welcome-scroll-img" src="assets/images/cover.jpg" alt="史海浮沉录 · 历史长卷" class="welcome-scroll-img" />
+          <div class="welcome-scroll-veil"></div>
+          <div class="welcome-scroll-overlay">
+            <div class="cover-seal-mark cover-seal-lg" id="welcome-seal-mark" aria-hidden="true">史海<br />浮沉</div>
+            <span class="cover-tag" id="welcome-tag">中国历史图文交互长卷 · 四千年时空典藏</span>
+            <h2 class="welcome-title" id="welcome-title">史海浮沉录</h2>
+            <p class="welcome-subtitle" id="welcome-subtitle">以山河为卷，以岁月为轴——从夏商周、春秋战国至明清及近现代全史漫游</p>
+            <blockquote class="welcome-epigraph" id="welcome-epigraph">
+              “以史为镜，可以知兴替。”<br />
+              从左侧索引择卷即入，正史为骨、野史考辨为翼，随时可呼出独立中文地理时空地图。
+            </blockquote>
+            <div class="welcome-stats">
+              <span id="cover-stats-summary">📚 已收录全朝代与专题长卷</span>
+              <span>·</span>
+              <span id="welcome-scope-hint">🗺 真实中文地理时空地图（支持地名检索与放缩时间轴）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="chapter-container" class="hidden"></div>
+
+      <!-- 历代王朝 / 世界文明全景图谱（随中国史/世界史自动切换） -->
+      <div id="dynasty-container" class="lineage-view hidden">
+        <div class="lineage-header-bar">
+          <div>
+            <span class="chapter-num-pill" id="dynasty-pill-label">历代总谱</span>
+            <h2 class="lineage-main-title" id="dynasty-main-title">中国历代王朝与帝王全景图谱</h2>
+            <p class="lineage-main-sub" id="dynasty-main-sub">
+              涵盖夏商周、秦汉、三国两晋、南朝与北朝并立、隋唐五代、两宋辽夏金元至明清四千年国号、都城、皇室姓氏、如何获得政权与帝王世系。
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button type="button" id="close-dynasty-btn" class="pill-btn">← 返回正文</button>
+          </div>
+        </div>
+
+        <div class="lineage-stage-card">
+          <div id="dynasty-flow-host" class="dynasty-flow-host"></div>
+        </div>
+
+        <div class="lineage-toolbar">
+          <div class="lineage-filter-group" id="dynasty-filter-host"></div>
+          <input
+            type="search"
+            id="dynasty-search-input"
+            class="dynasty-search-input"
+            placeholder="🔍 搜朝代 / 皇帝 / 年号（如 北魏、李世民、永乐、开元）"
+          />
+        </div>
+
+        <div id="dynasty-grid-host" class="dynasty-grid-host"></div>
+        <div id="dynasty-detail-host" class="dyn-detail-card"></div>
+      </div>
+
+      <!-- 民族血缘图谱 -->
+      <div id="lineage-container" class="lineage-view hidden">
+        <div class="lineage-header-bar">
+          <div>
+            <span class="chapter-num-pill">全景图谱</span>
+            <h2 class="lineage-main-title">中国周边少数民族血缘与族源关系图谱</h2>
+            <p class="lineage-main-sub">
+              横向四大族源主干 × 纵向两千年时代演进（含匈奴、东胡乌桓鲜卑、肃慎女真满洲、古羌吐蕃西夏）。点击任意节点追踪血缘脉络并联动真实中文时空地图。
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button type="button" id="close-lineage-btn" class="pill-btn">← 返回正文</button>
+          </div>
+        </div>
+
+        <div class="lineage-toolbar">
+          <div class="lineage-filter-group" id="lineage-filter-group">
+            <button type="button" class="lineage-filter-btn active" data-branch="all">全部四大谱系</button>
+            <button type="button" class="lineage-filter-btn" data-branch="xiongnu_turk">🔴 匈奴—突厥系</button>
+            <button type="button" class="lineage-filter-btn" data-branch="donghu_mongol">🔵 东胡—乌桓—鲜卑—蒙古系</button>
+            <button type="button" class="lineage-filter-btn" data-branch="sushen_manchu">🟢 肃慎—女真—满洲系</button>
+            <button type="button" class="lineage-filter-btn" data-branch="qiang_tibet">🟠 古羌—吐蕃—西夏系</button>
+          </div>
+          <div class="lineage-legend-row">
+            <span><i class="lg-line direct"></i>核心直系演进</span>
+            <span><i class="lg-line blend"></i>政治收编 / 通婚融合</span>
+            <span><i class="lg-line migrate"></i>远迁欧亚 / 学术假说</span>
+          </div>
+        </div>
+
+        <div class="lineage-stage-card">
+          <div id="lineage-svg-host" class="lineage-svg-host"></div>
+        </div>
+
+        <div id="lineage-detail-card" class="lineage-detail-card"></div>
+
+        <div class="lineage-myths-section">
+          <h4>💡 最容易搞混的三个“血缘冷知识”</h4>
+          <div id="lineage-myths-grid" class="lineage-myths-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧真实中文时空地图与 3D 文物栏（默认显示在最右边，支持一键隐藏释放版面） -->
+    <div id="map-drawer-backdrop" class="map-drawer-backdrop" aria-hidden="true"></div>
+    <aside id="stage-panel" class="stage-panel" aria-label="真实中文地理时空地图">
+      <div class="stage-drawer-bar">
+        <span class="stage-drawer-title" id="stage-drawer-title">🗺 中国史 · 真实中文时空地图</span>
+        <div class="map-search-box">
+          <input
+            type="search"
+            id="map-search-input"
+            class="map-search-input"
+            placeholder="🔍 搜历史地名/疆域/战役（如 长安、赤壁、燕云、罗马、雅典）"
+          />
+          <div id="map-search-results" class="map-search-results hidden"></div>
+        </div>
+        <button type="button" id="close-map-drawer-btn" class="hud-btn">✕ 隐藏</button>
+      </div>
+      <div class="atlas-wrapper">
+        <div class="atlas-hud-top">
+          <div class="atlas-title-box">
+            <div class="st-top-readout-row">
+              <span class="st-year-readout" id="st-year-readout">公元前 209 年</span>
+              <span class="st-dynasty-pill" id="st-dynasty-pill">中原：秦</span>
+              <span class="st-climate-pill" id="st-climate-pill">气候：秦汉温暖期</span>
+            </div>
+            <p id="atlas-chapter-subtitle">拖动时间轴观察真实地理版图消长与气候线推移</p>
+          </div>
+          <div class="atlas-actions">
+            <div class="basemap-switcher" id="basemap-switcher" role="group" aria-label="地图底图切换">
+              <button type="button" class="hud-btn basemap-btn active" data-basemap="terrain" title="真实物理地形 + 中文地名">地形</button>
+              <button type="button" class="hud-btn basemap-btn" data-basemap="satellite" title="真实卫星影像 + 中文地名">卫星</button>
+              <button type="button" class="hud-btn basemap-btn" data-basemap="natgeo" title="地貌晕渲 + 中文地名">地貌</button>
+              <button type="button" class="hud-btn basemap-btn" data-basemap="zh_map" title="高德标准中文地图">中文</button>
+            </div>
+            <button id="atlas-orbit-btn" class="hud-btn active" title="显示或隐藏历史政权疆域范围">🏛 疆域</button>
+            <button id="atlas-reset-btn" class="hud-btn" title="恢复本章默认地图视角">↺ 重置</button>
+          </div>
+        </div>
+
+        <div id="atlas-canvas-host"></div>
+        <div id="atlas-label-overlay"></div>
+
+        <!-- 底部悬浮快报与精简图例（互不遮挡） -->
+        <div class="atlas-bottom-dock">
+          <div class="st-moment-note" id="st-moment-note">
+            点击下方播放按钮，纵览两千余年草原与中原版图的风云变幻。
+          </div>
+          <div id="atlas-legend" class="atlas-legend"></div>
+        </div>
+      </div>
+
+      <!-- 时空控制台：播放/速度/年份滑块 + 并行政权兴衰时空图 -->
+      <div class="spacetime-controller">
+        <div class="st-controls-row">
+          <button id="st-play-btn" class="st-play-btn">▶ 播放两千年时空演变</button>
+          <button id="st-speed-btn" class="hud-btn" title="切换历史推演速度">1× 速度</button>
+          <div class="st-slider-wrap">
+            <input
+              type="range"
+              id="st-year-slider"
+              min="-2070"
+              max="2026"
+              step="1"
+              value="-209"
+              aria-label="历史年份时间轴滑块"
+            />
+          </div>
+          <span class="st-range-label" id="st-slider-year">前209年</span>
+        </div>
+
+        <div class="st-gantt-wrap">
+          <div class="st-gantt-header">
+            <span id="st-gantt-title">📊 时空对照（滚轮可缩放 · 上：中原朝代 · 下：周边兴衰）</span>
+            <div class="st-zoom-controls" aria-label="时间轴缩放控制">
+              <button type="button" id="st-zoom-out-btn" class="st-zoom-btn" title="缩小时间轴视野">－</button>
+              <span id="st-zoom-readout" class="st-zoom-readout">1×</span>
+              <button type="button" id="st-zoom-in-btn" class="st-zoom-btn" title="放大时间轴看清短朝代">＋</button>
+              <button type="button" id="st-zoom-reset-btn" class="st-zoom-btn" title="恢复全史 4000 年总览">全览</button>
+            </div>
+          </div>
+          <div id="st-gantt-viewport" class="st-gantt-viewport">
+            <div id="st-gantt-canvas" class="st-gantt-canvas">
+              <div id="st-playhead" class="st-playhead"></div>
+            </div>
+          </div>
+          <div class="st-gantt-subbar">
+            <span id="st-active-factions">当前活跃：中原、匈奴</span>
+            <span class="st-gantt-tip">放大后可左右拖动滚动条细看秦、三国、隋、五代等短朝代</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 悬浮快捷呼出地图胶囊（当隐藏地图时显示于右下角，随时一键恢复显示） -->
+  <button type="button" id="floating-map-fab" class="floating-map-fab" title="显示右侧真实中文时空地图 (快捷键 M)">
+    🗺 显示时空地图
+  </button>
+
+  <!-- 画卷高清全屏赏析灯箱 -->
+  <div id="art-lightbox" class="art-lightbox hidden" role="dialog" aria-modal="true" aria-label="高清历史画卷预览">
+    <div class="art-lightbox-backdrop"></div>
+    <figure class="art-lightbox-content">
+      <button type="button" id="art-lightbox-close" class="art-lightbox-close" aria-label="关闭预览">✕</button>
+      <img id="art-lightbox-img" src="" alt="" />
+      <figcaption id="art-lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/real-geo-basemap.js"></script>
+  <script src="js/chapter-artworks.js"></script>
+  <script src="js/spacetime-data.js"></script>
+  <script src="js/lineage-data.js"></script>
+  <script src="js/lineage-view.js"></script>
+  <script src="js/dynasty-data.js"></script>
+  <script src="js/dynasty-view.js"></script>
+  <script src="js/book-data.js"></script>
+  <script src="js/volumes-tang-ming.js"></script>
+  <script src="js/volumes-extended-a.js"></script>
+  <script src="js/volumes-extended-b.js"></script>
+  <script src="js/volumes-extended-c.js"></script>
+  <script src="js/volumes-extended-d.js"></script>
+  <script src="js/world-spacetime-data.js"></script>
+  <script src="js/world-volumes.js"></script>
+  <script src="js/world-volumes-extra.js"></script>
+  <script src="js/text-enhancer.js"></script>
+  <script src="js/real-chapter-maps.js"></script>
+  <script src="js/real-leaflet-map.js"></script>
+  <script src="js/three-scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

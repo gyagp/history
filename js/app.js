@@ -1,0 +1,1737 @@
+// 《史海浮沉录》多卷主控引擎：
+// - 三大专题卷书架（卷一长城之外 · 卷二大唐盛世 · 卷三大明风华）
+// - 双全景交互图谱（中国历代朝代与帝王图谱 · 周边少数民族血缘图谱）
+// - 空间 × 时间连续联动 Three.js 3D 沙盘、政权兴衰并行甘特图、3D 文物展台、野史开关
+
+(function () {
+  const chinaVolumes = window.BOOK_VOLUMES || [];
+  const worldVolumes = window.WORLD_VOLUMES || [];
+  const chinaStData = window.SPACETIME_DATA;
+  const worldStData = window.WORLD_SPACETIME_DATA || window.SPACETIME_DATA;
+  const artworks = window.CHAPTER_ARTWORKS;
+
+  let currentScope = "china"; // "china" | "world"
+  let volumes = chinaVolumes;
+  let stData = chinaStData;
+
+  let currentVolumeIdx = 0;
+  let currentChapterIdx = 0;
+  let currentYear = -209;
+  const savedScopeYears = { china: -209, world: -331 };
+  let isPlaying = false;
+  let playSpeed = 1;
+  let lastFrameTs = null;
+  let activeView = "welcome"; // "welcome" | "reader" | "dynasty" | "lineage"
+
+  let atlas3D = null;
+  let artifact3D = null;
+  let lineageView = null;
+  let dynastyView = null;
+  let factionBarEls = [];
+
+  const els = {
+    scopeSwitcher: document.getElementById("scope-switcher"),
+    welcomeContainer: document.getElementById("welcome-container"),
+    welcomeScrollImg: document.getElementById("welcome-scroll-img"),
+    welcomeSealMark: document.getElementById("welcome-seal-mark"),
+    welcomeTag: document.getElementById("welcome-tag"),
+    welcomeTitle: document.getElementById("welcome-title"),
+    welcomeSubtitle: document.getElementById("welcome-subtitle"),
+    welcomeEpigraph: document.getElementById("welcome-epigraph"),
+    welcomeScopeHint: document.getElementById("welcome-scope-hint"),
+    brandHomeTrigger: document.getElementById("brand-home-trigger"),
+    coverStatsSummary: document.getElementById("cover-stats-summary"),
+    headerVolumeSubtitle: document.getElementById("header-volume-subtitle"),
+
+    dynastyPillLabel: document.getElementById("dynasty-pill-label"),
+    dynastyMainTitle: document.getElementById("dynasty-main-title"),
+    dynastyMainSub: document.getElementById("dynasty-main-sub"),
+
+    sidebarSearchInput: document.getElementById("sidebar-search-input"),
+    sidebarCatPills: document.getElementById("sidebar-cat-pills"),
+
+    stageDrawerTitle: document.getElementById("stage-drawer-title"),
+    mapSearchInput: document.getElementById("map-search-input"),
+    mapSearchResults: document.getElementById("map-search-results"),
+    stGanttTitle: document.getElementById("st-gantt-title"),
+
+    toggleMapDrawerBtn: document.getElementById("toggle-map-drawer-btn"),
+    closeMapDrawerBtn: document.getElementById("close-map-drawer-btn"),
+    floatingMapFab: document.getElementById("floating-map-fab"),
+    mapDrawerBackdrop: document.getElementById("map-drawer-backdrop"),
+
+    closeDynastyBtn: document.getElementById("close-dynasty-btn"),
+    closeLineageBtn: document.getElementById("close-lineage-btn"),
+
+    toggleFolkloreBtn: document.getElementById("toggle-folklore-btn"),
+
+    tocList: document.getElementById("toc-list"),
+    readerScroll: document.getElementById("book-reader"),
+    chapterContainer: document.getElementById("chapter-container"),
+
+    dynastyContainer: document.getElementById("dynasty-container"),
+    dynastyFlowHost: document.getElementById("dynasty-flow-host"),
+    dynastyFilterHost: document.getElementById("dynasty-filter-host"),
+    dynastySearchInput: document.getElementById("dynasty-search-input"),
+    dynastyGridHost: document.getElementById("dynasty-grid-host"),
+    dynastyDetailHost: document.getElementById("dynasty-detail-host"),
+
+    lineageContainer: document.getElementById("lineage-container"),
+    lineageSvgHost: document.getElementById("lineage-svg-host"),
+    lineageDetailCard: document.getElementById("lineage-detail-card"),
+    lineageFilterGroup: document.getElementById("lineage-filter-group"),
+    lineageMythsGrid: document.getElementById("lineage-myths-grid"),
+
+    atlasHost: document.getElementById("atlas-canvas-host"),
+    atlasOverlay: document.getElementById("atlas-label-overlay"),
+    atlasLegend: document.getElementById("atlas-legend"),
+    atlasSubtitle: document.getElementById("atlas-chapter-subtitle"),
+    resetViewBtn: document.getElementById("atlas-reset-btn"),
+    orbitToggleBtn: document.getElementById("atlas-orbit-btn"),
+    basemapSwitcher: document.getElementById("basemap-switcher"),
+    artLightbox: document.getElementById("art-lightbox"),
+    artLightboxImg: document.getElementById("art-lightbox-img"),
+    artLightboxCaption: document.getElementById("art-lightbox-caption"),
+    artLightboxClose: document.getElementById("art-lightbox-close"),
+    artifactHost: document.getElementById("artifact-canvas-host"),
+    artifactTitle: document.getElementById("artifact-title"),
+    artifactDesc: document.getElementById("artifact-desc"),
+    progressText: document.getElementById("reading-progress-text"),
+
+    stYearReadout: document.getElementById("st-year-readout"),
+    stDynastyPill: document.getElementById("st-dynasty-pill"),
+    stClimatePill: document.getElementById("st-climate-pill"),
+    stMomentNote: document.getElementById("st-moment-note"),
+    stPlayBtn: document.getElementById("st-play-btn"),
+    stSpeedBtn: document.getElementById("st-speed-btn"),
+    stSlider: document.getElementById("st-year-slider"),
+    stSliderYear: document.getElementById("st-slider-year"),
+    stGanttViewport: document.getElementById("st-gantt-viewport"),
+    stGanttCanvas: document.getElementById("st-gantt-canvas"),
+    stPlayhead: document.getElementById("st-playhead"),
+    stZoomInBtn: document.getElementById("st-zoom-in-btn"),
+    stZoomOutBtn: document.getElementById("st-zoom-out-btn"),
+    stZoomResetBtn: document.getElementById("st-zoom-reset-btn"),
+    stZoomReadout: document.getElementById("st-zoom-readout"),
+    stActiveFactions: document.getElementById("st-active-factions")
+  };
+
+  function getCurrentVolume() {
+    return volumes[currentVolumeIdx] || volumes[0];
+  }
+
+  function formatYearFull(y) {
+    const rounded = Math.round(y);
+    return rounded < 0 ? `公元前 ${Math.abs(rounded)} 年` : `公元 ${rounded} 年`;
+  }
+
+  function formatYearShort(y) {
+    const rounded = Math.round(y);
+    return rounded < 0 ? `前${Math.abs(rounded)}年` : `${rounded}年`;
+  }
+
+  function hexToCss(hexNum) {
+    return "#" + hexNum.toString(16).padStart(6, "0");
+  }
+
+  function yearToPercent(y) {
+    const span = stData.maxYear - stData.minYear;
+    return Math.max(0, Math.min(100, ((y - stData.minYear) / span) * 100));
+  }
+
+  function percentToYear(pct) {
+    const span = stData.maxYear - stData.minYear;
+    return Math.round(stData.minYear + Math.max(0, Math.min(1, pct)) * span);
+  }
+
+  function hideCover() {
+    // 封面已直接融入工作区卷首画卷，无需遮罩弹窗
+  }
+
+  function openLightbox(src, title, caption) {
+    if (!els.artLightbox || !els.artLightboxImg) return;
+    els.artLightboxImg.src = src;
+    els.artLightboxImg.alt = title || "";
+    if (els.artLightboxCaption) {
+      els.artLightboxCaption.textContent = caption || title || "";
+    }
+    els.artLightbox.classList.remove("hidden");
+  }
+
+  function closeLightbox() {
+    if (!els.artLightbox) return;
+    els.artLightbox.classList.add("hidden");
+  }
+
+  let isMapDrawerOpen = false;
+  let sidebarActiveCategory = "all";
+  let sidebarSearchQuery = "";
+  const expandedVolumeIds = new Set();
+
+  // 中国史 / 世界史独立图谱与分类配置
+  function getAtlasVolumesForScope() {
+    if (currentScope === "world") {
+      return [
+        {
+          id: "world_welcome",
+          viewMode: "welcome",
+          category: "atlas",
+          badge: "卷首",
+          shortTitle: "世界史长卷",
+          subtitle: "五千年全球文明总览画卷"
+        },
+        {
+          id: "atlas_world_empire",
+          viewMode: "dynasty",
+          category: "atlas",
+          badge: "总谱",
+          shortTitle: "世界文明与帝国图谱",
+          subtitle: "古埃及至现代 · 12大文明崛起与演进"
+        }
+      ];
+    }
+    return [
+      {
+        id: "china_welcome",
+        viewMode: "welcome",
+        category: "atlas",
+        badge: "卷首",
+        shortTitle: "中国史长卷",
+        subtitle: "四千年中华风云总览画卷"
+      },
+      {
+        id: "atlas_dynasty",
+        viewMode: "dynasty",
+        category: "atlas",
+        badge: "总谱",
+        shortTitle: "朝代帝王图谱",
+        subtitle: "夏商周至清 · 17朝夺权与帝王世系"
+      },
+      {
+        id: "atlas_lineage",
+        viewMode: "lineage",
+        category: "atlas",
+        badge: "血缘",
+        shortTitle: "民族血缘图谱",
+        subtitle: "四大族源主干 · 乌桓鲜卑匈奴溯源"
+      }
+    ];
+  }
+
+  function getSidebarCategoriesForScope() {
+    if (currentScope === "world") {
+      return [
+        { id: "all", label: "全部" },
+        { id: "ancient", label: "上古" },
+        { id: "early_mod", label: "近代" },
+        { id: "culture", label: "文化" },
+        { id: "country", label: "大国" }
+      ];
+    }
+    return [
+      { id: "all", label: "全部" },
+      { id: "atlas", label: "图谱" },
+      { id: "dynasty", label: "朝代" },
+      { id: "theme", label: "专题" },
+      { id: "modern", label: "近现代" }
+    ];
+  }
+
+  function renderSidebarCatPills() {
+    if (!els.sidebarCatPills) return;
+    const cats = getSidebarCategoriesForScope();
+    els.sidebarCatPills.innerHTML = cats
+      .map(
+        (c) =>
+          `<button type="button" class="sidebar-cat-pill ${c.id === sidebarActiveCategory ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
+      )
+      .join("");
+    els.sidebarCatPills.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setSidebarFilter(btn.dataset.cat);
+      });
+    });
+  }
+
+  function updateWelcomeMetadata() {
+    const atlasList = getAtlasVolumesForScope().filter((a) => a.viewMode !== "welcome");
+    const totalVols = volumes.length + atlasList.length;
+    const totalChapters = volumes.reduce((acc, v) => acc + (v.chapters || []).length, 0);
+
+    if (currentScope === "world") {
+      if (els.welcomeScrollImg) els.welcomeScrollImg.src = "assets/images/world_cover.jpg";
+      if (els.welcomeSealMark) els.welcomeSealMark.innerHTML = "世界<br />史卷";
+      if (els.welcomeTag) els.welcomeTag.textContent = "世界历史图文交互长卷 · 五千年全球文明典藏";
+      if (els.welcomeTitle) els.welcomeTitle.textContent = "世界史长卷";
+      if (els.welcomeSubtitle) {
+        els.welcomeSubtitle.textContent = "从大河文明古国、希腊罗马、文艺复兴与文化艺术，到英美法德日印波朝土大国兴衰";
+      }
+      if (els.welcomeEpigraph) {
+        els.welcomeEpigraph.innerHTML =
+          "“文明因交流而多彩，因互鉴而丰富。”<br />左侧索引直达全球各卷，右侧独立世界时空地图与时间轴同步推演。";
+      }
+      if (els.coverStatsSummary) {
+        els.coverStatsSummary.textContent = `🌍 已收录世界史 ${totalVols} 卷（含世界帝国图谱、文化艺术与九大国通史）· ${totalChapters} 篇`;
+      }
+      if (els.stageDrawerTitle) els.stageDrawerTitle.textContent = "🌍 世界史 · 独立全球中文时空地图";
+      if (els.stGanttTitle) {
+        els.stGanttTitle.textContent =
+          (stData && stData.ganttTitle) || "📊 世界文明时空对照（滚轮可缩放 · 上：世界时代 · 下：文明帝国）";
+      }
+      if (els.dynastyPillLabel) els.dynastyPillLabel.textContent = "世界总谱";
+      if (els.dynastyMainTitle) els.dynastyMainTitle.textContent = "世界主要文明与帝国演进全景图谱";
+      if (els.dynastyMainSub) {
+        els.dynastyMainSub.textContent =
+          "涵盖古埃及、两河、波斯、古希腊、罗马、拜占庭、阿拉伯、奥斯曼、大航海至现当代世界格局，点击任意文明查看崛起历程并直达专卷。";
+      }
+    } else {
+      if (els.welcomeScrollImg) els.welcomeScrollImg.src = "assets/images/cover.jpg";
+      if (els.welcomeSealMark) els.welcomeSealMark.innerHTML = "史海<br />浮沉";
+      if (els.welcomeTag) els.welcomeTag.textContent = "中国历史图文交互长卷 · 四千年时空典藏";
+      if (els.welcomeTitle) els.welcomeTitle.textContent = "史海浮沉录";
+      if (els.welcomeSubtitle) {
+        els.welcomeSubtitle.textContent = "以山河为卷，以岁月为轴——从夏商周、春秋战国至明清及近现代全史漫游";
+      }
+      if (els.welcomeEpigraph) {
+        els.welcomeEpigraph.innerHTML =
+          "“以史为镜，可以知兴替。”<br />从左侧索引择卷即入，正史为骨、野史考辨为翼，随时可呼出独立中文地理时空地图。";
+      }
+      if (els.coverStatsSummary) {
+        els.coverStatsSummary.textContent = `🏯 已收录中国史 ${totalVols} 卷（含双全景图谱、全朝代与百家/诗词/战役专题）· ${totalChapters} 篇`;
+      }
+      if (els.stageDrawerTitle) els.stageDrawerTitle.textContent = "🗺 中国史 · 独立真实中文时空地图";
+      if (els.stGanttTitle) {
+        els.stGanttTitle.textContent = "📊 中国时空对照（滚轮可缩放 · 上：中原朝代 · 下：周边兴衰）";
+      }
+      if (els.dynastyPillLabel) els.dynastyPillLabel.textContent = "历代总谱";
+      if (els.dynastyMainTitle) els.dynastyMainTitle.textContent = "中国历代王朝与帝王全景图谱";
+      if (els.dynastyMainSub) {
+        els.dynastyMainSub.textContent =
+          "涵盖夏商周、秦汉、三国两晋、南朝与北朝并立、隋唐五代、两宋辽夏金元至明清四千年国号、都城、皇室姓氏、如何获得政权与帝王世系。";
+      }
+    }
+  }
+
+  function rebuildMapSearchIndex() {
+    const entries = [];
+    const seen = new Set();
+    const pushItem = (name, lonLat, year, sub, volIdx, chIdx) => {
+      if (!name || !lonLat || lonLat.length < 2) return;
+      const key = `${name}|${lonLat[0].toFixed(1)}|${lonLat[1].toFixed(1)}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      entries.push({ name, lonLat, year, sub, volIdx, chIdx });
+    };
+
+    // 1. 当前范围所有历史疆域
+    (stData.territorySnapshots || []).forEach((t) => {
+      if (t.labelPos) {
+        pushItem(
+          t.name,
+          t.labelPos,
+          Math.round((t.startYear + t.endYear) / 2),
+          `历史疆域 · ${formatYearShort(t.startYear)}—${formatYearShort(t.endYear)}`,
+          -1,
+          -1
+        );
+      }
+    });
+
+    // 2. 当前范围所有时空锚点
+    (stData.moments || []).forEach((m) => {
+      if (m.lonLat) {
+        pushItem(m.title, m.lonLat, m.year, `重大事件 · ${formatYearShort(m.year)}`, -1, -1);
+      }
+    });
+
+    // 3. 当前范围所有章节地图地标
+    volumes.forEach((v, vi) => {
+      (v.chapters || []).forEach((ch, ci) => {
+        ((ch.mapConfig && ch.mapConfig.markers) || []).forEach((mk) => {
+          if (mk.lonLat) {
+            pushItem(mk.name, mk.lonLat, ch.eraStart, `${v.shortTitle} · ${ch.title}`, vi, ci);
+          }
+        });
+      });
+    });
+
+    return entries;
+  }
+
+  let mapSearchCatalog = [];
+
+  function initMapSearch() {
+    mapSearchCatalog = rebuildMapSearchIndex();
+    if (!els.mapSearchInput || !els.mapSearchResults) return;
+
+    const renderMatches = (query) => {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) {
+        els.mapSearchResults.classList.add("hidden");
+        els.mapSearchResults.innerHTML = "";
+        return;
+      }
+      const hits = mapSearchCatalog
+        .filter((it) => it.name.toLowerCase().includes(q) || (it.sub || "").toLowerCase().includes(q))
+        .slice(0, 8);
+
+      if (hits.length === 0) {
+        els.mapSearchResults.innerHTML = '<div class="map-search-empty">当前地图未找到匹配历史地名，可切换中国史/世界史再试</div>';
+        els.mapSearchResults.classList.remove("hidden");
+        return;
+      }
+
+      els.mapSearchResults.innerHTML = hits
+        .map(
+          (it, idx) => `
+        <button type="button" class="map-search-item" data-hit-idx="${idx}">
+          <strong>📍 ${it.name}</strong>
+          <span>${it.sub || ""}</span>
+        </button>`
+        )
+        .join("");
+      els.mapSearchResults.classList.remove("hidden");
+
+      const jumpToHit = (hit) => {
+        pausePlayback();
+        els.mapSearchResults.classList.add("hidden");
+        els.mapSearchInput.value = hit.name.split("（")[0];
+        if (typeof hit.year === "number" && Number.isFinite(hit.year)) {
+          setSpaceTimeYear(hit.year);
+        }
+        if (atlas3D) {
+          atlas3D.focusLonLat(hit.lonLat[0], hit.lonLat[1], 8.2);
+        }
+      };
+
+      els.mapSearchResults.querySelectorAll(".map-search-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          jumpToHit(hits[Number(btn.dataset.hitIdx)]);
+        });
+      });
+      els.mapSearchInput._topHit = hits[0];
+      els.mapSearchInput._jumpHit = jumpToHit;
+    };
+
+    els.mapSearchInput.addEventListener("input", () => renderMatches(els.mapSearchInput.value));
+    els.mapSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && els.mapSearchInput._topHit && els.mapSearchInput._jumpHit) {
+        e.preventDefault();
+        els.mapSearchInput._jumpHit(els.mapSearchInput._topHit);
+      } else if (e.key === "Escape") {
+        els.mapSearchResults.classList.add("hidden");
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (
+        els.mapSearchResults &&
+        !els.mapSearchResults.contains(e.target) &&
+        e.target !== els.mapSearchInput
+      ) {
+        els.mapSearchResults.classList.add("hidden");
+      }
+    });
+  }
+
+  function switchScope(scope) {
+    const next = scope === "world" ? "world" : "china";
+    if (next === currentScope) return;
+    pausePlayback();
+    savedScopeYears[currentScope] = currentYear;
+
+    currentScope = next;
+    volumes = currentScope === "world" ? worldVolumes : chinaVolumes;
+    stData = currentScope === "world" ? worldStData : chinaStData;
+    currentVolumeIdx = 0;
+    currentChapterIdx = 0;
+    sidebarActiveCategory = "all";
+    sidebarSearchQuery = "";
+    if (els.sidebarSearchInput) els.sidebarSearchInput.value = "";
+    if (els.mapSearchInput) els.mapSearchInput.value = "";
+    if (els.mapSearchResults) els.mapSearchResults.classList.add("hidden");
+
+    if (els.scopeSwitcher) {
+      els.scopeSwitcher.querySelectorAll(".scope-tab-btn").forEach((b) => {
+        const active = b.dataset.scope === currentScope;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
+    // 同步时间轴滑块范围、重建独立甘特时间轴与独立地图视野
+    if (els.stSlider) {
+      els.stSlider.min = String(stData.minYear);
+      els.stSlider.max = String(stData.maxYear);
+    }
+    ganttZoom = 1;
+    rebuildSpaceTimeGantt();
+    if (atlas3D && typeof atlas3D.setScope === "function") {
+      atlas3D.setScope(currentScope, stData);
+    }
+    if (dynastyView && typeof dynastyView.setData === "function") {
+      dynastyView.setData(
+        currentScope === "world" ? window.WORLD_ATLAS_DATA : window.DYNASTY_ATLAS_DATA,
+        currentScope === "world" ? "w_rome" : "tang"
+      );
+    }
+
+    mapSearchCatalog = rebuildMapSearchIndex();
+    renderSidebarCatPills();
+    updateWelcomeMetadata();
+    setSpaceTimeYear(savedScopeYears[currentScope] ?? stData.defaultYear ?? stData.minYear);
+    switchView("welcome");
+  }
+
+  function initScopeSwitcher() {
+    if (!els.scopeSwitcher) return;
+    els.scopeSwitcher.querySelectorAll(".scope-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchScope(btn.dataset.scope);
+      });
+    });
+  }
+
+  function openMapDrawer() {
+    isMapDrawerOpen = true;
+    document.body.classList.remove("map-drawer-closed");
+    document.body.classList.add("map-drawer-open");
+    if (els.toggleMapDrawerBtn) {
+      els.toggleMapDrawerBtn.classList.add("active");
+      els.toggleMapDrawerBtn.textContent = "🗺 隐藏地图";
+    }
+    setTimeout(() => {
+      if (atlas3D) atlas3D.resize();
+      if (artifact3D) artifact3D.resize();
+    }, 180);
+  }
+
+  function closeMapDrawer() {
+    isMapDrawerOpen = false;
+    document.body.classList.remove("map-drawer-open");
+    document.body.classList.add("map-drawer-closed");
+    if (els.toggleMapDrawerBtn) {
+      els.toggleMapDrawerBtn.classList.remove("active");
+      els.toggleMapDrawerBtn.textContent = "🗺 显示地图";
+    }
+  }
+
+  function toggleMapDrawer() {
+    if (isMapDrawerOpen) closeMapDrawer();
+    else openMapDrawer();
+  }
+
+  function initMapDrawerControls() {
+    // 初入卷首画卷默认收起地图（左边索引 + 右边大气长卷主图），点选任意卷或按 M / 点按钮即可随时展开/隐藏最右侧时空地图
+    closeMapDrawer();
+    if (els.toggleMapDrawerBtn) els.toggleMapDrawerBtn.addEventListener("click", toggleMapDrawer);
+    if (els.closeMapDrawerBtn) els.closeMapDrawerBtn.addEventListener("click", closeMapDrawer);
+    if (els.floatingMapFab) els.floatingMapFab.addEventListener("click", openMapDrawer);
+    if (els.mapDrawerBackdrop) els.mapDrawerBackdrop.addEventListener("click", closeMapDrawer);
+  }
+
+  function setSidebarFilter(cat, query, focusSearch) {
+    if (cat) {
+      sidebarActiveCategory = cat;
+      if (els.sidebarCatPills) {
+        els.sidebarCatPills.querySelectorAll("[data-cat]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.cat === sidebarActiveCategory);
+        });
+      }
+    }
+    if (typeof query === "string") {
+      sidebarSearchQuery = query.trim();
+      if (els.sidebarSearchInput) els.sidebarSearchInput.value = sidebarSearchQuery;
+    }
+    renderTOC();
+    if (focusSearch && els.sidebarSearchInput) {
+      setTimeout(() => els.sidebarSearchInput.focus(), 60);
+    }
+  }
+
+  function initSidebarIndex() {
+    renderSidebarCatPills();
+    updateWelcomeMetadata();
+
+    if (els.sidebarSearchInput) {
+      els.sidebarSearchInput.addEventListener("input", () => {
+        sidebarSearchQuery = els.sidebarSearchInput.value;
+        renderTOC();
+      });
+    }
+  }
+
+  function initCover() {
+    if (els.artLightboxClose) {
+      els.artLightboxClose.addEventListener("click", closeLightbox);
+    }
+    if (els.artLightbox) {
+      els.artLightbox.addEventListener("click", (e) => {
+        if (e.target === els.artLightbox || e.target.classList.contains("art-lightbox-backdrop")) {
+          closeLightbox();
+        }
+      });
+    }
+    if (els.brandHomeTrigger) {
+      els.brandHomeTrigger.addEventListener("click", () => switchView("welcome"));
+    }
+  }
+
+  function openVolumeById(volId, chapterIdx = 0) {
+    const vIdx = volumes.findIndex((v) => v.id === volId);
+    if (vIdx >= 0) {
+      selectVolume(vIdx, chapterIdx);
+    }
+  }
+
+  function selectVolume(vIdx, chapterIdx = 0, opts = {}) {
+    currentVolumeIdx = Math.max(0, Math.min(volumes.length - 1, vIdx));
+    const vol = getCurrentVolume();
+    expandedVolumeIds.add(vol.id);
+
+    if (els.headerVolumeSubtitle) {
+      els.headerVolumeSubtitle.textContent = `${vol.volumeNumber} · ${vol.volumeTitle}`;
+    }
+
+    activeView = "reader";
+    if (els.readerScroll) els.readerScroll.classList.remove("is-welcome-mode");
+    if (els.welcomeContainer) els.welcomeContainer.classList.add("hidden");
+    els.chapterContainer.classList.remove("hidden");
+    els.dynastyContainer.classList.add("hidden");
+    els.lineageContainer.classList.add("hidden");
+
+    renderChapter(chapterIdx, opts);
+    renderTOC();
+  }
+
+  // 左侧唯一统一导航索引（中国史与世界史各自独立分组与卷目）
+  function renderTOC() {
+    if (!els.tocList) return;
+    els.tocList.innerHTML = "";
+    const q = (sidebarSearchQuery || "").trim().toLowerCase();
+
+    const groups =
+      currentScope === "world"
+        ? [
+            { id: "atlas", label: "卷首与世界图谱" },
+            { id: "ancient", label: "文明古国与古典世界" },
+            { id: "medieval", label: "中世纪欧亚交锋" },
+            { id: "early_mod", label: "文艺复兴、大航海与近代" },
+            { id: "modern", label: "现当代世界" },
+            { id: "culture", label: "宗教、哲艺与货币专题" },
+            { id: "theme", label: "军事专题" },
+            { id: "country", label: "世界主要大国史" }
+          ]
+        : [
+            { id: "atlas", label: "卷首与全景图谱" },
+            { id: "dynasty", label: "历代王朝卷（按时间顺序）" },
+            { id: "theme", label: "文明专题卷" },
+            { id: "modern", label: "近现代史卷" }
+          ];
+
+    let totalMatches = 0;
+
+    groups.forEach((grp) => {
+      const catMatches =
+        sidebarActiveCategory === "all" ||
+        sidebarActiveCategory === grp.id ||
+        (currentScope === "world" &&
+          sidebarActiveCategory === "ancient" &&
+          (grp.id === "ancient" || grp.id === "medieval")) ||
+        (currentScope === "world" &&
+          sidebarActiveCategory === "early_mod" &&
+          (grp.id === "early_mod" || grp.id === "modern")) ||
+        (currentScope === "world" &&
+          sidebarActiveCategory === "culture" &&
+          (grp.id === "culture" || grp.id === "theme"));
+      if (!catMatches) return;
+
+      const frag = document.createDocumentFragment();
+      let grpCount = 0;
+
+      if (grp.id === "atlas") {
+        getAtlasVolumesForScope().forEach((av) => {
+          const blob = `${av.badge} ${av.shortTitle} ${av.subtitle} 帝王 世系 政权 血缘 乌桓 鲜卑 匈奴 南朝 北朝 埃及 罗马`.toLowerCase();
+          if (q && !blob.includes(q)) return;
+          grpCount++;
+          totalMatches++;
+
+          const isActive = activeView === av.viewMode;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `toc-vol-header toc-atlas-vol ${isActive ? "active" : ""}`;
+          btn.dataset.atlasMode = av.viewMode;
+          btn.innerHTML = `
+            <span class="toc-vol-badge is-atlas">${av.badge}</span>
+            <span class="toc-vol-name-wrap">
+              <span class="toc-vol-name">${av.shortTitle}</span>
+              <span class="toc-vol-sub">${av.subtitle}</span>
+            </span>
+          `;
+          btn.addEventListener("click", () => {
+            switchView(av.viewMode);
+          });
+          frag.appendChild(btn);
+        });
+      } else {
+        volumes.forEach((vol, vIdx) => {
+          if (vol.category !== grp.id) return;
+          const volBlob = `${vol.volumeNumber} ${vol.shortTitle} ${vol.volumeTitle} ${vol.eraSpan || ""}`.toLowerCase();
+          const matchedChs = [];
+          (vol.chapters || []).forEach((ch, cIdx) => {
+            const secText = (ch.sections || []).map((s) => s.heading).join(" ");
+            const factText = (ch.keyFacts || []).map((f) => `${f.label} ${f.value}`).join(" ");
+            const chBlob = `${ch.number} ${ch.title} ${ch.subtitle || ""} ${ch.era || ""} ${ch.regionLabel || ""} ${secText} ${factText}`.toLowerCase();
+            if (!q || chBlob.includes(q)) {
+              matchedChs.push({ ch, cIdx });
+            }
+          });
+
+          if (q && !volBlob.includes(q) && matchedChs.length === 0) return;
+
+          grpCount++;
+          totalMatches++;
+
+          const isCurrentVol = activeView === "reader" && vIdx === currentVolumeIdx;
+          const isExpanded = q ? true : expandedVolumeIds.has(vol.id);
+          const chaptersToList = matchedChs.length > 0 ? matchedChs : (vol.chapters || []).map((ch, cIdx) => ({ ch, cIdx }));
+
+          const wrap = document.createElement("div");
+          wrap.className = `toc-vol-group ${isCurrentVol ? "is-current" : ""} ${isExpanded ? "is-expanded" : ""}`;
+          wrap.dataset.volId = vol.id;
+
+          const headerBtn = document.createElement("button");
+          headerBtn.type = "button";
+          headerBtn.className = `toc-vol-header ${isCurrentVol ? "active" : ""}`;
+          headerBtn.dataset.volIndex = vIdx;
+          headerBtn.innerHTML = `
+            <span class="toc-vol-badge" style="background:${vol.accentColor || "#a82820"};">${vol.volumeNumber}</span>
+            <span class="toc-vol-name-wrap">
+              <span class="toc-vol-name">${vol.shortTitle}</span>
+              <span class="toc-vol-sub">${(vol.chapters || []).length}篇 · ${vol.eraSpan ? vol.eraSpan.split("（")[0] : ""}</span>
+            </span>
+            <span class="toc-vol-caret">${isExpanded ? "▾" : "▸"}</span>
+          `;
+          headerBtn.addEventListener("click", () => {
+            if (isCurrentVol) {
+              if (expandedVolumeIds.has(vol.id)) expandedVolumeIds.delete(vol.id);
+              else expandedVolumeIds.add(vol.id);
+              renderTOC();
+            } else {
+              expandedVolumeIds.add(vol.id);
+              selectVolume(vIdx, 0);
+            }
+          });
+          wrap.appendChild(headerBtn);
+
+          if (isExpanded) {
+            const chList = document.createElement("div");
+            chList.className = "toc-vol-chapters";
+            chaptersToList.forEach(({ ch, cIdx }) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = `toc-item ${isCurrentVol && cIdx === currentChapterIdx ? "active" : ""}`;
+              btn.dataset.volIndex = vIdx;
+              btn.dataset.index = cIdx;
+              const folkloreCount = (ch.folklore || []).length;
+              btn.innerHTML = `
+                <div class="toc-item-num">
+                  <span>${ch.number}</span>
+                  <span>野史 ×${folkloreCount}</span>
+                </div>
+                <div class="toc-item-title">${ch.title}</div>
+              `;
+              btn.addEventListener("click", () => {
+                if (activeView !== "reader" || vIdx !== currentVolumeIdx) {
+                  selectVolume(vIdx, cIdx);
+                } else {
+                  renderChapter(cIdx);
+                  renderTOC();
+                }
+              });
+              chList.appendChild(btn);
+            });
+            wrap.appendChild(chList);
+          }
+
+          frag.appendChild(wrap);
+        });
+      }
+
+      if (grpCount > 0) {
+        const heading = document.createElement("div");
+        heading.className = "toc-group-label";
+        heading.innerHTML = `<span>${grp.label}</span><span>${grpCount} 卷</span>`;
+        els.tocList.appendChild(heading);
+        els.tocList.appendChild(frag);
+      }
+    });
+
+    if (totalMatches === 0) {
+      els.tocList.innerHTML =
+        '<div class="toc-empty-hint">未匹配到书卷或章节，可试搜“燕云十六州”“曹操”“科举”“官制”“北朝”“文物”。</div>';
+    }
+  }
+
+  // 视图切换：满屏卷首画卷 / 正文阅读 / 朝代或世界帝国图谱 / 民族血缘图谱
+  function switchView(mode, focusArg) {
+    activeView = mode;
+    if (els.readerScroll) {
+      els.readerScroll.classList.toggle("is-welcome-mode", mode === "welcome");
+    }
+    if (mode === "welcome") {
+      if (els.headerVolumeSubtitle) {
+        els.headerVolumeSubtitle.textContent =
+          currentScope === "world"
+            ? "世界历史图文交互长卷 · 五千年全球文明典藏"
+            : "中国历史图文交互长卷 · 四千年时空典藏";
+      }
+      if (els.progressText) els.progressText.textContent = "择左栏任意一卷即可展读";
+    } else if (mode === "reader") {
+      setTimeout(() => {
+        if (atlas3D) atlas3D.resize();
+        if (artifact3D) artifact3D.resize();
+      }, 80);
+    } else if (mode === "dynasty") {
+      if (els.headerVolumeSubtitle) {
+        els.headerVolumeSubtitle.textContent =
+          currentScope === "world"
+            ? "世界总谱 · 世界主要文明与帝国演进全景图谱"
+            : "历代总谱 · 中国历代王朝与帝王全景图谱";
+      }
+      if (els.progressText) {
+        els.progressText.textContent =
+          currentScope === "world" ? "当前阅读：世界帝国图谱卷" : "当前阅读：朝代帝王图谱卷";
+      }
+    } else if (mode === "lineage") {
+      if (els.headerVolumeSubtitle) {
+        els.headerVolumeSubtitle.textContent = "血缘 · 中国周边少数民族血缘与族源关系图谱";
+      }
+      if (els.progressText) els.progressText.textContent = "当前阅读：民族血缘图谱卷";
+    }
+
+    if (els.welcomeContainer) els.welcomeContainer.classList.toggle("hidden", mode !== "welcome");
+    els.chapterContainer.classList.toggle("hidden", mode !== "reader");
+    els.dynastyContainer.classList.toggle("hidden", mode !== "dynasty");
+    els.lineageContainer.classList.toggle("hidden", mode !== "lineage");
+
+    els.readerScroll.scrollTop = 0;
+
+    if (mode === "lineage" && lineageView && focusArg) {
+      lineageView.selectNode(focusArg);
+    }
+    if (mode === "dynasty" && dynastyView && focusArg) {
+      dynastyView.selectDynasty(focusArg);
+    }
+    renderTOC();
+  }
+
+  function toggleWideMode() {
+    const wide = document.body.classList.toggle("lineage-wide");
+    const label = wide ? "◫ 恢复分屏" : "⛶ 宽屏展开";
+    if (els.wideLineageBtn) els.wideLineageBtn.textContent = label;
+    if (els.wideDynastyBtn) els.wideDynastyBtn.textContent = label;
+    if (!wide) {
+      setTimeout(() => {
+        if (atlas3D) atlas3D.resize();
+        if (artifact3D) artifact3D.resize();
+      }, 80);
+    }
+  }
+
+  function initDynastyModule() {
+    if (!window.DynastyAtlasView || !window.DYNASTY_ATLAS_DATA) return;
+    dynastyView = new window.DynastyAtlasView({
+      flowHost: els.dynastyFlowHost,
+      gridHost: els.dynastyGridHost,
+      detailHost: els.dynastyDetailHost,
+      filterHost: els.dynastyFilterHost,
+      searchInput: els.dynastySearchInput,
+      onSyncAtlas: (dyn, opts = {}) => {
+        pausePlayback();
+        if (opts.openDrawer) openMapDrawer();
+        const clampedYear = Math.max(stData.minYear, Math.min(stData.maxYear, dyn.atlasYear || 742));
+        setSpaceTimeYear(clampedYear);
+        if (atlas3D) {
+          if (dyn.atlasLonLat) {
+            atlas3D.focusLonLat(dyn.atlasLonLat[0], dyn.atlasLonLat[1], 9.8);
+          } else if (dyn.atlasPos) {
+            atlas3D.focusLocation(dyn.atlasPos[0], dyn.atlasPos[1]);
+          }
+        }
+      },
+      onOpenVolume: (volId) => {
+        openVolumeById(volId, 0);
+      }
+    });
+
+    if (els.toggleDynastyBtn) {
+      els.toggleDynastyBtn.addEventListener("click", () => {
+        switchView(activeView === "dynasty" ? "reader" : "dynasty");
+      });
+    }
+    if (els.wideDynastyBtn) els.wideDynastyBtn.addEventListener("click", toggleWideMode);
+    if (els.closeDynastyBtn) els.closeDynastyBtn.addEventListener("click", () => switchView("reader"));
+  }
+
+  function initLineageModule() {
+    if (!window.LineageGraphView || !window.LINEAGE_DATA || !els.lineageSvgHost) return;
+
+    lineageView = new window.LineageGraphView(
+      els.lineageSvgHost,
+      els.lineageDetailCard,
+      (node) => {
+        // 节点属于卷一《长城之外》
+        const vol1 = volumes[0];
+        const chIdx = vol1.chapters.findIndex((c) => c.id === node.chapterId);
+        selectVolume(0, chIdx >= 0 ? chIdx : 0, { skipYearReset: true });
+        openMapDrawer();
+        if (typeof node.year === "number") {
+          setSpaceTimeYear(node.year, { autoFocusMoment: true });
+        }
+      }
+    );
+
+    if (els.lineageMythsGrid && window.LINEAGE_DATA.mythBusters) {
+      els.lineageMythsGrid.innerHTML = window.LINEAGE_DATA.mythBusters
+        .map(
+          (m) => `
+        <div class="myth-card">
+          <h5>${m.title}</h5>
+          <p>${m.text}</p>
+        </div>`
+        )
+        .join("");
+    }
+
+    if (els.lineageFilterGroup) {
+      els.lineageFilterGroup.querySelectorAll(".lineage-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          els.lineageFilterGroup.querySelectorAll(".lineage-filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (lineageView) lineageView.setBranchFilter(btn.dataset.branch);
+        });
+      });
+    }
+
+    if (els.toggleLineageBtn) {
+      els.toggleLineageBtn.addEventListener("click", () => {
+        switchView(activeView === "lineage" ? "reader" : "lineage");
+      });
+    }
+    if (els.wideLineageBtn) els.wideLineageBtn.addEventListener("click", toggleWideMode);
+    if (els.closeLineageBtn) els.closeLineageBtn.addEventListener("click", () => switchView("reader"));
+  }
+
+  let ganttZoom = 1;
+  let ganttTicksRow = null;
+  let ganttDynBars = [];
+
+  function renderGanttTicks() {
+    if (!ganttTicksRow) return;
+    ganttTicksRow.innerHTML = "";
+    // 随缩放倍数自动加密年份刻度，放大到 8×/16× 时连秦朝(15年)、隋朝(38年)、五代(53年)都清晰可读
+    let step = 800;
+    if (ganttZoom >= 12) step = 50;
+    else if (ganttZoom >= 6) step = 100;
+    else if (ganttZoom >= 3) step = 200;
+    else if (ganttZoom >= 1.8) step = 400;
+
+    const firstTick = Math.ceil(stData.minYear / step) * step;
+    for (let yr = firstTick; yr <= stData.maxYear; yr += step) {
+      const tick = document.createElement("span");
+      tick.className = "st-tick-label";
+      tick.style.left = `${yearToPercent(yr)}%`;
+      tick.textContent = yr === 0 ? "公元元年" : yr < 0 ? `前${Math.abs(yr)}` : `${yr}`;
+      ganttTicksRow.appendChild(tick);
+    }
+  }
+
+  function applyGanttZoom(newZoom) {
+    const vp = els.stGanttViewport;
+    const canvas = els.stGanttCanvas;
+    if (!vp || !canvas) return;
+
+    const clamped = Math.max(1, Math.min(18, Math.round(newZoom * 10) / 10));
+    const focusPct = yearToPercent(currentYear) / 100;
+
+    ganttZoom = clamped;
+    canvas.style.width = `${(ganttZoom * 100).toFixed(1)}%`;
+
+    if (els.stZoomReadout) {
+      els.stZoomReadout.textContent = `${Number.isInteger(ganttZoom) ? ganttZoom : ganttZoom.toFixed(1)}×`;
+    }
+
+    // 放大时短朝代最小宽度自动更真实，缩小到1×时保留最小可见宽度
+    ganttDynBars.forEach(({ el, d }) => {
+      const rawPct = yearToPercent(d.end) - yearToPercent(d.start);
+      el.style.width = `${Math.max(ganttZoom >= 4 ? 0.35 : 0.9, rawPct)}%`;
+    });
+
+    renderGanttTicks();
+
+    // 同步强制重排并精确以“当前选中时间”为中心滚动定位，绝不跳回最前面
+    const vpW = vp.clientWidth;
+    const totalW = Math.max(canvas.scrollWidth, vpW * ganttZoom);
+    if (totalW > vpW) {
+      const targetScroll = Math.max(0, Math.min(totalW - vpW, focusPct * totalW - vpW * 0.5));
+      vp.scrollLeft = targetScroll;
+      requestAnimationFrame(() => {
+        const latestW = canvas.scrollWidth;
+        const latestVp = vp.clientWidth;
+        if (latestW > latestVp) {
+          vp.scrollLeft = Math.max(0, Math.min(latestW - latestVp, focusPct * latestW - latestVp * 0.5));
+        }
+      });
+    } else {
+      vp.scrollLeft = 0;
+    }
+  }
+
+  function keepPlayheadInView() {
+    const vp = els.stGanttViewport;
+    const canvas = els.stGanttCanvas;
+    if (!vp || !canvas || ganttZoom <= 1.01) return;
+    const x = (yearToPercent(currentYear) / 100) * canvas.scrollWidth;
+    const pad = vp.clientWidth * 0.16;
+    if (x < vp.scrollLeft + pad || x > vp.scrollLeft + vp.clientWidth - pad) {
+      vp.scrollLeft = Math.max(0, Math.min(canvas.scrollWidth - vp.clientWidth, x - vp.clientWidth * 0.5));
+    }
+  }
+
+  let ganttEventsBound = false;
+
+  // 重建独立甘特时间轴内容（切换中国史/世界史时自动完全重构）
+  function rebuildSpaceTimeGantt() {
+    const canvas = els.stGanttCanvas;
+    if (!canvas || !stData) return;
+
+    // 保留 playhead，清空旧轨道与刻度
+    const ph = els.stPlayhead;
+    canvas.innerHTML = "";
+    canvas.style.width = "100%";
+    if (ph) canvas.appendChild(ph);
+    if (els.stZoomReadout) els.stZoomReadout.textContent = "1×";
+
+    const dynRow = document.createElement("div");
+    dynRow.className = "st-gantt-row-dynasty";
+    ganttDynBars = [];
+    const trackEnds = [-Infinity, -Infinity];
+    stData.centralDynasties.forEach((d) => {
+      const left = yearToPercent(d.start);
+      const right = yearToPercent(d.end);
+      let lane = 0;
+      let hasOverlap = false;
+      if (d.start < trackEnds[0]) {
+        lane = 1;
+        hasOverlap = true;
+      }
+      trackEnds[lane] = Math.max(trackEnds[lane], d.end);
+
+      const bar = document.createElement("div");
+      bar.className = `st-dynasty-bar ${hasOverlap ? "is-overlap-lane" : ""}`;
+      bar.style.left = `${left}%`;
+      bar.style.width = `${Math.max(0.9, right - left)}%`;
+      bar.style.top = lane === 0 ? "2px" : "15px";
+      bar.style.height = "12px";
+      bar.style.lineHeight = "12px";
+      bar.style.background = d.color;
+      bar.title = `${d.name}（${formatYearShort(d.start)} — ${formatYearShort(d.end)}）${hasOverlap ? " · 与同期时间轴重叠" : ""} · 点击定位`;
+      bar.textContent = d.name;
+      bar.addEventListener("click", (e) => {
+        e.stopPropagation();
+        pausePlayback();
+        setSpaceTimeYear(Math.round((d.start + d.end) / 2));
+      });
+      dynRow.appendChild(bar);
+      ganttDynBars.push({ el: bar, d });
+    });
+    canvas.appendChild(dynRow);
+
+    factionBarEls = [];
+    stData.factions
+      .filter((f) => f.id !== "central")
+      .forEach((fac) => {
+        const left = yearToPercent(fac.startYear);
+        const right = yearToPercent(fac.endYear);
+        const bar = document.createElement("button");
+        bar.type = "button";
+        bar.className = "st-faction-bar";
+        bar.style.left = `${left}%`;
+        bar.style.width = `${Math.max(2.6, right - left)}%`;
+        bar.style.top = `${32 + (fac.row - 1) * 18}px`;
+        bar.style.background = fac.cssColor;
+        bar.textContent = fac.shortName;
+        bar.title = `${fac.name}（${formatYearShort(fac.startYear)} — ${formatYearShort(fac.endYear)}）· 点击跳转`;
+
+        bar.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pausePlayback();
+          // 在当前范围（中国史或世界史）查找对应章节并跳转
+          let targetV = -1;
+          let targetC = 0;
+          for (let v = 0; v < volumes.length; v++) {
+            const cIdx = (volumes[v].chapters || []).findIndex((c) => c.id === fac.chapterId);
+            if (cIdx >= 0) {
+              targetV = v;
+              targetC = cIdx;
+              break;
+            }
+          }
+          if (targetV >= 0) {
+            selectVolume(targetV, targetC, { skipYearReset: true });
+          }
+          const midYear = Math.round((fac.startYear + fac.endYear) * 0.45);
+          setSpaceTimeYear(midYear, { autoFocusMoment: true });
+        });
+
+        canvas.appendChild(bar);
+        factionBarEls.push({ el: bar, faction: fac });
+      });
+
+    ganttTicksRow = document.createElement("div");
+    ganttTicksRow.className = "st-gantt-ticks";
+    canvas.appendChild(ganttTicksRow);
+    renderGanttTicks();
+  }
+
+  // 构建可放缩并行政权兴衰甘特时空图
+  function initSpaceTimeGantt() {
+    const canvas = els.stGanttCanvas;
+    const vp = els.stGanttViewport;
+    if (!canvas || !stData) return;
+
+    rebuildSpaceTimeGantt();
+    if (ganttEventsBound) return;
+    ganttEventsBound = true;
+
+    // 绑定放大 / 缩小 / 全览按钮
+    if (els.stZoomInBtn) {
+      els.stZoomInBtn.addEventListener("click", () => applyGanttZoom(ganttZoom * 1.8));
+    }
+    if (els.stZoomOutBtn) {
+      els.stZoomOutBtn.addEventListener("click", () => applyGanttZoom(ganttZoom / 1.8));
+    }
+    if (els.stZoomResetBtn) {
+      els.stZoomResetBtn.addEventListener("click", () => applyGanttZoom(1));
+    }
+
+    // 支持在时间轴区域直接用鼠标滚轮以“当前选中时间”为中心流畅放缩
+    if (vp) {
+      vp.addEventListener(
+        "wheel",
+        (e) => {
+          if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.35 : 1 / 1.35;
+            applyGanttZoom(ganttZoom * factor);
+          }
+        },
+        { passive: false }
+      );
+    }
+
+    let draggingGantt = false;
+    const seekFromPointer = (clientX) => {
+      const rect = canvas.getBoundingClientRect();
+      const pct = (clientX - rect.left) / rect.width;
+      setSpaceTimeYear(percentToYear(pct));
+    };
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.target.classList.contains("st-faction-bar") || e.target.classList.contains("st-dynasty-bar")) return;
+      draggingGantt = true;
+      pausePlayback();
+      seekFromPointer(e.clientX);
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!draggingGantt) return;
+      seekFromPointer(e.clientX);
+    });
+    window.addEventListener("pointerup", () => {
+      draggingGantt = false;
+    });
+  }
+
+  function setSpaceTimeYear(year, opts = {}) {
+    currentYear = Math.max(stData.minYear, Math.min(stData.maxYear, year));
+    const rounded = Math.round(currentYear);
+
+    if (els.stSlider) els.stSlider.value = String(rounded);
+    if (els.stSliderYear) els.stSliderYear.textContent = formatYearShort(rounded);
+    if (els.stYearReadout) els.stYearReadout.textContent = formatYearFull(rounded);
+    if (els.stPlayhead) els.stPlayhead.style.left = `${yearToPercent(currentYear)}%`;
+    keepPlayheadInView();
+
+    const activeDyns = stData.centralDynasties.filter((d) => rounded >= d.start && rounded <= d.end);
+    const prefix = stData.topPillPrefix || "中原";
+    if (els.stDynastyPill) {
+      if (activeDyns.length > 1) {
+        els.stDynastyPill.textContent = `重叠并立：${activeDyns.map((d) => d.name).join(" ⇄ ")}`;
+        els.stDynastyPill.classList.add("is-overlap");
+      } else if (activeDyns.length === 1) {
+        els.stDynastyPill.textContent = `${prefix}：${activeDyns[0].name}`;
+        els.stDynastyPill.classList.remove("is-overlap");
+      } else {
+        els.stDynastyPill.textContent = `${prefix}：过渡期`;
+        els.stDynastyPill.classList.remove("is-overlap");
+      }
+    }
+
+    const climate =
+      stData.climateEpochs.find((c) => rounded >= c.start && rounded <= c.end) ||
+      stData.climateEpochs[0];
+    const subPrefix = stData.subPillPrefix || "气候";
+    if (els.stClimatePill) {
+      els.stClimatePill.textContent = `${subPrefix}：${climate.label}`;
+      els.stClimatePill.title = climate.tempNote;
+    }
+
+    const liveNames = [];
+    factionBarEls.forEach(({ el, faction }) => {
+      const isLive = rounded >= faction.startYear && rounded <= faction.endYear;
+      el.classList.toggle("is-live", isLive);
+      if (isLive) liveNames.push(faction.shortName);
+    });
+    if (els.stActiveFactions) {
+      const actLabel = currentScope === "world" ? "活跃文明" : "周边活跃";
+      els.stActiveFactions.textContent =
+        liveNames.length > 0 ? `${actLabel}：${liveNames.join(" · ")}` : `${actLabel}：酝酿期`;
+    }
+
+    let nearestMoment = null;
+    let minDiff = Infinity;
+    stData.moments.forEach((m) => {
+      const diff = Math.abs(m.year - rounded);
+      if (diff < minDiff) {
+        minDiff = diff;
+        nearestMoment = m;
+      }
+    });
+    if (els.stMomentNote && nearestMoment) {
+      if (minDiff <= 85) {
+        els.stMomentNote.textContent = `📍 ${formatYearShort(nearestMoment.year)} · ${nearestMoment.title}：${nearestMoment.summary}`;
+      } else {
+        els.stMomentNote.textContent = `🌡 ${climate.label}：${climate.tempNote}`;
+      }
+    }
+
+    if (atlas3D) {
+      atlas3D.setYear(currentYear);
+      if (opts.autoFocusMoment && nearestMoment && minDiff <= 120) {
+        if (nearestMoment.lonLat) {
+          atlas3D.focusLonLat(nearestMoment.lonLat[0], nearestMoment.lonLat[1], 9.4);
+        } else if (nearestMoment.pos) {
+          atlas3D.focusLocation(nearestMoment.pos[0], nearestMoment.pos[1]);
+        }
+      }
+    }
+  }
+
+  function startPlayback() {
+    if (isPlaying) return;
+    if (currentYear >= stData.maxYear - 2) currentYear = stData.minYear;
+    isPlaying = true;
+    lastFrameTs = performance.now();
+    els.stPlayBtn.textContent = "⏸ 暂停时空演变";
+    els.stPlayBtn.classList.add("playing");
+    requestAnimationFrame(playbackTick);
+  }
+
+  function pausePlayback() {
+    isPlaying = false;
+    lastFrameTs = null;
+    if (els.stPlayBtn) {
+      els.stPlayBtn.textContent = "▶ 播放两千年时空演变";
+      els.stPlayBtn.classList.remove("playing");
+    }
+  }
+
+  function playbackTick(ts) {
+    if (!isPlaying) return;
+    if (lastFrameTs === null) lastFrameTs = ts;
+    const dtSec = Math.min(0.1, (ts - lastFrameTs) / 1000);
+    lastFrameTs = ts;
+
+    const nextYear = currentYear + dtSec * 38 * playSpeed;
+    if (nextYear >= stData.maxYear) {
+      setSpaceTimeYear(stData.maxYear);
+      pausePlayback();
+      return;
+    }
+    setSpaceTimeYear(nextYear);
+    requestAnimationFrame(playbackTick);
+  }
+
+  function initSpaceTimeControls() {
+    if (els.stSlider) {
+      els.stSlider.addEventListener("input", () => {
+        pausePlayback();
+        setSpaceTimeYear(Number(els.stSlider.value));
+      });
+    }
+    if (els.stPlayBtn) {
+      els.stPlayBtn.addEventListener("click", () => {
+        if (isPlaying) pausePlayback();
+        else startPlayback();
+      });
+    }
+    if (els.stSpeedBtn) {
+      const speeds = [1, 2, 4];
+      let sIdx = 0;
+      els.stSpeedBtn.addEventListener("click", () => {
+        sIdx = (sIdx + 1) % speeds.length;
+        playSpeed = speeds[sIdx];
+        els.stSpeedBtn.textContent = `${playSpeed}× 速度`;
+      });
+    }
+  }
+
+  function initThreeScenes() {
+    if (typeof L !== "undefined" && typeof window.HistoricalAtlasRealMap === "function") {
+      atlas3D = new window.HistoricalAtlasRealMap(els.atlasHost, els.atlasOverlay);
+    } else if (typeof THREE !== "undefined" && typeof window.HistoricalAtlas3D === "function") {
+      atlas3D = new window.HistoricalAtlas3D(els.atlasHost, els.atlasOverlay);
+    } else {
+      els.atlasHost.innerHTML =
+        '<div style="padding:24px;color:#e6c278;">地图引擎未能加载，请检查脚本文件。</div>';
+    }
+
+    if (typeof THREE !== "undefined" && typeof window.ArtifactStage3D === "function") {
+      artifact3D = new window.ArtifactStage3D(null);
+    }
+
+    els.resetViewBtn.addEventListener("click", () => {
+      if (atlas3D) atlas3D.resetView();
+    });
+
+    if (els.basemapSwitcher) {
+      els.basemapSwitcher.querySelectorAll(".basemap-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.basemap;
+          if (!atlas3D || typeof atlas3D.setBasemap !== "function") return;
+          atlas3D.setBasemap(key);
+          els.basemapSwitcher.querySelectorAll(".basemap-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+        });
+      });
+    }
+
+    els.orbitToggleBtn.addEventListener("click", () => {
+      if (!atlas3D) return;
+      const on = atlas3D.toggleAutoOrbit();
+      if (atlas3D instanceof window.HistoricalAtlasRealMap) {
+        els.orbitToggleBtn.textContent = on ? "🏛 疆域" : "🏛 疆域(关)";
+        els.orbitToggleBtn.classList.toggle("active", on);
+      } else {
+        els.orbitToggleBtn.textContent = on ? "⏸ 环游" : "▶ 环游";
+      }
+    });
+  }
+
+  function initFolkloreToggle() {
+    let showFolklore = true;
+    els.toggleFolkloreBtn.addEventListener("click", () => {
+      showFolklore = !showFolklore;
+      document.body.classList.toggle("hide-folklore", !showFolklore);
+      els.toggleFolkloreBtn.classList.toggle("active", showFolklore);
+      els.toggleFolkloreBtn.textContent = showFolklore ? "📜 野史：显示中" : "📜 野史：已隐藏";
+    });
+  }
+
+  const CHAPTER_IMAGE_FILES = {
+    prologue: "assets/images/prologue.jpg",
+    xiongnu: "assets/images/xiongnu.jpg",
+    xianbei: "assets/images/xianbei.jpg",
+    turkic: "assets/images/turkic.jpg",
+    khitan_jurchen: "assets/images/khitan_jurchen.jpg",
+    mongol: "assets/images/mongol.jpg",
+    tibet_xixia: "assets/images/tibet_xixia.jpg",
+    manchu: "assets/images/manchu.jpg",
+    epilogue: "assets/images/epilogue.jpg",
+    tang_zhenguan: "assets/images/tang_zhenguan.jpg",
+    tang_wuzhou: "assets/images/tang_wuzhou.jpg",
+    tang_kaiyuan: "assets/images/tang_kaiyuan.jpg",
+    tang_anshi: "assets/images/tang_anshi.jpg",
+    ming_hongwu: "assets/images/ming_hongwu.jpg",
+    ming_yongle: "assets/images/ming_yongle.jpg",
+    ming_middle: "assets/images/ming_middle.jpg",
+    ming_late: "assets/images/ming_late.jpg"
+  };
+
+  function getChapterImagePath(ch) {
+    if (ch && ch.image) return ch.image;
+    return (ch && CHAPTER_IMAGE_FILES[ch.id]) || "assets/images/cover.jpg";
+  }
+
+  function getChapterArtwork(ch) {
+    if (artworks[ch.id]) return artworks[ch.id];
+    const mapArt = {
+      tang_zhenguan: "tang_changan",
+      tang_wuzhou: "tang_wuzhou",
+      tang_kaiyuan: "tang_kaiyuan",
+      tang_anshi: "tang_anshi",
+      ming_hongwu: "ming_hongwu",
+      ming_yongle: "ming_yongle",
+      ming_middle: "ming_middle",
+      ming_late: "ming_late"
+    };
+    return artworks[mapArt[ch.id]] || artworks.prologue;
+  }
+
+  function renderChapter(idx, opts = {}) {
+    const vol = getCurrentVolume();
+    currentChapterIdx = Math.max(0, Math.min(vol.chapters.length - 1, idx));
+    const ch = vol.chapters[currentChapterIdx];
+
+    document.querySelectorAll(".toc-item").forEach((el, i) => {
+      el.classList.toggle("active", activeView === "reader" && i === currentChapterIdx);
+    });
+
+    if (els.progressText) {
+      els.progressText.textContent = `${vol.volumeNumber} · 第 ${currentChapterIdx + 1} / ${vol.chapters.length} 篇`;
+    }
+
+    const svgMarkup = getChapterArtwork(ch);
+    const imgPath = getChapterImagePath(ch);
+
+    // 匹配本章的时空坐标节点
+    const chapterMoments = stData.moments.filter((m) => m.chapterId === ch.id);
+    const volToDynasty = {
+      vol_xiazhou: "zhou",
+      vol_qin: "qin",
+      vol_han: "han",
+      vol_sanguo: "sanguo",
+      vol_jin: "jin",
+      vol_nanbeichao: "beichao",
+      vol_suitang: "sui",
+      vol2_tang: "tang",
+      vol_wudai: "wudai",
+      vol_beisong: "song",
+      vol_liaojinxia: "liaojinxia",
+      vol_nansong: "song",
+      vol_yuan: "yuan",
+      vol3_ming: "ming",
+      vol_qing: "qing"
+    };
+    const shortcutRightBtn =
+      vol.id === "vol1_steppe"
+        ? `<button type="button" class="st-inline-lineage-link" data-open-lineage="${ch.id}">🧬 查看民族血缘图谱 →</button>`
+        : `<button type="button" class="st-inline-lineage-link" data-open-dynasty="${volToDynasty[vol.id] || "tang"}">👑 查看朝代与政权图谱 →</button>`;
+
+    const anchorsHtml =
+      chapterMoments.length > 0
+        ? `
+      <div class="chapter-spacetime-strip">
+        <div class="chapter-st-heading">
+          <span>📍 本章时空坐标（点击自动浮层展开中文时空地图并定位）</span>
+          ${shortcutRightBtn}
+        </div>
+        <div class="chapter-st-pills">
+          ${chapterMoments
+            .map(
+              (m, i) => `
+            <button type="button" class="st-anchor-btn ${i === 0 ? "active" : ""}" data-moment-id="${m.id}">
+              <span class="st-anchor-year">${formatYearShort(m.year)}</span>
+              <span>${m.title}</span>
+            </button>`
+            )
+            .join("")}
+        </div>
+      </div>`
+        : "";
+
+    const factsHtml = (ch.keyFacts || [])
+      .map(
+        (f) => `
+      <div class="fact-card">
+        <div class="fact-label">${f.label}</div>
+        <div class="fact-value">${f.value}</div>
+      </div>`
+      )
+      .join("");
+
+    const sectionsHtml = (ch.sections || [])
+      .map(
+        (sec) => `
+      <section class="history-section">
+        <h3>${sec.heading}</h3>
+        ${sec.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+      </section>`
+      )
+      .join("");
+
+    const folkloreHtml = (ch.folklore || [])
+      .map(
+        (item) => `
+      <article class="folklore-card">
+        <div class="folklore-header">
+          <span class="folklore-stamp">⚠ 野史标注</span>
+          <span class="folklore-tag">${item.tag}</span>
+        </div>
+        <div class="folklore-title">${item.title}</div>
+        <p class="folklore-story">${item.story}</p>
+        <div class="factcheck-box">
+          <strong>【正史考辨】</strong>${item.factCheck.replace(/^正史[^：]*：/, "")}
+        </div>
+      </article>`
+      )
+      .join("");
+
+    const prevCh = currentChapterIdx > 0 ? vol.chapters[currentChapterIdx - 1] : null;
+    const nextCh = currentChapterIdx < vol.chapters.length - 1 ? vol.chapters[currentChapterIdx + 1] : null;
+
+    const rawChapterHtml = `
+      <article class="chapter-paper">
+        <div class="chapter-meta-row">
+          <span class="chapter-num-pill">${vol.volumeNumber} · ${ch.number}</span>
+          <span class="chapter-era-badge">⏳ ${ch.era}</span>
+          <span class="chapter-region-badge">🗺 ${ch.regionLabel}</span>
+        </div>
+
+        <h2 class="chapter-title">${ch.title}</h2>
+        <p class="chapter-subtitle">${ch.subtitle}</p>
+
+        ${anchorsHtml}
+
+        <figure class="illustration-frame">
+          <div class="illustration-canvas illustration-clickable" title="点击放大赏析高清历史画卷">
+            <img class="chapter-art-img" src="${imgPath}" alt="${ch.title}" />
+            <span class="illustration-zoom-hint">🔍 点击赏析原图</span>
+          </div>
+          <figcaption class="illustration-caption">
+            <span>${ch.imageCaption}</span>
+            <span style="white-space:nowrap;color:#847463;">高清典藏画卷</span>
+          </figcaption>
+        </figure>
+
+        <div class="key-facts-grid">${factsHtml}</div>
+
+        ${sectionsHtml}
+
+        ${
+          ch.artifact && ch.artifactTitle
+            ? `
+        <section class="chapter-artifact-card" aria-label="本章专属3D文物模型">
+          <div id="chapter-artifact-canvas-host" class="chapter-artifact-stage" title="按住鼠标拖拽自由旋转 3D 器物"></div>
+          <div class="chapter-artifact-meta">
+            <div class="chapter-artifact-badge">🏺 本章专属 3D 器物模型 · 可拖拽旋转</div>
+            <h4>${ch.artifactTitle}</h4>
+            <p>${ch.artifactDesc || ""}</p>
+          </div>
+        </section>`
+            : ""
+        }
+
+        <section class="folklore-block">
+          <div class="folklore-section-title">
+            <h3>🏮 史海拾遗 · 野史与演义（已与正史区分标注）</h3>
+          </div>
+          ${folkloreHtml}
+        </section>
+
+        <nav class="chapter-pager">
+          <button class="pager-btn prev" id="btn-prev-chapter" ${prevCh ? "" : "disabled"}>
+            <div class="pager-dir">← 上一章</div>
+            <div class="pager-label">${prevCh ? `${prevCh.number} · ${prevCh.title}` : "已是本卷首章"}</div>
+          </button>
+          <button class="pager-btn next" id="btn-next-chapter" ${nextCh ? "" : "disabled"}>
+            <div class="pager-dir">下一章 →</div>
+            <div class="pager-label">${nextCh ? `${nextCh.number} · ${nextCh.title}` : "已是本卷终章"}</div>
+          </button>
+        </nav>
+      </article>
+    `;
+
+    els.chapterContainer.innerHTML =
+      typeof window.enhanceHistoricalHtml === "function"
+        ? window.enhanceHistoricalHtml(rawChapterHtml, { isWorld: currentScope === "world" })
+        : rawChapterHtml;
+
+    // 绑定正文时空锚点按钮（点击自动展开浮层地图并聚焦真实经纬度）
+    els.chapterContainer.querySelectorAll(".st-anchor-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pausePlayback();
+        const mid = btn.dataset.momentId;
+        const m = stData.moments.find((item) => item.id === mid);
+        if (!m) return;
+        els.chapterContainer.querySelectorAll(".st-anchor-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        openMapDrawer();
+        setSpaceTimeYear(m.year);
+        setTimeout(() => {
+          if (atlas3D) {
+            if (m.lonLat) atlas3D.focusLonLat(m.lonLat[0], m.lonLat[1], 8.8);
+            else if (m.pos) atlas3D.focusLocation(m.pos[0], m.pos[1]);
+          }
+        }, 120);
+      });
+    });
+
+    // 绑定民族血缘图谱或朝代帝王表快捷按钮
+    els.chapterContainer.querySelectorAll("[data-open-lineage]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mapChapterToNode = {
+          prologue: "huaxia",
+          xiongnu: "xiongnu",
+          xianbei: "xianbei",
+          turkic: "turk",
+          khitan_jurchen: "khitan",
+          mongol: "mongol",
+          tibet_xixia: "tibet",
+          manchu: "manchu",
+          epilogue: "huaxia"
+        };
+        switchView("lineage", mapChapterToNode[btn.dataset.openLineage] || "xianbei");
+      });
+    });
+
+    els.chapterContainer.querySelectorAll("[data-open-dynasty]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchView("dynasty", btn.dataset.openDynasty);
+      });
+    });
+
+    const prevBtn = document.getElementById("btn-prev-chapter");
+    const nextBtn = document.getElementById("btn-next-chapter");
+    if (prevBtn && prevCh) {
+      prevBtn.addEventListener("click", () => {
+        renderChapter(currentChapterIdx - 1);
+        renderTOC();
+      });
+    }
+    if (nextBtn && nextCh) {
+      nextBtn.addEventListener("click", () => {
+        renderChapter(currentChapterIdx + 1);
+        renderTOC();
+      });
+    }
+
+    const artCanvas = els.chapterContainer.querySelector(".illustration-canvas");
+    const artImg = els.chapterContainer.querySelector(".chapter-art-img");
+    if (artImg) {
+      artImg.addEventListener("error", () => {
+        if (artCanvas && svgMarkup) artCanvas.innerHTML = svgMarkup;
+      });
+      if (artCanvas) {
+        artCanvas.addEventListener("click", () => {
+          openLightbox(imgPath, ch.title, `${ch.number} · ${ch.title} — ${ch.imageCaption}`);
+        });
+      }
+    }
+
+    els.readerScroll.scrollTop = 0;
+
+    if (atlas3D) atlas3D.setChapter(ch);
+    const inlineArtifactHost = document.getElementById("chapter-artifact-canvas-host");
+    if (artifact3D && inlineArtifactHost && ch.artifact) {
+      artifact3D.setArtifact(ch.artifact);
+      artifact3D.mountTo(inlineArtifactHost);
+      setTimeout(() => {
+        if (artifact3D) artifact3D.resize();
+      }, 60);
+    }
+
+    if (!opts.skipYearReset) {
+      pausePlayback();
+      const targetYear =
+        chapterMoments.length > 0
+          ? chapterMoments[0].year
+          : ch.id === "epilogue"
+            ? 1759
+            : ch.eraStart;
+      setSpaceTimeYear(targetYear);
+    }
+
+    els.atlasSubtitle.textContent = `${vol.volumeNumber} · ${ch.number} · ${ch.regionLabel}`;
+
+    const routes = (ch.mapConfig && ch.mapConfig.routes) || [];
+    els.atlasLegend.innerHTML = routes
+      .map(
+        (r) =>
+          `<span class="legend-chip"><span class="legend-dot" style="background:${hexToCss(r.color)};"></span>${r.name}</span>`
+      )
+      .join("");
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (els.artLightbox && !els.artLightbox.classList.contains("hidden")) {
+        closeLightbox();
+        return;
+      }
+      if (isMapDrawerOpen && window.innerWidth <= 1180) {
+        closeMapDrawer();
+        return;
+      }
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      hideCover(false);
+      if (els.sidebarSearchInput) els.sidebarSearchInput.focus();
+      return;
+    }
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "/") {
+      e.preventDefault();
+      if (els.sidebarSearchInput) els.sidebarSearchInput.focus();
+      return;
+    }
+    if (e.key.toLowerCase() === "m") {
+      toggleMapDrawer();
+      return;
+    }
+    if (activeView === "reader") {
+      if (e.key === "ArrowRight") {
+        renderChapter(currentChapterIdx + 1);
+        renderTOC();
+      }
+      if (e.key === "ArrowLeft") {
+        renderChapter(currentChapterIdx - 1);
+        renderTOC();
+      }
+    }
+    if (e.code === "Space" && e.target === document.body) {
+      e.preventDefault();
+      if (isPlaying) pausePlayback();
+      else startPlayback();
+    }
+  });
+
+  // 初始化全部模块
+  initScopeSwitcher();
+  initCover();
+  initSidebarIndex();
+  initMapDrawerControls();
+  initSpaceTimeGantt();
+  initSpaceTimeControls();
+  initThreeScenes();
+  initMapSearch();
+  initFolkloreToggle();
+  initDynastyModule();
+  initLineageModule();
+
+  // 解析 URL hash 直达任意图谱、专卷或章节；默认直接进入工作区（左：全书索引，右：卷首历史长卷主图）
+  const hash = (window.location.hash || "").replace(/^#/, "");
+  if (hash === "dynasty") {
+    switchView("dynasty", "tang");
+  } else if (hash === "lineage") {
+    switchView("lineage", "xianbei");
+  } else if (hash === "tang" || hash === "vol2_tang") {
+    openVolumeById("vol2_tang", 0);
+  } else if (hash === "ming" || hash === "vol3_ming") {
+    openVolumeById("vol3_ming", 0);
+  } else if (hash) {
+    let found = false;
+    for (let v = 0; v < volumes.length; v++) {
+      const cIdx = volumes[v].chapters.findIndex((c) => c.id === hash);
+      if (cIdx >= 0) {
+        selectVolume(v, cIdx);
+        found = true;
+        break;
+      }
+    }
+    if (!found) switchView("welcome");
+  } else {
+    switchView("welcome");
+  }
+})();
