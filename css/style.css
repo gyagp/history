@@ -1116,10 +1116,6 @@ body.is-resizing-stage .stage-resizer {
   color: var(--accent-azurite);
 }
 
-body.hide-folklore .folklore-block {
-  display: none;
-}
-
 /* 章节底部翻页 */
 .chapter-pager {
   margin-top: 34px;

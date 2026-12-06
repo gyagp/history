@@ -67,8 +67,6 @@
     closeDynastyBtn: document.getElementById("close-dynasty-btn"),
     closeLineageBtn: document.getElementById("close-lineage-btn"),
 
-    toggleFolkloreBtn: document.getElementById("toggle-folklore-btn"),
-
     tocList: document.getElementById("toc-list"),
     readerScroll: document.getElementById("book-reader"),
     chapterContainer: document.getElementById("chapter-container"),
@@ -1460,16 +1458,6 @@
     });
   }
 
-  function initFolkloreToggle() {
-    let showFolklore = true;
-    els.toggleFolkloreBtn.addEventListener("click", () => {
-      showFolklore = !showFolklore;
-      document.body.classList.toggle("hide-folklore", !showFolklore);
-      els.toggleFolkloreBtn.classList.toggle("active", showFolklore);
-      els.toggleFolkloreBtn.textContent = showFolklore ? "📜 野史：显示中" : "📜 野史：已隐藏";
-    });
-  }
-
   const CHAPTER_IMAGE_FILES = {
     prologue: "assets/images/prologue.jpg",
     xiongnu: "assets/images/xiongnu.jpg",
@@ -1838,7 +1826,6 @@
   initSpaceTimeControls();
   initThreeScenes();
   initMapSearch();
-  initFolkloreToggle();
   initDynastyModule();
   initLineageModule();
 
