@@ -921,6 +921,134 @@
           ]
         }
       ]
+    },
+
+    // === 13. 世界古今地名对照 ===
+    {
+      id: "wvol_placenames",
+      volumeNumber: "古地名",
+      shortTitle: "世界古今地名对照",
+      category: "culture",
+      coverImage: "assets/images/world_placenames.jpg",
+      volumeTitle: "世界古今地名对照：君士坦丁堡、美索不达米亚、大秦、大食与江户今天都是哪？",
+      eraSpan: "上古文明 — 现当代世界地理",
+      accentColor: "#2f746c",
+      intro: "读世界史与中国古籍时，君士坦丁堡、拜占庭、美索不达米亚、高卢、迦太基、大秦、天竺、大食、暹罗、江户、列宁格勒、哥尼斯堡今天到底在哪里？两章全景表格让你彻底打通全球古今地理坐标！",
+      chapters: [
+        {
+          id: "world_placenames_global",
+          number: "第一章",
+          title: "世界古名城与历史大区古今对照：君士坦丁堡、高卢、小亚细亚与哥尼斯堡在哪？",
+          subtitle: "从地中海到欧亚腹地，把世界史上最高频的古代城市、帝国与地理大区精准钉在今天的世界地图上",
+          era: "上古 — 现代",
+          eraStart: -500,
+          eraEnd: 2026,
+          regionLabel: "伊斯坦布尔 · 伊拉克 · 伊朗 · 法国 · 突尼斯 · 俄罗斯 · 日本",
+          image: "assets/images/world_placenames.jpg",
+          imageCaption: "城名虽改，山海依旧：对照世界古今地名，历史书里的帝国疆界瞬间在现代地图上清晰起来。",
+          accentColor: "#2f746c",
+          artifact: "world_astrolabe",
+          artifactTitle: "古典地球仪与航海星盘意象",
+          artifactDesc: "一座城市往往经历数次易名——如拜占庭 → 君士坦丁堡 → 伊斯坦布尔，每一次改名都是一次帝国更迭。",
+          mapConfig: {
+            centerLonLat: [36.0, 36.0],
+            zoomDist: 11.0,
+            routes: [
+              {
+                name: "世界高频古名城坐标连线（巴黎卢泰西亚→伊斯坦布尔君士坦丁堡→巴格达巴比伦→圣彼得堡/加里宁格勒→东京江户）",
+                color: 0x3fb381,
+                lonLats: [[2.35, 48.85], [28.98, 41.01], [44.42, 32.54], [30.33, 59.93], [139.69, 35.69]]
+              }
+            ],
+            markers: [
+              { name: "君士坦丁堡 / 拜占庭 → 今土耳其伊斯坦布尔", lonLat: [28.98, 41.01], color: 0xd95343 },
+              { name: "美索不达米亚 / 巴比伦 → 今伊拉克", lonLat: [44.42, 32.54], color: 0xe8bb66 },
+              { name: "迦太基 → 今突尼斯首都突尼斯市郊", lonLat: [10.32, 36.85], color: 0x4daac4 },
+              { name: "哥尼斯堡（康德故乡）→ 今俄罗斯加里宁格勒", lonLat: [20.51, 54.71], color: 0x7e5a8c },
+              { name: "江户 → 今日本东京", lonLat: [139.69, 35.69], color: 0x3fb381 }
+            ]
+          },
+          sections: [
+            {
+              heading: "世界高频古代名城与历史大区古今对照总表",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>古代地名 / 历史大区</th><th>现代对应国家 / 城市</th><th>历史渊源与记忆要点</th></tr></thead><tbody><tr><td><strong>拜占庭 / 君士坦丁堡</strong></td><td><strong>土耳其 · 伊斯坦布尔</strong></td><td>前667希腊建拜占庭 → 330罗马君士坦丁迁都改名君士坦丁堡 → 1930年土耳其正式定名伊斯坦布尔</td></tr><tr><td><strong>美索不达米亚 / 巴比伦 / 尼尼微</strong></td><td><strong>伊拉克</strong>（巴比伦在巴格达南、尼尼微在摩苏尔）</td><td>希腊语意为“两河（幼发拉底河与底格里斯河）之间的土地”</td></tr><tr><td><strong>小亚细亚 / 安纳托利亚</strong></td><td><strong>土耳其亚洲主体半岛</strong></td><td>赫梯、特洛伊、吕底亚、拜占庭与奥斯曼核心腹地</td></tr><tr><td><strong>波斯（Persia）</strong></td><td><strong>伊朗（Iran）</strong></td><td>1935 年巴列维国王正式要求国际社会改称本土自称“伊朗”（意为雅利安人之地）</td></tr><tr><td><strong>高卢（Gaul） / 卢泰西亚</strong></td><td><strong>法国</strong>（及比利时等）/ 卢泰西亚=<strong>巴黎</strong></td><td>凯撒《高卢战记》主角，后因日耳曼法兰克人入主演变为“法兰西”</td></tr><tr><td><strong>不列颠尼亚 / 伦蒂尼姆</strong></td><td><strong>英国（大不列颠）</strong> / <strong>伦敦</strong></td><td>古罗马行省名与伦敦拉丁古名</td></tr><tr><td><strong>迦太基（Carthage）</strong></td><td><strong>突尼斯</strong>首都突尼斯市东北郊</td><td>腓尼基人建的北非商业帝国，汉尼拔故国</td></tr><tr><td><strong>迦南 / 黎凡特（Levant）</strong></td><td><strong>巴勒斯坦、以色列、黎巴嫩、叙利亚沿海</strong></td><td>地中海东岸古代枢纽，犹太教与基督教诞生地</td></tr><tr><td><strong>河中地区（索格底亚那 / 粟特）</strong></td><td><strong>乌兹别克斯坦</strong>（撒马尔罕、布哈拉一带）</td><td>阿姆河与锡尔河之间的丝路核心绿洲，中亚粟特商人老家</td></tr><tr><td><strong>哥尼斯堡（Königsberg）</strong></td><td><strong>俄罗斯 · 加里宁格勒</strong>（波罗的海飞地）</td><td>原东普鲁士首府、哲学家康德与七桥问题故乡，二战后划归苏联改名</td></tr><tr><td><strong>彼得格勒 / 列宁格勒</strong></td><td><strong>俄罗斯 · 圣彼得堡</strong></td><td>1703彼得大帝建城 → 1914改彼得格勒 → 1924改列宁格勒 → 1991苏联解体复名圣彼得堡</td></tr><tr><td><strong>斯大林格勒 / 察里津</strong></td><td><strong>俄罗斯 · 伏尔加格勒</strong></td><td>1942—1943二战转折点斯大林格勒战役所在地，1961年改称伏尔加格勒</td></tr><tr><td><strong>特诺奇蒂特兰</strong></td><td><strong>墨西哥 · 墨西哥城</strong></td><td>阿兹特克帝国湖心水上雄都，西班牙人填湖在其废墟上建成墨西哥城</td></tr><tr><td><strong>江户 / 平安京 / 平城京</strong></td><td><strong>日本 · 东京 / 京都 / 奈良</strong></td><td>1868明治维新天皇从京都迁往德川幕府都城“江户”，改称“东京”</td></tr><tr><td><strong>汉城 / 开京</strong></td><td><strong>韩国 · 首尔 / 朝鲜 · 开城</strong></td><td>李氏朝鲜都城汉城于 2005 年正式将中文译名定为“首尔”</td></tr><tr><td><strong>西贡 / 巴达维亚 / 孟买 / 仰光</strong></td><td><strong>越南胡志明市 / 印尼雅加达 / 印度孟买 / 缅甸仰光</strong></td><td>近代殖民与独立运动时期的著名改名城市（印尼独立后弃荷兰殖民名“巴达维亚”）</td></tr></tbody></table></div>"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "改名最传奇城市", value: "拜占庭 → 君士坦丁堡 → 伊斯坦布尔（跨2600年三帝国）" },
+            { label: "二战后大变迁", value: "东普鲁士哥尼斯堡 → 俄罗斯加里宁格勒 · 汉城 → 首尔" },
+            { label: "国家更名案例", value: "波斯→伊朗（1935）· 暹罗→泰国（1939）· 锡兰→斯里兰卡（1972）" }
+          ],
+          folklore: [
+            {
+              title: "历史冷知识：美国第一大都市“纽约（New York）”，最早竟然是荷兰人建的、叫“新阿姆斯特丹”？",
+              tag: "大航海史 · 真实交易",
+              story:
+                "今天繁华无比的曼哈顿华尔街，1626 年是荷兰西印度公司建的“新阿姆斯特丹（New Amsterdam）”，而华尔街（Wall Street）名字就来自当年荷兰人修的一道防土著与英国人的木头城墙！",
+              factCheck:
+                "史实佐证：千真万确！1664 年英国舰队兵临城下夺取新阿姆斯特丹，以英王之弟约克公爵命名改称 <strong>New York（纽约）</strong>；1667 年《布雷达条约》中，荷兰人居然欣然同意拿“纽约”跟英国交换了一座远在印尼盛产肉豆蔻香料的小岛——<strong>伦岛（Run Island）</strong>，成为人类史上最令人啼笑皆非的地产交易！"
+            }
+          ]
+        },
+        {
+          id: "world_placenames_chinese_records",
+          number: "第二章",
+          title: "中国古籍里的外国旧称全解码：大秦、安息、天竺、大食、拂菻、暹罗与真腊",
+          subtitle: "读《史记》《汉书》《大唐西域记》《明史》不再发懵——两千年汉文典籍里的世界地理词典",
+          era: "西汉 — 明清",
+          eraStart: -138,
+          eraEnd: 1912,
+          regionLabel: "罗马 · 波斯 · 印度 · 阿拉伯 · 东南亚 · 东非",
+          image: "assets/images/world_placenames.jpg",
+          imageCaption: "丝路两千年的汉文记忆：从张骞笔下的“安息大宛”到郑和航海图里的“忽鲁谟斯与麻林”，中国古人早已记录下大半个旧大陆。",
+          accentColor: "#9c6228",
+          artifact: "ming_ship",
+          artifactTitle: "郑和航海图与古籍舆图意象",
+          artifactDesc: "汉唐宋明四朝正史《西域传》《外国传》保存了大量连当地自身都已散佚的珍贵世界史地名坐标。",
+          mapConfig: {
+            centerLonLat: [75.0, 26.0],
+            zoomDist: 10.8,
+            routes: [
+              {
+                name: "中国古籍视野中的旧大陆坐标网（大秦罗马←拂菻←大食阿拉伯←安息波斯←天竺印度←真腊/暹罗←中国）",
+                color: 0xe8bb66,
+                lonLats: [[108.94, 34.27], [103.86, 13.41], [77.2, 28.61], [52.89, 29.93], [44.36, 33.31], [28.98, 41.01], [12.49, 41.9]]
+              }
+            ],
+            markers: [
+              { name: "大秦 / 拂菻 → 古罗马帝国 / 拜占庭东罗马", lonLat: [12.49, 41.9], color: 0xd95343 },
+              { name: "大食 → 阿拉伯帝国（白衣倭马亚 / 黑衣阿拔斯）", lonLat: [44.36, 33.31], color: 0x3fb381 },
+              { name: "天竺 / 身毒 → 古印度次大陆", lonLat: [77.2, 28.61], color: 0xe8bb66 },
+              { name: "暹罗 / 真腊 / 满剌加 → 泰国 / 柬埔寨 / 马六甲", lonLat: [100.5, 13.75], color: 0x4daac4 }
+            ]
+          },
+          sections: [
+            {
+              heading: "中国正史与古典文献中的外国古称对照辞典",
+              paragraphs: [
+                "<div class=\"hist-table-wrap\"><table class=\"hist-compare-table\"><thead><tr><th>中国古籍称谓</th><th>现代对应国家 / 地区</th><th>出现朝代与命名由来</th></tr></thead><tbody><tr><td><strong>大秦 / 犁靬</strong></td><td><strong>古罗马帝国</strong>（地中海东部为主）</td><td>《后汉书》记班超派甘英出使大秦，“其人民皆长大平正，有类中国，故谓之大秦”</td></tr><tr><td><strong>拂菻（fú lǐn）</strong></td><td><strong>拜占庭帝国（东罗马）</strong></td><td>隋唐宋史书对东罗马帝国音译（源自中亚语 Rum/From，即罗马）</td></tr><tr><td><strong>安息 / 波斯</strong></td><td><strong>伊朗</strong>（帕提亚帝国 / 萨珊波斯）</td><td>“安息”系西汉张骞对帕提亚开国王名 Arsaces 的音译，南北朝后直译“波斯”</td></tr><tr><td><strong>大食（dà shí）</strong></td><td><strong>阿拉伯帝国</strong></td><td>唐宋史书经波斯语 Tazi 音译称阿拉伯人；分<strong>白衣大食</strong>（倭马亚）、<strong>黑衣大食</strong>（阿拔斯）、<strong>绿衣大食</strong>（法蒂玛）</td></tr><tr><td><strong>天竺 / 身毒（yuān dú）</strong></td><td><strong>印度次大陆</strong>（含今印度、巴基斯坦等）</td><td>源自梵语 Sindhu（印度河），唐玄奘在《大唐西域记》首次统一译为“<strong>印度</strong>”</td></tr><tr><td><strong>大宛（dà yuān） / 康居</strong></td><td><strong>乌兹别克斯坦费尔干纳盆地 / 哈萨克斯坦南部</strong></td><td>汉武帝李广利两征大宛求“汗血宝马”，开启汉军威震中亚传奇</td></tr><tr><td><strong>大月氏（ròu zhī）</strong></td><td><strong>阿富汗与北印度（后建贵霜帝国）</strong></td><td>原居河西走廊，被匈奴击败西迁中亚并融合希腊文化建立贵霜帝国</td></tr><tr><td><strong>倭国 / 扶桑</strong></td><td><strong>日本</strong></td><td>汉魏称“倭”（汉光武帝赐“汉委奴国王”金印）；唐武则天长安年间（702年）正式改称“<strong>日本</strong>”</td></tr><tr><td><strong>暹罗（xiān luó）</strong></td><td><strong>泰国</strong></td><td>元明清由“暹国”与“罗斛国”合并得名，1939年泰国正式弃用暹罗</td></tr><tr><td><strong>真腊 / 扶南</strong></td><td><strong>柬埔寨</strong></td><td>元代周达观《真腊风土记》记录的正是吴哥王朝巅峰时期</td></tr><tr><td><strong>交趾 / 安南 / 占城</strong></td><td><strong>越南</strong>（交趾/安南为北部，占城为中南部）</td><td>1802年阮朝嘉隆帝遣使请清嘉庆帝赐国号，始正式定名“<strong>越南</strong>”</td></tr><tr><td><strong>满剌加 / 三佛齐 / 爪哇 / 锡兰</strong></td><td><strong>马六甲 / 印尼苏门答腊 / 爪哇岛 / 斯里兰卡</strong></td><td>郑和下西洋高频停靠的海上丝绸之路黄金节点</td></tr><tr><td><strong>佛郎机 / 红毛番 / 吕宋 / 花旗国</strong></td><td><strong>葡萄牙与西班牙 / 荷兰 / 菲律宾 / 美国</strong></td><td>明清民间俗称：因美国星条旗色彩斑斓，清代广东十三行称美国为“<strong>花旗国</strong>”（花旗银行由此得名！）</td></tr></tbody></table></div>"
+              ]
+            }
+          ],
+          keyFacts: [
+            { label: "玄奘定名“印度”", value: "此前汉译身毒、天竺，公元7世纪由玄奘统一音译“印度”沿用至今" },
+            { label: "三色大食", value: "白衣（倭马亚）· 黑衣（阿拔斯）· 绿衣（法蒂玛）——按旗帜颜色区分" },
+            { label: "清代趣味称呼", value: "美国=“花旗国” · 葡萄牙=“佛郎机” · 俄罗斯=“罗刹国”" }
+          ],
+          folklore: [
+            {
+              title: "历史冷知识：今天的“花旗银行（Citibank）”和“花旗参”，为什么都带“花旗”两个字？",
+              tag: "中外贸易史 · 广州十三行",
+              story:
+                "明清老百姓第一次在广州港口看见美国商船挂着红白条纹加蓝色星区的星条旗，觉得像一块五颜六色的“花旗”，从此就把美国叫作“花旗国”！",
+              factCheck:
+                "史实佐证：千真万确！1784 年美国独立后第一艘直航中国的商船“中国皇后号”满载西洋参抵达广州，广东商民便把产自北美的西洋参称为<strong>“花旗参”</strong>；1902 年美国城市银行（National City Bank）在上海开设分行时，也顺应国人习惯取中文名为<strong>“花旗银行”</strong>并沿用至今！"
+            }
+          ]
+        }
+      ]
     }
   ];
 
@@ -939,7 +1067,8 @@
       { id: "wm_epidemic_1347", year: 1347, title: "黑死病、美洲天花、1918大流感与人类彻底消灭天花的防疫史诗", chapterId: "world_epidemics", lonLat: [12.31, 45.44], summary: "看不见的病毒细菌多次重塑帝国兴亡与社会结构，也倒逼出隔离检疫、自来水排污与现代疫苗科学。" },
       { id: "wm_lang_phoenician", year: -1050, title: "腓尼基字母、安阳甲骨文与人类七千种语言演化树", chapterId: "world_language", lonLat: [35.5, 33.9], summary: "印欧与汉藏两大语系占全球人口三分之二，腓尼基字母与中华汉字构筑人类两大书写文明世界。" },
       { id: "wm_great_empires", year: 1920, title: "世界十大超级帝国全景对比：大英、蒙古、沙俄、大清、西班牙与罗马", chapterId: "world_great_empires", lonLat: [-0.12, 51.5], summary: "海权与陆权十大超级帝国的扩张极限、交通命脉与解体规律。" },
-      { id: "wm_lost_civs", year: 1450, title: "失落的伟大古文明：苏美尔、赫梯、迦太基、贵霜、吴哥与玛雅印加", chapterId: "world_lost_americas", lonLat: [-71.97, -13.53], summary: "那些曾震撼时代的辉煌文明虽已消逝，却留下了字母、铁器、玉米马铃薯与马丘比丘奇迹。" }
+      { id: "wm_lost_civs", year: 1450, title: "失落的伟大古文明：苏美尔、赫梯、迦太基、贵霜、吴哥与玛雅印加", chapterId: "world_lost_americas", lonLat: [-71.97, -13.53], summary: "那些曾震撼时代的辉煌文明虽已消逝，却留下了字母、铁器、玉米马铃薯与马丘比丘奇迹。" },
+      { id: "wm_world_placenames", year: 330, title: "世界古今地名对照：君士坦丁堡、大秦、大食、哥尼斯堡与江户", chapterId: "world_placenames_global", lonLat: [28.98, 41.01], summary: "打通世界古名城、历史大区与中国古籍里的外国旧称，一键对应今日世界地图。" }
     );
   }
 })();
